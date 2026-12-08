@@ -1,0 +1,1 @@
+{"rule":"OXFORD_SPELLING_Z_NOT_S","sentence":"^\\QPart 2: After data collection: how to process and visualise data (@sec-data-processing), fit a multilevel Bayesian regression model (@sec-modelling), and generate and communicate inferences (@sec-inference).\\E$"}

@@ -1,0 +1,6 @@
+Ipek
+tidyverse
+CmdStan
+brms
+Nigsch
+doi

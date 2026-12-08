@@ -50,13 +50,13 @@ Many thanks to Isabel Nigsch for helpful feedback on a previous version of this 
 I used Claude (Anthropic) for drafting code, as well as editing parts of the text. 
 I reviewed and verified all suggestions.
 
-## License 
+## Licence 
 
 © Rich Ramsey (2026). 
 
 Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Code licensed under the [MIT License](https://opensource.org/licenses/MIT).
+Code licensed under the [MIT Licence](https://opensource.org/licenses/MIT).
 
 ## Citation
 
