@@ -126,6 +126,7 @@
           subfloat-numbering(n-super, subfloat-idx)
         })
         show figure.where(kind: kind): set figure.caption(position: position)
+        show figure.where(kind: kind): set figure(outlined: false)
 
         show figure: it => {
           let num = numbering(subcapnumbering, n-super, quartosubfloatcounter.get().first() + 1)
@@ -304,6 +305,10 @@
   toc_title: none,
   toc_depth: none,
   toc_indent: 1.5em,
+  lof: false,
+  lof-title: none,
+  lot: false,
+  lot-title: none,
   doc,
 ) = {
   // Set document metadata for PDF accessibility
@@ -401,10 +406,22 @@
     }
     block(above: 0em, below: 2em)[
     #outline(
-      title: toc_title,
+      title: title,
       depth: toc_depth,
       indent: toc_indent
     );
+    ]
+  }
+
+  if lof {
+    block(above: 0em, below: 2em)[
+    #outline(title: lof-title, target: figure.where(kind: "quarto-float-fig"));
+    ]
+  }
+
+  if lot {
+    block(above: 0em, below: 2em)[
+    #outline(title: lot-title, target: figure.where(kind: "quarto-float-tbl"));
     ]
   }
 
@@ -442,13 +459,14 @@
 #show: book.with(
   title: [A Workflow for Experiment Planning and Data Analysis in Education Research],
   author: "Rich Ramsey",
-  date: "2026-10-30",
+  date: "2026-12-08",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
     if logo-info != none { image(logo-info.path, alt: logo-info.at("alt", default: none)) }
   },
   outline-depth: 3,
+  supplement-chapter: "Chapter",
 )
 
 
@@ -502,23 +520,25 @@ Simulated data are used for two reasons. First, they allow the book to be fully 
 <feedback>
 This is a first draft version of the document, and therefore I welcome constructive feedback on things that could be improved.
 
-#heading(level: 2, numbering: none)[License and citation]
-<license-and-citation>
-© Rich Ramsey, ETH Zürich. Licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].
-
-#block[
-#Skylighting(([#SpecialCharTok("@");#NormalTok("book{RamseyliLabworkflow2026,");],
-[#NormalTok("  title ");#OtherTok("=");#NormalTok(" {A Workflow ");#ControlFlowTok("for");#NormalTok(" Experiment Planning and Data Analysis ");#ControlFlowTok("in");#NormalTok(" Education Research},");],
-[#NormalTok("  author ");#OtherTok("=");#NormalTok(" {Ramsey, Richard},");],
-[#NormalTok("  year ");#OtherTok("=");#NormalTok(" {");#DecValTok("2026");#NormalTok("},");],
-[#NormalTok("  month ");#OtherTok("=");#NormalTok(" {");#DecValTok("10");#NormalTok("},");],
-[#NormalTok("  edition ");#OtherTok("=");#NormalTok(" {version ");#FloatTok("0.1");#NormalTok("},");],
-[#NormalTok("  url ");#OtherTok("=");#NormalTok(" {https");#SpecialCharTok(":");#ErrorTok("//");#NormalTok("rich");#SpecialCharTok("-");#NormalTok("ramsey.github.io");#SpecialCharTok("/");#NormalTok("li");#SpecialCharTok("-");#NormalTok("lab");#SpecialCharTok("-");#NormalTok("workflow");#SpecialCharTok("/");#NormalTok("}");],
-[#NormalTok("}");],));
-]
 #heading(level: 2, numbering: none)[Acknowledgments]
 <acknowledgments>
 Many thanks to Isabel Nigsch for helpful feedback on a previous version of this project.
+
+I used Claude (Anthropic) for drafting code, as well as editing parts of the text. I reviewed and verified all suggestions.
+
+#heading(level: 2, numbering: none)[License]
+<license>
+© Rich Ramsey (2026).
+
+Text and figures are licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].
+
+Code licensed under the #link("https://opensource.org/licenses/MIT")[MIT License].
+
+#heading(level: 2, numbering: none)[Citation]
+<citation>
+Please cite as:
+
+Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https:/\/rich-ramsey.github.io/li-lab-workflow/. doi: TBC
 
 #part[Before data collection]
 = Planning
@@ -1279,7 +1299,7 @@ Thinking in terms of AIPE, in terms of precision, let's say we wanted widths of 
 [#NormalTok("12 1.39  200        0.98   0.87    0.08   ");],));
 ]
 ]
-ok, at N=150 per group (or higher), widths \< 1.2 look good. 1.0 and .8 look much worse.
+ok, at N=150 per group (or higher), widths \< 1.2 look good. 1.0 and \.8 look much worse.
 
 This simulation suggests we have a high probability of achieving 95% CI widths of 1.2 or smaller with n=150 or higher.
 

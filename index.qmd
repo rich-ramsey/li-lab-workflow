@@ -43,23 +43,38 @@ Second, because the true parameter values are known by construction, they make i
 
 This is a first draft version of the document, and therefore I welcome constructive feedback on things that could be improved. 
 
-## License and citation
-
-© Rich Ramsey, ETH Zürich. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-```{r}
-#| eval: false
-
-@book{RamseyliLabworkflow2026,
-  title = {A Workflow for Experiment Planning and Data Analysis in Education Research},
-  author = {Ramsey, Richard},
-  year = {2026},
-  month = {10},
-  edition = {version 0.1},
-  url = {https://rich-ramsey.github.io/li-lab-workflow/}
-}
-```
-
 ## Acknowledgments
 
 Many thanks to Isabel Nigsch for helpful feedback on a previous version of this project.
+
+I used Claude (Anthropic) for drafting code, as well as editing parts of the text. 
+I reviewed and verified all suggestions.
+
+## License 
+
+© Rich Ramsey (2026). 
+
+Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Code licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+## Citation
+
+Please cite as:
+
+Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https://rich-ramsey.github.io/li-lab-workflow/. doi: TBC
+
+```{r}
+#| label: citation
+#| eval: false
+#| code-summary: "Show BibTeX entry"
+
+@book{ramsey-education-research-workflow-2026,
+  title = {A Workflow for Experiment Planning and Data Analysis in Education Research},
+  author = {Ramsey, Richard},
+  year = {2026},
+  month = {12},
+  version = {1.0.0},
+  url = {https://rich-ramsey.github.io/li-lab-workflow/}
+}
+```
