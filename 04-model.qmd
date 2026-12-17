@@ -2,42 +2,28 @@
 
 This chapter fits a Bayesian multi-level regression model to the data using [`brms`](https://paulbuerkner.com/brms/) [@burknerBrmsPackageBayesian2017] and [`CmdStan`](https://mc-stan.org/docs/cmdstan-guide/).
 The general approach largely follows Richard McElreath's textbook [@mcelreathStatisticalRethinkingBayesian2020] and adopts a maximal varying effects structure [@barrRandomEffectsStructure2013].
-`brms` is handy for many reasons, one of which being that it uses the same formula syntax as `lme4`, which many people in psychology are already familiar with.
+`brms` is handy for many reasons, one of which is that it uses the same formula syntax as `lme4`, which many people in psychology are already familiar with.
 
-And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by Krushcke & Liddell [@kruschkeBayesianNewStatistics2018].
-Figure 1 from @kruschkeBayesianNewStatistics2018 is especially informative, as it nicely compares and contrasts how estimation approaches to data analysis compare to other approaches (@fig-kruschke).
-
-![Adapted from Figure 1 in @kruschkeBayesianNewStatistics2018.](img/kruschke_fig1.png){#fig-kruschke fig-alt="Comparison of estimation, hypothesis testing, and other approaches to data analysis."}
-
-
+And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by @kruschkeBayesianNewStatistics2018.
+Figure 1 from @kruschkeBayesianNewStatistics2018 is especially informative, as it compares estimation with hypothesis testing, for both frequentist and Bayesian approaches (@fig-kruschke).
 
 ```{r}
 #| label: setup
 #| include: false
+
 ## load packages
-pkgs <- c(
-  "tidyverse",
-  "patchwork",
-  "ggdist",
-  "cmdstanr",
-  "brms",
-  "bayesplot",
-  "tidybayes",
-  "parallel",
-  "future",
-  "faux",
-  "furrr"
-)
-vapply(
-  pkgs,
-  library,
-  logical(1),
-  character.only = TRUE,
-  logical.return = TRUE
-)
+library(readr)
+library(dplyr)
+library(tibble)
+library(forcats)
+library(ggplot2)
+library(ggdist)
+library(cmdstanr)
+library(brms)
+library(parallel)
+library(future)
 
 ## set options
-## other settings
 options(
   brms.backend = "cmdstanr",
   mc.cores = parallel::detectCores(),
@@ -45,14 +31,17 @@ options(
   #future.rng.onMisuse = "ignore"
 ) ## automatically set in RStudio
 
+## check multicore settings
 supportsMulticore()
 
 detectCores()
 
+## setup parallel processing
 # plan(multicore)
 ## use multisession instead of multicore for Stan compatibility on Mac
-plan(multisession, workers = 7) ##
-# Set theme for all plots
+plan(multisession, workers = 7)
+
+## set theme for all plots
 theme_set(
   theme_bw() +
     theme(
@@ -61,6 +50,172 @@ theme_set(
       legend.position = "bottom"
     )
 )
+```
+
+```{r}
+#| label: fig-kruschke
+#| fig-cap: "Adapted from Figure 1 in @kruschkeBayesianNewStatistics2018. Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22. The Bayes factor is expressed in favour of the null, so values below 1 are evidence against the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92. This figure is also used in @ramsey-doing-psych-brain-science-2026"
+#| fig-width: 8
+#| fig-height: 5
+#| message: false
+#| warning: false
+#| code-fold: true
+
+# Colours (Okabe-Ito, colourblind-safe) and font
+col_freq <- "#D55E00"
+col_bayes <- "#0072B2"
+font_family <- "" # must be installed locally; "" = R default
+
+# Posterior is Beta(15, 5), which has its mode at 0.778 (matching the MLE)
+# and a 95% HDI of [0.56, 0.92], the values in Kruschke's figure.
+a <- 15
+b <- 5
+post_hdi <- c(0.56, 0.92)
+
+# One row per panel. NA = that panel doesn't use the column.
+# `headline` is plotmath (italic p, subscript on BF).
+panels <- tribble(
+  ~row                          , ~col          , ~colour   , ~est                  , ~lo         , ~hi         , ~headline                    ,
+  "Hypothesis test"             , "Frequentist" , col_freq  , NA                    , NA          , NA          , "bold(italic(p) == '0.031')" ,
+  "Hypothesis test"             , "Bayesian"    , col_bayes , NA                    , NA          , NA          , "bold(BF[0][1] == '0.22')"   ,
+  "Estimation with uncertainty" , "Frequentist" , col_freq  , 0.778                 , 0.53        , 0.92        , NA                           ,
+  "Estimation with uncertainty" , "Bayesian"    , col_bayes , (a - 1) / (a + b - 2) , post_hdi[1] , post_hdi[2] , NA
+) |>
+  mutate(
+    row = fct_inorder(row), # facet order = order above
+    col = fct_inorder(col),
+    test = row == "Hypothesis test",
+    title = c(
+      "p value (null hypothesis\nsignificance test)",
+      "Bayes factor",
+      "Maximum likelihood estimate\nwith 95% confidence interval",
+      "Posterior distribution with\n95% highest density interval"
+    ),
+    summary = sprintf(
+      "%s = %.3f\n95%% %s [%.2f, %.2f]",
+      if_else(col == "Frequentist", "MLE", "Mode"),
+      est,
+      if_else(col == "Frequentist", "CI", "HDI"),
+      lo,
+      hi
+    ),
+    # Vertical layout. With space = "free_y", each row's height is
+    # proportional to its y range, so these also set the row heights.
+    ymin = if_else(test, 0, -0.08),
+    ymax = if_else(test, 0.72, 0.78),
+    title_y = if_else(test, 0.5, 0.78)
+  )
+
+est_panels <- filter(panels, !test)
+test_panels <- filter(panels, test)
+
+# Posterior density on a grid, peak rescaled to 0.5 (the y axis is only
+# for layout). Facet columns are copied from the Bayesian estimation panel.
+posterior <- tibble(x = seq(0, 1, by = 0.002)) |>
+  mutate(
+    y = 0.5 * dbeta(x, a, b) / max(dbeta(x, a, b)),
+    in_hdi = between(x, post_hdi[1], post_hdi[2])
+  ) |>
+  cross_join(select(filter(est_panels, col == "Bayesian"), row, col))
+
+ggplot(panels, aes(x = 0.5)) +
+  # Set each row's y range
+  geom_blank(aes(ymin = ymin, ymax = ymax)) +
+  # Posterior: full density light, HDI region darker
+  geom_area(data = posterior, aes(x, y), fill = col_bayes, alpha = 0.2) +
+  geom_area(
+    data = filter(posterior, in_hdi),
+    aes(x, y),
+    fill = col_bayes,
+    alpha = 0.55
+  ) +
+  # Estimation panels: dotted guide at the estimate, interval bar, open point, summary
+  geom_segment(
+    data = est_panels,
+    aes(x = est, xend = est, y = 0, yend = 0.5, colour = colour),
+    linetype = "22",
+    linewidth = 0.4
+  ) +
+  geom_segment(
+    data = est_panels,
+    aes(x = lo, xend = hi, y = 0, yend = 0, colour = colour),
+    linewidth = 2.4
+  ) +
+  geom_point(
+    data = est_panels,
+    aes(est, 0, colour = colour),
+    size = 3.4,
+    shape = 21,
+    fill = "white",
+    stroke = 1.5
+  ) +
+  geom_text(
+    data = est_panels,
+    aes(0.02, 0.5, label = summary),
+    hjust = 0,
+    vjust = 1,
+    lineheight = 0.95,
+    size = 3.9,
+    family = font_family,
+    colour = "grey20"
+  ) +
+  # Hypothesis-test panels: coloured column header and headline result
+  geom_label(
+    data = test_panels,
+    aes(y = ymax, label = col, fill = colour),
+    vjust = 1,
+    colour = "white",
+    fontface = "bold",
+    size = 5,
+    family = font_family,
+    linewidth = 0,
+    label.padding = unit(0.35, "lines"),
+    label.r = unit(0.3, "lines")
+  ) +
+  geom_text(
+    data = test_panels,
+    aes(y = 0.1, label = headline, colour = colour),
+    parse = TRUE,
+    size = 8,
+    family = font_family
+  ) +
+  # Panel titles (all four)
+  geom_text(
+    aes(y = title_y, label = title),
+    vjust = 1,
+    size = 3.9,
+    lineheight = 0.9,
+    family = font_family,
+    colour = "grey35"
+  ) +
+  scale_colour_identity() +
+  scale_fill_identity() +
+  scale_x_continuous(
+    breaks = c(0, 0.5, 1),
+    labels = c("0", "0.5", "1"),
+    expand = expansion(mult = 0.04)
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.02))) +
+  facet_grid(
+    row ~ col,
+    switch = "y",
+    scales = "free_y",
+    space = "free_y",
+    labeller = labeller(row = label_wrap_gen(width = 12))
+  ) +
+  coord_cartesian(clip = "off") +
+  labs(x = NULL, y = NULL) +
+  theme_minimal(base_size = 14, base_family = font_family) +
+  theme(
+    plot.background = element_rect(fill = "white", colour = NA),
+    panel.grid = element_blank(),
+    panel.border = element_rect(fill = NA, colour = "grey85"),
+    panel.spacing = unit(0.9, "lines"),
+    axis.text.y = element_blank(),
+    strip.text.x = element_blank(), # replaced by the coloured headers
+    strip.text.y.left = element_text(angle = 0, hjust = 0.5, face = "bold"),
+    strip.placement = "outside"
+  )
 ```
 
 ## Read in the data 
@@ -85,7 +240,7 @@ head(dat)
 
 ## Plot and check
 
-This just feels like good practice to take a look at the data again.
+This just feels like good practice to look at the data again.
 
 ```{r}
 #| label: summarise-and-plot
@@ -158,36 +313,40 @@ print(p1)
 
 ## Fit a model
 
-Fit a "maximal" model as specified by the design.
-
-Maximal varying effects (varying effects are "random" effects in frequentist language) model that is specified by the design.
-See this paper by Barr et al., (2013) for a clear justification of taking the "maximal" approach:
-<https://www.sciencedirect.com/science/article/abs/pii/S0749596X12001180>
+Here we fit a "maximal" model, which includes all varying effects specified by the design.
+Varying effects are called "random" effects in frequentist language.
+See @barrRandomEffectsStructure2013 for a clear justification of the "maximal" approach.
 
 To help develop understanding, I will build up to the maximal model here by showing the formulas for two other models first.
 
-1. A single level model formula.
+1. A single-level model, with no varying effects.
 
-```
-formula <- bf(correct ~ group + pre_score_z)
-```
+   ```r
+   formula <- bf(
+     correct ~ group + pre_score_z
+   )
+   ```
 
-2. Add varying intercepts by pid.
+2. Add varying intercepts by participant (`pid`).
 
-```
-formula <- bf(correct ~ group + pre_score_z +
-    (1 | pid))
-```
+   ```r
+   formula <- bf(
+     correct ~ group + pre_score_z +
+       (1 | pid)
+   )
+   ```
 
-3. Add varying intercepts and slopes by item_id.
+3. Add varying intercepts and varying slopes for group by item (`item_id`).
 
-```
-formula <- bf(correct ~ group + pre_score_z +
-    (1 | pid),
-    (1 + group | item_id))
-```
+   ```r
+   formula <- bf(
+     correct ~ group + pre_score_z +
+       (1 | pid) +
+       (1 + group | item_id)
+   )
+   ```
 
-But in the below, we will only fit one model, using formula 3.
+But in the below, we will only fit one model using formula 3.
 
 ```{r}
 #| label: fit-model-b2
@@ -202,10 +361,10 @@ formula <- bf(
     (1 + group | item_id)
 )
 
-## priors
+## check priors
 get_prior(formula, data = dat, family = bernoulli())
 
-## priors
+## set priors
 priors <- c(
   prior(normal(0, 2), class = Intercept),
   prior(normal(0, 1), class = b),
@@ -213,6 +372,7 @@ priors <- c(
   prior(lkj(2), class = cor)
 )
 
+## fit the model
 fit_b2 <- brm(
   formula = formula,
   data = dat,
@@ -236,9 +396,10 @@ fit_b2 <- brm(
 fit_b2 <- readRDS("models/fit_b2.rds")
 # Summary
 summary(fit_b2)
-# Diagnotics
+# Diagnostics
 pp_check(fit_b2, ndraws = 100, type = "bars_grouped", group = "group")
 ```
+
 At this point, you would run various model checks such as plotting chain convergence and other model checking metrics.
 These are skipped for now, given that this is a simple test workflow. 
 But the basic idea would be that you wouldn't go to the next step of inference if the model had not been built in a satisfactory manner.

@@ -5,13 +5,68 @@ For a good summary of various approaches to sample size planning, see this paper
 Here is a table from the paper (@tbl-lakens-justification).
 
 ```{r}
+#| label: setup
+#| include: false
+
+## load packages
+library(readr)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(stringr)
+library(forcats)
+library(purrr)
+library(ggplot2)
+library(ggdist)
+library(knitr)
+library(kableExtra)
+library(cmdstanr)
+library(brms)
+library(bayesplot)
+library(tidybayes)
+library(faux)
+library(parallel)
+library(future)
+library(furrr)
+library(tinytable)
+
+## set options
+options(
+  brms.backend = "cmdstanr",
+  mc.cores = parallel::detectCores(),
+  future.fork.enable = TRUE
+  #future.rng.onMisuse = "ignore"
+) ## automatically set in RStudio
+
+## check multicore settings
+supportsMulticore()
+
+detectCores()
+
+## setup parallel processing
+# plan(multicore)
+## use multisession instead of multicore for Stan compatibility on Mac
+plan(multisession, workers = 7) ##
+
+# Set theme for all plots
+theme_set(
+  theme_bw() +
+    theme(
+      text = element_text(size = 18, face = "bold"),
+      title = element_text(size = 18, face = "bold"),
+      legend.position = "bottom"
+    )
+)
+```
+
+```{r}
 #| label: tbl-lakens-justification
 #| tbl-cap: "Types of justification for sample size decisions, and when each
 #|   applies. Adapted from Lakens (2022)."
 #| code-fold: true
-library(kableExtra)
+#| echo: false
 
-lakens_table <- tibble::tibble(
+lakens_table <- tibble(
   `Type of Justification` = c(
     "Measure entire population",
     "Resource constraints",
@@ -30,20 +85,20 @@ lakens_table <- tibble::tibble(
   )
 )
 
-if (knitr::is_html_output()) {
+if (is_html_output()) {
   lakens_table |>
-    knitr::kable(align = "ll") |>
-    kableExtra::kable_styling(
+    kable(align = "ll") |>
+    kable_styling(
       bootstrap_options = c("striped", "hover"),
       full_width = TRUE
     ) |>
-    kableExtra::column_spec(1, bold = TRUE, width = "25%") |>
-    kableExtra::column_spec(2, width = "75%")
+    column_spec(1, bold = TRUE, width = "25%") |>
+    column_spec(2, width = "75%")
 } else {
   lakens_table |>
-    tinytable::tt(width = c(0.25, 0.75)) |>
-    tinytable::style_tt(j = 1, bold = TRUE) |>
-    tinytable::theme_striped()
+    tt(width = c(0.25, 0.75)) |>
+    style_tt(j = 1, bold = TRUE) |>
+    theme_striped()
 }
 ```
 
@@ -66,6 +121,7 @@ So, I would recommend becoming familiar with G\*Power.
 #| label: tbl-lakens-evaluation
 #| tbl-cap: "Ways to evaluate which effect sizes are interesting when planning a study. Adapted from Lakens (2022)."
 #| code-fold: true
+#| echo: false
 lakens_table_eval <- tibble::tibble(
   `Type of Evaluation` = c(
     "Smallest effect size of interest",
@@ -85,20 +141,20 @@ lakens_table_eval <- tibble::tibble(
   )
 )
 
-if (knitr::is_html_output()) {
+if (is_html_output()) {
   lakens_table_eval |>
-    knitr::kable(align = "ll") |>
-    kableExtra::kable_styling(
+    kable(align = "ll") |>
+    kable_styling(
       bootstrap_options = c("striped", "hover"),
       full_width = TRUE
     ) |>
-    kableExtra::column_spec(1, bold = TRUE, width = "25%") |>
-    kableExtra::column_spec(2, width = "75%")
+    column_spec(1, bold = TRUE, width = "25%") |>
+    column_spec(2, width = "75%")
 } else {
   lakens_table_eval |>
-    tinytable::tt(width = c(0.25, 0.75)) |>
-    tinytable::style_tt(j = 1, bold = TRUE) |>
-    tinytable::theme_striped()
+    tt(width = c(0.25, 0.75)) |>
+    style_tt(j = 1, bold = TRUE) |>
+    theme_striped()
 }
 ```
 
@@ -106,7 +162,7 @@ But, if you want to plan a study that does try to capture the nested or multi-le
 And we need to harness the power of data simulation.
 So, if you're a sucker for punishment, and if you want a more involved and simulated-based approach, then continue reading. 
 
-The approach is primarily based on two resources: a series of [blog posts](https://solomonkurz.netlify.app/tags/power/) by Solomon Kurz, and an R package called [{faux}](https://www.scienceverse.org/faux/) by Lisa DeBruine (see this [talk](https://www.youtube.com/watch?v=O8YRgcgsk2s)). 
+The approach is primarily based on two resources: a series of [blog posts](https://solomonkurz.netlify.app/tags/power/) by Solomon Kurz, and an R package called [`faux`](https://www.scienceverse.org/faux/) by Lisa DeBruine (see this [talk](https://www.youtube.com/watch?v=O8YRgcgsk2s)). 
 There are also many other simulation-based approaches to plan studies with multi-level models - see the bottom of this [link](https://www.scienceverse.org/faux/) for details. 
 And more generally, I would strongly recommend using data simulation more generally for a variety of reasons throughout the scientific workflow that extend beyond planning [@gelman2024before; @debruineUnderstandingMixedEffectsModels2021]. 
 See these [slides](https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide) by Lisa DeBruine for a nice summary.
@@ -118,63 +174,11 @@ The basic approach that I follow here is as follows:
 3. Use the model to guide expectations on multi-level structure.
 4. Use simulations to vary parameters and guide sample size decisions.
 
-```{r}
-#| label: setup
-#| include: false
-## load packages
-pkgs <- c(
-  "tidyverse",
-  "patchwork",
-  "ggdist",
-  "cmdstanr",
-  "brms",
-  "bayesplot",
-  "tidybayes",
-  "parallel",
-  "future",
-  "faux",
-  "furrr"
-)
-vapply(
-  pkgs,
-  library,
-  logical(1),
-  character.only = TRUE,
-  logical.return = TRUE
-)
-
-## set options
-## other settings
-options(
-  brms.backend = "cmdstanr",
-  mc.cores = parallel::detectCores(),
-  future.fork.enable = TRUE
-  #future.rng.onMisuse = "ignore"
-) ## automatically set in RStudio
-
-supportsMulticore()
-
-detectCores()
-
-# plan(multicore)
-## use multisession instead of multicore for Stan compatibility on Mac
-plan(multisession, workers = 7) ##
-# Set theme for all plots
-theme_set(
-  theme_bw() +
-    theme(
-      text = element_text(size = 18, face = "bold"),
-      title = element_text(size = 18, face = "bold"),
-      legend.position = "bottom"
-    )
-)
-```
-
 ## Read in the data and models
 
-Here we use simulated data, which is based on some of Ipek's PhD data. 
+Here we use simulated data, which is based on the structure of existing data from a PhD student project. 
 So this is not real data, it is synthetic. 
-But it has the structure of the dataset collected by Ipek. 
+But it has the structure of the dataset previously collected in the lab. 
 And this is useful when it comes to guiding expectations regarding such things as typical effect sizes and variability that one might expect from very similar research designs, measures, populations and sample sizes.
 
 Here we read the data in and simplify the research design for the ease of this worked example.
@@ -199,7 +203,7 @@ head(sim_dat)
 # summary(sim_dat)
 ```
 
-read models (if already computed, as they have been in this example project)
+Read models (if already computed, as they have been in this example project).
 
 ```{r}
 #| label: read-models
@@ -210,7 +214,7 @@ fit_b1 <- readRDS("models/fit_b1.rds")
 
 ## Summarise and plot the data
 
-summarise 
+Summarise the data.
 
 ```{r}
 #| label: summarise-sim-data
@@ -228,7 +232,7 @@ head(sim_summary)
 # glimpse(sim_summary)
 ```
 
-plot 
+And now plot the data. 
 
 ```{r}
 #| label: plot-sim-data
@@ -292,27 +296,40 @@ print(p1)
 
 ## Fit a model
 
-Fit a "maximal" model as specified by the design.
-
-Maximal varying effects (varying effects are "random" effects in frequentist language) model that is specified by the design.
-See this paper by Barr et al., (2013) for a clear justification of taking the "maximal" approach:
-<https://www.sciencedirect.com/science/article/abs/pii/S0749596X12001180>
+Here we fit a "maximal" model, which includes all varying effects specified by the design.
+Varying effects are called "random" effects in frequentist language.
+See @barrRandomEffectsStructure2013 for a clear justification of the "maximal" approach.
 
 To help develop understanding, I will build up to the maximal model here by showing the formulas for two other models first.
 
-1. A single level model formula.
-formula <- bf(correct ~ group + pre_score_z)
+1. A single-level model, with no varying effects.
 
-2. Add varying intercepts by pid.
-formula <- bf(correct ~ group + pre_score_z +
-    (1 | pid))
+   ```r
+   formula <- bf(
+     correct ~ group + pre_score_z
+   )
+   ```
 
-3. Add varying intercepts and slopes by item_id.
-formula <- bf(correct ~ group + pre_score_z +
-    (1 | pid),
-    (1 + group | item_id))
+2. Add varying intercepts by participant (`pid`).
 
-But in the below, we will only fit one model, using formula 3.
+   ```r
+   formula <- bf(
+     correct ~ group + pre_score_z +
+       (1 | pid)
+   )
+   ```
+
+3. Add varying intercepts and varying slopes for group by item (`item_id`).
+
+   ```r
+   formula <- bf(
+     correct ~ group + pre_score_z +
+       (1 | pid) +
+       (1 + group | item_id)
+   )
+   ```
+
+But in the below, we will only fit one model using formula 3.
 
 ```{r}
 #| label: fit-model-b1
@@ -368,7 +385,7 @@ pp_check(fit_b1, ndraws = 100, type = "bars_grouped", group = "group")
 Only read this section if you want to read more on understanding effect sizes in logisitic regression.
 
 Before running simulations, it is worth establishing a clear mapping between the model's native parameterisation and effect sizes that are interpretable to a general audience. 
-This section documents that mapping as a reference point for collaborators and for later simulation design.
+This section documents that mapping as a reference point for collaborators and for later guidance on simulation-based design choices.
 
 ### The scale problem
 
@@ -407,9 +424,10 @@ plogis(-0.17) # control group baseline: ~0.46
 plogis(-0.17 + 0.15) # embodied group:         ~0.50
 ```
 
-The implied effect in plain language: at average pre-test score, the model estimates roughly **46% correct in control vs. 50% correct in embodied** — a difference of approximately 4 percentage points (Δ*p* ≈ 0.04).
+The implied effect in plain language: for an average participant with an average pre-test score, answering an average item, the model estimates roughly **46% correct in control vs. 50% correct in embodied**, a difference of approximately 4 percentage points (Δ*p* ≈ 0.04).
 
-Note that this calculation uses fixed-effect point estimates only and ignores varying effects, so it represents the population-average probability for a hypothetical average item and participant. 
+Note that this calculation uses fixed-effect point estimates only and sets the varying effects to zero.
+It therefore represents the predicted probability for a hypothetical average participant on a hypothetical average item, rather than the average probability across all participants and items.
 Individual participants and items vary substantially around this value (see the varying effects SDs in `summary(fit_b1)`).
 
 #### Scale 3 — Cohen's *h*
@@ -436,9 +454,11 @@ These values define the simulation grid used in @sec-sims.
 #| tbl-cap: "Effect size translations from log-odds to interpretable scales,
 #|   anchored at the estimated baseline probability for the control group
 #|   (p ≈ 0.46, corresponding to an intercept of −0.17 on the log-odds scale)."
+#| code-fold: false
+#| echo: false
 intercept <- -0.17
 
-effect_sizes <- tibble::tibble(
+effect_sizes <- tibble(
   label = c("Observed (model estimate)", "Small", "Medium", "Large"),
   log_odds = c(0.15, 0.40, 0.87, 1.39),
   OR = round(exp(log_odds), 2),
@@ -450,9 +470,9 @@ effect_sizes <- tibble::tibble(
     2
   )
 ) |>
-  dplyr::select(label, log_odds, OR, p_control, p_embodied, delta_p, cohens_h)
+  select(label, log_odds, OR, p_control, p_embodied, delta_p, cohens_h)
 
-knitr::kable(
+kable(
   effect_sizes,
   col.names = c(
     "Label",
@@ -468,28 +488,30 @@ knitr::kable(
 ```
 
 The simulation grid varies `β` across these four levels, crossed with a range of sample sizes. 
-The log-odds value enters the data-generating process directly; the remaining columns are reported to make clear what each simulation scenario corresponds to substantively.
+The log-odds value enters the data-generating process directly. 
+The remaining columns are reported to make clear what each simulation scenario corresponds to substantively.
 
 ## From effect sizes to posterior inference
 
-Once a simulated dataset has been generated and a model fitted, effect sizes are recovered on the probability scale using `add_epred_draws()`, rather than point estimates. 
-This properly propagates both parameter uncertainty and the varying effects structure:
+Once a simulated dataset has been generated and a model fitted, we can use `add_epred_draws()` to express the effect on the probability scale.
+Unlike the point estimates used above, this gives a full posterior distribution, so it carries through the uncertainty in the fixed effects.
+Setting `re_formula = NA` leaves out the varying effects, so the predictions are for an average participant on an average item:
 
 ```{r}
 #| label: epred-workflow
 #| eval: false
 #| code-fold: false
 # newdata grid: one row per group, pre_score_z held at 0
-nd <- tibble::tibble(
+nd <- tibble(
   group = c("control", "embodied"),
   pre_score_z = 0
 )
 
 # posterior over Δp for a single fitted model
-delta_p_post <- b_sim |>
-  tidybayes::add_epred_draws(newdata = nd) |>
-  tidybayes::compare_levels(.epred, by = group) |>
-  dplyr::summarise(
+delta_p_post <- sim_b1 |>
+  add_epred_draws(newdata = nd, re_formula = NA) |>
+  compare_levels(.epred, by = group) |>
+  summarise(
     median = median(.epred),
     q025 = quantile(.epred, 0.025),
     q975 = quantile(.epred, 0.975),
@@ -510,7 +532,7 @@ In a Bayesian simulation study, the most natural design target is **posterior pr
 Across simulation iterations, we can summarise:
 
 - **Directional accuracy**: proportion of iterations where the posterior median is in the correct direction.
-- **95% CI exclusion**: proportion of iterations where the 95% credible interval on Δ*p* excludes zero (the NHST-adjacent criterion).
+- **95% CI exclusion**: proportion of iterations where the 95% credible interval on Δ*p* excludes zero (the NHST-adjacent criterion) or some other more relevant and justifiable value.
 - **Interval width**: mean width of the 95% CI on Δ*p* across iterations — how precisely can we estimate the accuracy difference at a given *N*?
 
 The last metric is arguably the most useful for design decisions: rather than asking "can we detect the effect?", we ask "how precisely can we characterise it?". 
@@ -524,8 +546,8 @@ This is not a mechanical step.
 It is a scientific one: the goal is to arrive at the simulation with a clear sense of *what we are trying to learn* and *what design choices are still open*.
 
 The three questions below are not independent. 
-They have a natural dependency structure, and working through them in order prevents a common error in study planning — optimising precision for an effect that may not be worth pursuing, or scaling up a design that could be restructured more efficiently.
-For some really helpful background context to effect sizes in psychological research more generally, I recommend first reading this paper by Funder and Ozer [@funderEvaluatingEffectSize2019].
+They have a natural dependency structure, and working through them in order may minimise the chances of developing a study that optimises precision for an effect that may not be worth pursuing, or scaling up a design that could be restructured more efficiently.
+For some really helpful background context to effect sizes in psychological research more generally, I recommend first reading this paper by @funderEvaluatingEffectSize2019.
 
 ### Is the effect plausibly large enough to be worth pursuing?
 
@@ -537,54 +559,55 @@ As the effect size table in @sec-effect-sizes shows, even the upper bound of the
 The lower bound is consistent with no effect or even a small negative effect.
 
 This is not a reason to abandon the research question. 
-But it does frame the simulation work that follows: we are not in a situation where the effect is clearly present and the only question is how much data we need to estimate it precisely. 
+But it does frame the simulation work that follows: we are not in a situation where the effect is clearly present, and the only question is how much data we need to estimate it precisely. 
 We are in a situation where we need to ask:
 
 - What is the **minimum effect size that would be theoretically meaningful** or
-  practically relevant for this intervention? If a 4pp improvement in accuracy
-  is too small to justify adoption, then we need a design sensitive enough to
-  rule it *out* as well as detect it when present.
+  practically relevant in this context? If a 4 percentage point improvement in accuracy is too small to justify adoption, then we need a design sensitive enough to rule it *out* as well as detect it when present.
 - What does the **wider literature** on embodied learning suggest about plausible
-  effect magnitudes? If comparable interventions typically produce effects in the
-  10–20pp range, the pilot estimate is consistent with that and the question
-  shifts to precision. If the literature suggests larger effects, the pilot may
-  be flagging a design problem rather than a small true effect.
+  effect magnitudes? If comparable manipulations typically produce effects in the
+  10–20 percentage point range, and the pilot estimate is consistent with that kind of range, then the question shifts to precision. If the literature suggests larger effects, the pilot may be flagging a design problem rather than a small true effect.
 
 The simulation grid in @sec-sims varies β across the range established in @sec-effect-sizes precisely to avoid committing to a single assumed effect size.
 Power and precision are reported as a function of β or sample size, so the reader can evaluate their own substantive threshold on the resulting curves.
 
 ### What does more data buy us, and how much more is feasible?
 
-Assuming the effect is worth pursuing, the next question is whether *more of the same design* — more participants, same between-person structure — is a viable path to adequate precision.
+Assuming the effect is worth pursuing, the next question is whether *more of the same design* (i.e., more participants, same between-person structure) is a viable path to adequate precision.
 
 Two features of the pilot data are relevant here.
 
 First, the **between-person variance is large**: the varying intercept SD for participants is estimated at 1.03 on the log-odds scale. 
 This is substantial.
-It means there is considerable variability in overall accuracy across individuals, and this variability is pure noise in a between-person comparison — it inflates the uncertainty around the group effect without contributing any information about it. 
+It means there is considerable variability in overall accuracy across individuals, and this variability is pure noise in a between-person comparison.
+It inflates the uncertainty around the group effect without contributing any information about it. 
 Any between-person design is fighting against this variance.
 
 Second, the **item-level variance is also non-trivial** (SD(item intercept) = 1.24), and there is a varying slope for group across items (SD = 0.19). 
 This means the effect of the intervention varies somewhat across items, which adds a further source of uncertainty that does not disappear with more participants.
 
-We can already form a rough expectation before simulating: increasing N within the current between-person design will reduce uncertainty in the group effect, but the rate of return will be modest because a large share of the residual variance is structural (between persons, between items) rather than reducible by adding participants alone. 
+We can already form a rough expectation before simulating. 
+Increasing N within the current between-person design will reduce uncertainty in the group effect, but the rate of return will be modest because a large share of the residual variance is structural (between persons, between items) rather than reducible by adding participants alone. 
 The simulations in @sec-sims quantify this explicitly, but the pilot data already suggest we should think carefully about whether there is a more efficient design available (see @sec-design-change below).
 
-A practical consideration also applies here: what sample sizes are actually feasible? 
+A practical consideration also applies here. 
+What sample sizes are actually feasible? 
 The current dataset has 108 participants. 
-Doubling to ~200 may be straightforward; scaling to 500+ may not be. 
+Doubling to ~200+ may be straightforward, but scaling to 500+ may not be. 
 The simulation section reports precision as a function of N across a range that spans plausible sample size, so collaborators can make an informed judgement about whether the precision gain at a given N justifies the recruitment cost.
 
 ### Does the design itself need to change? {#sec-design-change}
 
 This is often the highest-leverage question, and one that is easy to overlook when the default assumption is that a larger version of the current design is the natural next step.
 
-The current design is **between-person**: each participant is assigned to either the control or embodied condition, contributing data to one group only. 
-The large between-person variance identified above (SD ≈ 1.03) is a direct cost of this design choice: individual differences in general accuracy are confounded with the group comparison, and the only way to separate them is through random assignment — which works in expectation but leaves substantial residual uncertainty at any finite N.
+The current design is **between-person**.
+Each participant is assigned to either the control or embodied condition, contributing data to one group only. 
+The large between-person variance identified above (SD ≈ 1.03) is a direct cost of this design choice. 
+Random assignment prevents individual differences from systematically favouring one group, but chance differences between the groups remain, and these add uncertainty to the estimated group effect.
 
 A **within-person (crossover) design**, in which each participant experiences both conditions (on different items or at different time points), would partition out this between-person variance entirely. 
 The "group" comparison would then be estimated from within-person differences, removing the largest single source of noise in the current model. 
-In practical terms, this is often equivalent to running a study with substantially more participants for the same data collection effort — though it introduces its own considerations (order effects, fatigue, item overlap).
+In practical terms, this is often equivalent to running a study with substantially more participants for the same data collection effort, although it introduces its own considerations (order effects, fatigue, item overlap).
 And for many research designs in psychology and education research, it is simply not possible to use a within-person design. 
 
 ### Summary: a decision sequence
@@ -611,10 +634,10 @@ They are a tool for navigating these decisions with the pilot data as a starting
 ### Background sources 
 
 The basic structure and code follows the examples outlined by Solomon Kurz in his
-'power' blog [posts](https://solomonkurz.netlify.app/tags/power/), and Lisa DeBruine's R package [faux{}](https://www.scienceverse.org/faux/) [@debruineUnderstandingMixedEffectsModels2021]. 
-The faux package [vignettes](https://www.scienceverse.org/faux/articles/) are particularly useful and worthwhile working through.
+'power' blog [posts](https://solomonkurz.netlify.app/tags/power/), and Lisa DeBruine's R package [`faux`](https://www.scienceverse.org/faux/) [@debruineUnderstandingMixedEffectsModels2021]. 
+The `faux` package [vignettes](https://www.scienceverse.org/faux/articles/) are particularly useful and worthwhile working through.
 
-You could also look at these examples by Rich, which show how you might simulate multi-level data for a range of factorial designs: [https://github.com/rich-ramsey/sim_demo](https://github.com/rich-ramsey/sim_demo).
+You could also look at some examples that I wrote, which show how you might simulate multi-level data for a range of factorial designs: [https://github.com/rich-ramsey/sim_demo](https://github.com/rich-ramsey/sim_demo).
 
 ### General approach 
 
@@ -632,7 +655,7 @@ The basic workflow is as follows:
 Let's just pretend that this is a single level model (no varying effects) with two groups and one testing time.
 Maybe not a sensible design, but useful for thinking about simulating data.
 There are just two fixed effects. 
-b0 - intercept (control group) and b1 (embodied group estimate).
+b0 is the intercept (control group) and b1 is the effect of group (embodied group estimate).
 
 ```{r}
 #| label: create-d0
@@ -690,36 +713,25 @@ d0 |>
 The point here is just to see that a "fixed effect only" model has the same probability estimate for all participants (dots in the plot) and all items (facets in the plot).
 That is nothing new, it merely shows what a fixed-effects only model is doing.
 And it makes clear the relatively unrealistic assumptions that that kind of model entails.
-It is not that these models cannot be useful, just that when you study human beings, as well as a variety of different stimuli/items, they are likely to be more variable.
-And for this kind of fixed-effects only model, if you are ok with using frequentist stats, then a programme like G*Power would be fine to give you a ballpark estimate of power. 
+It is not that these models cannot be useful, just that when you study human beings, as well as a variety of different stimuli/items, they are likely to be more variable than is captured by this kind of model.
+And for this kind of fixed-effects only model, if you are OK with using frequentist stats, then a programme like G*Power would be fine to give you a ballpark estimate of power. 
 But in most cases, a more complex model would seem better suited to studying human behaviour [@barrRandomEffectsStructure2013; @mcelreathStatisticalRethinkingBayesian2020]. 
 
 #### A more realistic model
 
 We already have the model object (fit_b1) fitted to existing data, so (1) in the above workflow has been completed.
 
-Look at the model as a reminder
+Look at the model summary as a reminder.
 
 ```{r}
 #| label: read-model-fit-b1
-#| code-fold: false
+#| code-fold: true
 ## read in the model if necessary
 # fit_b1 <- readRDS("models/fit_b1.rds")
 summary(fit_b1)
-
-## and look at the data
-# head(sim_dat)
-# summary(sim_dat)
-
-## 432 / 8 items = 54 pids per group
-
-# sim_dat |>
-#   group_by(group) |>
-#   distinct(item_id) |>
-#   arrange(group, item_id)
 ```
 
-set some values based on the model
+Set some values based on the model.
 
 ```{r}
 #| label: set-values-d1
@@ -745,7 +757,7 @@ r01i <- -0.11 # correlation between varying effects 0 and 1 for items
 u0s_sd <- 1.03 # varying intercept SD for subjects
 ```
 
-Create the data using faux
+Create the data using the `faux` package. 
 
 ```{r}
 #| label: create-d1
@@ -773,7 +785,7 @@ d1 <- add_random(subj = subj_n, item = item_n) |>
 head(d1)
 # glimpse(d1)
 
-## run some checks
+## run some checks - some of these have been commented out. Uncomment them to run them yourself.
 
 ## test it for row 1 of the dataframe
 # y = b0    + u0s   + u0i   + (b1   + u1i)  * group_contrast + b2   * pre_score_z
@@ -799,27 +811,15 @@ head(d1)
 #   group_by(subj, group) |>
 #   tally()
 
-## quick plots
+## a quick plot
 d1 |>
   ggplot(aes(x = group, y = prob, colour = group, fill = group)) +
   geom_jitter(alpha = 0.5, height = 0, width = 0.3) +
   scale_y_continuous(limits = c(0, 1)) +
   facet_wrap(~item, nrow = 2)
-
-# d1 |>
-#   ggplot(aes(x = group, y = prob, colour = group)) +
-#   geom_boxplot(alpha = 0.5)
-
-# d1 |>
-#   ggplot(aes(x = group, y = prob, colour = group, fill = group)) +
-#   geom_violin(alpha = 0.5)
-
-# d1 |>
-#   ggplot(aes(x = prob, colour = group, fill = group)) +
-#   geom_density(alpha = 0.5)
 ```
 
-and some notes of the params
+Add a table with some notes on the parameters.
 
 ```{r}
 #| label: tbl-dgp-terms
@@ -827,7 +827,10 @@ and some notes of the params
 #|   Each term corresponds directly to a parameter estimated by model `fit_b1`.
 #|   group_contrast = 0 for control participants, so the entire group effect
 #|   term drops out for that group."
-dgp_terms <- tibble::tibble(
+#| code-fold: false
+#| echo: false
+#| tbl-colwidths: [22, 20, 20, 38]
+dgp_terms <- tibble(
   Term = c(
     "`b0`",
     "`u0s`",
@@ -858,7 +861,7 @@ dgp_terms <- tibble::tibble(
   )
 )
 
-knitr::kable(
+kable(
   dgp_terms,
   col.names = c("Term", "Type", "Value", "Interpretation"),
   align = "llll"
@@ -912,7 +915,9 @@ summary(sim_b1)
 pp_check(sim_b1, ndraws = 100, type = "bars_grouped", group = "group")
 ```
 
-and now we can update the fit to save time
+And now we can update the fit to save time.
+
+First, simulate new data and have a look.
 
 ```{r}
 #| label: create-d2
@@ -945,14 +950,11 @@ d2 |>
   geom_jitter(alpha = 0.5, height = 0, width = 0.3) +
   scale_y_continuous(limits = c(0, 1)) +
   facet_wrap(~item, nrow = 2)
-
-# d2 |>
-#   ggplot(aes(x = group, y = prob, colour = group)) +
-#   geom_boxplot(alpha = 0.5)
 ```
 
-and now update the fit - this is probably unnecessary here, as the model fits are fast anyway.
-But it would be useful for fits that take a longer period of time.
+And now update the fit.
+Using the update function is probably unnecessary here, as the model fits are fast anyway.
+But it would be useful for model fits that take a longer period of time.
 
 ```{r}
 #| label: update-sim-b1
@@ -1022,15 +1024,19 @@ sim(subj_n = 100)
 # and you can vary any parameters, as you wish.
 ```
 
-### Iterate through multiple sims
+### Iterate through multiple simulations
 
-let's scale it up to multiple reps and only save the parameters of interest rather than the full brms model and the data.
+Let's scale it up to multiple repeated iterations and only save the parameters of interest rather than the full brms model and the data.
 
-Note 1: the advantage of not saving the brms model and data is that it saves memory, which can easily be exhausted with 1000s of sims.
-The disadvantage is that you data and models cannot be explored/summarised afterwards because they are not kept.
+Note 1: the advantage of not saving the brms model and data is that it saves memory, which can easily be exhausted with 1000s of simulations.
+The disadvantage is that your data and model objects cannot be explored/summarised afterwards because they are not kept.
+This just means you want to pilot and test which variables you want to keep before running 1000s of simulations.
 
-Note 2: model size/complexity of course determines how long this process will take. e.g., if a model takes 10s, 1 minute or 5 hours to build, then there are legitimate constraints placed on simulations and maybe using a HPC like Euler might be useful.
+Note 2: model size/complexity of course determines how long this process will take.
+For example, if a model takes 10s, 1 minute or 5 hours to build, then there are legitimate constraints placed on simulations and maybe using a higher performance computing cluster might be useful, or even necessary in some situations.
 
+Here is an example of how you might run 100 iterations (rep) and vary 3 sample sizes (subj_n) and 4 effect sizes (b1). 
+Some of the code below is more complicated than it needs to be because I tried to show how you might use parallel processing via the `furrr` package to speed things up.
 
 ```{r}
 #| label: run-sims
@@ -1055,7 +1061,7 @@ x_100 <- crossing(
       },
       .options = furrr_options(
         seed = TRUE,
-        packages = c("brms", "tidyverse")
+        packages = c("brms", "tibble")
       ),
       .progress = TRUE
     )
@@ -1078,6 +1084,9 @@ write_csv(p_100, "data/p_100_sims.csv")
 
 ### Quick plots and summaries
 
+The intercept and pre_score_z parameters should be fairly constant as it does not vary by the effect size b1. 
+And of course, b1 should vary and be in touching distance to the target values.
+
 ```{r}
 #| label: plot-params
 ## read in if previously computed
@@ -1087,25 +1096,13 @@ p_100 <- read_csv(
 )
 # head(p_100)
 
-## quick plot
-# p_100 |>
-#   ggplot(aes(x = parameter, y = Estimate)) +
-#   stat_halfeye(alpha = 0.7) +
-#   facet_grid(fct_rev(as.factor(b1)) ~ subj_n)
-
-## summary
-## quick look
-# p_100 |>
-#   group_by(subj_n, b1, parameter) |>
-#   median_qi(Estimate) |>
-#   print(n = Inf)
-
-## save it
+## summarise
 param_qi <- p_100 |>
   group_by(subj_n, b1, parameter) |>
   median_qi(Estimate)
 # head(param_qi)
 
+## save the summary data
 write_csv(param_qi, "data/param_qi.csv")
 
 ## plot params separately
@@ -1165,7 +1162,7 @@ p_group_embodied
 #ggsave("figures/p_pre_score_z.png", plots[[3]], width = 8, height = 6)
 ```
 
-ok, at this point the parameter recovery looks sensible, such that the distributions nicely overlap their target values.
+OK, at this point the parameter recovery looks sensible, such that the distributions nicely overlap their target values.
 
 But what about statistical "power" or precision?
 
@@ -1181,7 +1178,7 @@ power <- p_100 |>
 power
 ```
 
-plot power
+Plot power.
 
 ```{r}
 #| label: plot-power
@@ -1194,9 +1191,9 @@ p_power
 #ggsave("figures/power.png", width = 8, height = 6)
 ```
 
-plot parameters and include power as a text label
+Plot parameters and include power as a text label.
 
-wrangle
+Wrangle first.
 
 ```{r}
 #| label: calc-params-per-sim
@@ -1213,21 +1210,36 @@ plot_params <- p_100 |>
 head(plot_params)
 ```
 
-plot
+Plot.
 
 ```{r}
 #| label: plot-params-per-sim
+#| fig-cap: The red line is always at zero, and the blue line is the target effect size for that row.
+# one row per panel, for the power labels and b1 lines
+panel_info <- plot_params |>
+  distinct(subj_n, b1, power) |>
+  mutate(b1_value = as.numeric(as.character(b1)))
+
 p_params <- plot_params |>
   ggplot(aes(x = rep, y = Estimate, ymin = Q2.5, ymax = Q97.5)) +
   geom_pointrange(size = 0.1, aes(colour = below_zero)) +
   geom_hline(yintercept = 0, colour = "red") +
-  #geom_hline(aes(yintercept = as.numeric(b1)), colour = "blue") + # this would add a line at b1 - the target effect size
+  # target effect size (b1) in each row of panels
+  geom_hline(
+    data = panel_info,
+    aes(yintercept = b1_value),
+    colour = "blue"
+  ) +
   scale_colour_manual(values = c("darkgrey", "black")) +
   geom_text(
-    aes(x = 80, y = 3, label = sprintf("%.1f%s", power, "% power")),
-    color = "darkgrey",
+    data = panel_info,
+    aes(x = 70, y = 3.5, label = sprintf("%.1f%s", power, "% power")),
+    inherit.aes = FALSE,
+    colour = "darkgrey",
     size = 4
   ) +
+  # extend the y axis to make room for the text
+  expand_limits(y = 4) +
   theme_bw() +
   theme(legend.position = "none") +
   labs(
@@ -1312,13 +1324,15 @@ p_hist
 #ggsave("figures/width_hist.jpeg", width = 8, height = 6)
 ```
 
-Instead of focusing on rejecting a null hypothesis, we might instead use our simulation skills to determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. 
-This has been termed the accuracy in parameter estimation [AIPE; Maxwell et al.(2008); see also Kruschke (2015)] approach to sample size planning.
+Instead of focusing on rejecting a null hypothesis, we might instead determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. 
+This has been termed the accuracy in parameter estimation [@maxwellSampleSizePlanning2008].
+See also the approach by @kruschkeDoingBayesianData2015 for sample size planning.
 
-Thinking in terms of AIPE, in terms of precision, let’s say we wanted widths of 1.2, 1.0, 0.8 or smaller. 
-These are just arbitrary values based on the output of the sims so far. 
-For instance, there is no inherent meaning to these widths outside of the research context and typical precision that is expected.
-Here’s how we did with our sims.
+Thinking in terms of precision, let’s say we wanted widths of 1.2, 1.0, 0.8 or smaller. 
+These are just arbitrary values based on the output of the simulations we have run so far. 
+For instance, there is no inherent meaning to these widths beyond the research context and typical precision that is expected.
+Note that these widths are on the log-odds scale, because the simulations saved the model coefficients rather than Δ*p*.
+Here’s what the widths looked like in our simulations.
 
 ```{r}
 #| label: calc-precision
@@ -1339,9 +1353,11 @@ precision
 #write_csv(precision, "data/precision.csv")
 ```
 
-ok, at N=150 per group (or higher), widths < 1.2 look good. 1.0 and .8 look much worse.
+With N=150 in total (75 per group) or more, there is a high probability of achieving 95% CI widths below 1.2.
+Widths below 1.0 are achieved approximately 90% of the time with N=200, but only 45–67% of the time with N=150.
+Widths below 0.8 are rarely achieved, even with N=200 (34% at most).
 
-This simulation suggests we have a high probability of achieving 95% CI widths of 1.2 or smaller with n=150 or higher.
+We can also calculate the average width, as follows.
 
 ```{r}
 #| label: plot-avg-width
@@ -1353,6 +1369,8 @@ avg_width
 #write_csv(avg_width, "data/avg_width.csv")
 ```
 
-ok, so the average for N=150 is between is around 1 on average.
-That would mean that an effect of 0.5 could be distinguished consistently from zero.
-But of course, this would need some thinking about more generally.
+The average width for N=150 in total (75 per group) is around 1, so each interval extends about 0.5 either side of the estimate.
+That does not mean that a true effect of 0.5 would be consistently distinguished from zero.
+Estimates vary from study to study, so around half of them would fall below 0.5, and their intervals would include zero.
+In other words, an effect of 0.5 would give approximately 50% power.
+For approximately 80% power at this level of precision, the true effect would need to be around 0.7 on the log-odds scale.

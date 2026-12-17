@@ -1,6 +1,7 @@
 # Data processing {#sec-data-processing}
 
-This chapter uses [`tidyverse`](https://tidyverse.org/) tools to wrangle the data to re-shape it, plot it, create summary data and get it ready for modelling.
+This chapter uses [`tidyverse`](https://tidyverse.org/) tools to reshape, summarise and plot the data, and to get it ready for modelling.
+For more on this topic, see these two extremely helpful textbooks, which can be read online [here](https://r4ds.hadley.nz/) and [here](https://wrangling.tidyver.se/) [@wickhamDataScience2023; @hussey-data-book-26]
 
 The basic structure here is as follows:
 
@@ -8,27 +9,20 @@ The basic structure here is as follows:
 2. Wrangle to re-shape it into long format.
 3. Filter and create factors.
 4. Run some data checks.
-4. Plot the data.
-5. Save our the data ready for modelling.
+5. Plot the data.
+6. Save out the data ready for modelling.
 
 ```{r}
 #| label: setup
 #| include: false
 ## load packages
-pkgs <- c(
-  "tidyverse",
-  "patchwork",
-  "ggdist"
-)
-vapply(
-  pkgs,
-  library,
-  logical(1),
-  character.only = TRUE,
-  logical.return = TRUE
-)
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(ggdist)
 
-# Set theme for all plots
+## set theme for all plots
 theme_set(
   theme_bw() +
     theme(
@@ -50,8 +44,8 @@ dat_wide <- read_csv(
 )
 
 head(dat_wide)
-# glimpse(dat_wide)
-# summary(dat_wide)
+glimpse(dat_wide)
+summary(dat_wide)
 ```
 
 ## Reshape from wide to long
@@ -99,20 +93,19 @@ This will almost always involve data visualisation at the same time.
 
 Basic checks might be:
 
-- how many pids and trials per group?
-- Are there any implausible values? e.g., values outside of a sensible range, given the measure?
+- How many participants and trials per group?
+- Are there any implausible values? For example, are there any values outside a sensible range, given the measure?
 - Any missing data? 
-- Ceiling or floor effects per pid or item?
-- What do the data distributions look like? Density/Histrograms would be useful.
-- Have exclusion criteria been applied accurately and as per the pre-registration (if one exists)?
+- Ceiling or floor effects per participant or item?
+- What do the data distributions look like? Density/histrograms would be useful.
+- Have exclusion criteria been applied accurately and as per the preregistration (if one exists)?
 
 There will also be a bunch of other very sensible things that you should check and plot.
 And this is the engine room of data analysis, so seeking advice on good data hygiene and principles for data cleaning would be a good idea.
 
-
 ## Plot the data
 
-And now summarise and plot
+And now summarise and plot the data.
 
 ```{r}
 #| label: summarise-data

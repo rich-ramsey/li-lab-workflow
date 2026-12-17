@@ -458,8 +458,8 @@
 
 #show: book.with(
   title: [A Workflow for Experiment Planning and Data Analysis in Education Research],
-  author: "Rich Ramsey",
-  date: "2026-12-08",
+  author: "Richard Ramsey",
+  date: "2026-12-17",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
@@ -470,6 +470,9 @@
 )
 
 
+// Sets body text size directly, because the Typst book template
+// doesn't apply the `fontsize` YAML option.
+#set text(size: 12pt)
 // Reset Quarto's custom figure counters at each chapter (level-1 heading).
 // Orange-book only resets kind:image and kind:table, but Quarto uses custom kinds.
 // This list is generated dynamically from crossref.categories.
@@ -504,21 +507,21 @@ The book follows the natural sequence of a study from planning to inference, spl
 
 #heading(level: 2, numbering: none)[What this book does not cover]
 <what-this-book-does-not-cover>
-This is deliberately a workflow document, not a methods textbook. The most important scientific decisions --- framing the theoretical context, specifying research questions, choosing appropriate measures --- are not covered here. Those decisions should come first, and nothing in this workflow substitutes for them.
+This is deliberately a workflow document, not a methods textbook. The most important scientific decisions, such as framing the theoretical context, specifying research questions, and choosing appropriate measures, are not covered here. Those decisions should come first, and nothing in this workflow substitutes for them.
 
 #heading(level: 2, numbering: none)[A note on code]
 <a-note-on-code>
-All code is written in R and uses a tidyverse + CmdStan/brms stack. Slow-running chunks (model fitting, simulations) are pre-compiled; the book renders from saved outputs by default. See the reproducibility note in the README for details on refitting from scratch.
+All code is written in R and uses a tidyverse + CmdStan/brms stack. Slow-running chunks (model fitting, simulations) are pre-compiled. The book renders from saved outputs by default. See the reproducibility note in the README for details on refitting from scratch.
 
 #heading(level: 2, numbering: none)[A note on data]
 <a-note-on-data>
-The data are simulated based on the structure and parameter estimates of a dataset collected by a lab member as part of their PhD research. The simulated data preserve the key features of the original --- sample size, design structure, effect magnitudes, and variability --- but contain no real participant data.
+The data are simulated based on the structure and parameter estimates of a dataset collected by a lab member as part of their PhD research. The simulated data preserve the key features of the original, such as sample size, design structure, effect magnitudes, and variability, but contain no real participant data.
 
-Simulated data are used for two reasons. First, they allow the book to be fully self-contained and publicly shareable without raising data privacy concerns. Second, because the true parameter values are known by construction, they make it easier to check that models are recovering what they should --- a useful property when the goal is to outline a data analysis and modelling workflow.
+Simulated data are used for two reasons. First, they allow the book to be fully self-contained and publicly shareable without raising data privacy concerns. Second, because the true parameter values are known by construction, they make it easier to check that models are recovering what they should. This is a useful property when the goal is to outline a data analysis and modelling workflow.
 
 #heading(level: 2, numbering: none)[Feedback]
 <feedback>
-This is a first draft version of the document, and therefore I welcome constructive feedback on things that could be improved.
+This is a first draft version of the document, and therefore I welcome constructive feedback on things that could be improved or clarified.
 
 #heading(level: 2, numbering: none)[Acknowledgments]
 <acknowledgments>
@@ -526,13 +529,13 @@ Many thanks to Isabel Nigsch for helpful feedback on a previous version of this 
 
 I used Claude (Anthropic) for drafting code, as well as editing parts of the text. I reviewed and verified all suggestions.
 
-#heading(level: 2, numbering: none)[License]
-<license>
+#heading(level: 2, numbering: none)[Licence]
+<licence>
 © Rich Ramsey (2026).
 
 Text and figures are licensed under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0].
 
-Code licensed under the #link("https://opensource.org/licenses/MIT")[MIT License].
+Code licensed under the #link("https://opensource.org/licenses/MIT")[MIT Licence].
 
 #heading(level: 2, numbering: none)[Citation]
 <citation>
@@ -745,7 +748,7 @@ supplement: "Table",
 
 But, if you want to plan a study that does try to capture the nested or multi-level nature of the data, such as by allowing for variation across participants or measurement items @barrRandomEffectsStructure2013, then things get complicated fast. And we need to harness the power of data simulation. So, if you're a sucker for punishment, and if you want a more involved and simulated-based approach, then continue reading.
 
-The approach is primarily based on two resources: a series of #link("https://solomonkurz.netlify.app/tags/power/")[blog posts] by Solomon Kurz, and an R package called #link("https://www.scienceverse.org/faux/")[{faux}] by Lisa DeBruine (see this #link("https://www.youtube.com/watch?v=O8YRgcgsk2s")[talk]). There are also many other simulation-based approaches to plan studies with multi-level models - see the bottom of this #link("https://www.scienceverse.org/faux/")[link] for details. And more generally, I would strongly recommend using data simulation more generally for a variety of reasons throughout the scientific workflow that extend beyond planning @gelman2024before@debruineUnderstandingMixedEffectsModels2021. See these #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[slides] by Lisa DeBruine for a nice summary.
+The approach is primarily based on two resources: a series of #link("https://solomonkurz.netlify.app/tags/power/")[blog posts] by Solomon Kurz, and an R package called #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] by Lisa DeBruine (see this #link("https://www.youtube.com/watch?v=O8YRgcgsk2s")[talk]). There are also many other simulation-based approaches to plan studies with multi-level models - see the bottom of this #link("https://www.scienceverse.org/faux/")[link] for details. And more generally, I would strongly recommend using data simulation more generally for a variety of reasons throughout the scientific workflow that extend beyond planning @gelman2024before@debruineUnderstandingMixedEffectsModels2021. See these #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[slides] by Lisa DeBruine for a nice summary.
 
 The basic approach that I follow here is as follows:
 
@@ -756,7 +759,7 @@ The basic approach that I follow here is as follows:
 
 == Read in the data and models
 <read-in-the-data-and-models>
-Here we use simulated data, which is based on some of Ipek's PhD data. So this is not real data, it is synthetic. But it has the structure of the dataset collected by Ipek. And this is useful when it comes to guiding expectations regarding such things as typical effect sizes and variability that one might expect from very similar research designs, measures, populations and sample sizes.
+Here we use simulated data, which is based on the structure of existing data from a PhD student project. So this is not real data, it is synthetic. But it has the structure of the dataset previously collected in the lab. And this is useful when it comes to guiding expectations regarding such things as typical effect sizes and variability that one might expect from very similar research designs, measures, populations and sample sizes.
 
 Here we read the data in and simplify the research design for the ease of this worked example.
 
@@ -773,11 +776,11 @@ Here we read the data in and simplify the research design for the ease of this w
 [#NormalTok("6 P001       19 control       0       0.361");],));
 ]
 ]
-read models (if already computed, as they have been in this example project)
+Read models (if already computed, as they have been in this example project).
 
 == Summarise and plot the data
 <summarise-and-plot-the-data>
-summarise
+Summarise the data.
 
 #block[
 #block[
@@ -792,26 +795,42 @@ summarise
 [#NormalTok("6 P007  embodied     6       8");],));
 ]
 ]
-plot
+And now plot the data.
 
 #box(image("01-planning_files/figure-typst/plot-sim-data-1.svg"))
 
 == Fit a model
 <fit-a-model>
-Fit a "maximal" model as specified by the design.
-
-Maximal varying effects (varying effects are "random" effects in frequentist language) model that is specified by the design. See this paper by Barr et al., (2013) for a clear justification of taking the "maximal" approach: #link("https://www.sciencedirect.com/science/article/abs/pii/S0749596X12001180")
+Here we fit a "maximal" model, which includes all varying effects specified by the design. Varying effects are called "random" effects in frequentist language. See #cite(<barrRandomEffectsStructure2013>, form: "prose") for a clear justification of the "maximal" approach.
 
 To help develop understanding, I will build up to the maximal model here by showing the formulas for two other models first.
 
-+ A single level model formula. formula \<- bf(correct \~ group + pre\_score\_z)
++ A single-level model, with no varying effects.
 
-+ Add varying intercepts by pid. formula \<- bf(correct \~ group + pre\_score\_z + (1 | pid))
+  #Skylighting(([#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+  [#NormalTok("  correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z");],
+  [#NormalTok(")");],));
 
-+ Add varying intercepts and slopes by item\_id. formula \<- bf(correct \~ group + pre\_score\_z + (1 | pid), (1 + group | item\_id))
++ Add varying intercepts by participant (#NormalTok("pid");).
 
-But in the below, we will only fit one model, using formula 3.
+  #Skylighting(([#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+  [#NormalTok("  correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");],
+  [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid)");],
+  [#NormalTok(")");],));
 
++ Add varying intercepts and varying slopes for group by item (#NormalTok("item_id");).
+
+  #Skylighting(([#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+  [#NormalTok("  correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");],
+  [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");],
+  [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],
+  [#NormalTok(")");],));
+
+But in the below, we will only fit one model using formula 3.
+
+#block[
+#Skylighting(([#NormalTok("Loading required namespace: rstan");],));
+]
 #block[
 #Skylighting(([#NormalTok(" Family: bernoulli ");],
 [#NormalTok("  Links: mu = logit ");],
@@ -851,7 +870,7 @@ But in the below, we will only fit one model, using formula 3.
 <sec-effect-sizes>
 Only read this section if you want to read more on understanding effect sizes in logisitic regression.
 
-Before running simulations, it is worth establishing a clear mapping between the model's native parameterisation and effect sizes that are interpretable to a general audience. This section documents that mapping as a reference point for collaborators and for later simulation design.
+Before running simulations, it is worth establishing a clear mapping between the model's native parameterisation and effect sizes that are interpretable to a general audience. This section documents that mapping as a reference point for collaborators and for later guidance on simulation-based design choices.
 
 === The scale problem
 <the-scale-problem>
@@ -888,9 +907,9 @@ The most interpretable scale for a general audience is the #strong[probability] 
 #Skylighting(([#NormalTok("[1] 0.4950002");],));
 ]
 ]
-The implied effect in plain language: at average pre-test score, the model estimates roughly #strong[46% correct in control vs.~50% correct in embodied] --- a difference of approximately 4 percentage points (Δ#emph[p] ≈ 0.04).
+The implied effect in plain language: for an average participant with an average pre-test score, answering an average item, the model estimates roughly #strong[46% correct in control vs.~50% correct in embodied], a difference of approximately 4 percentage points (Δ#emph[p] ≈ 0.04).
 
-Note that this calculation uses fixed-effect point estimates only and ignores varying effects, so it represents the population-average probability for a hypothetical average item and participant. Individual participants and items vary substantially around this value (see the varying effects SDs in #NormalTok("summary(fit_b1)");).
+Note that this calculation uses fixed-effect point estimates only and sets the varying effects to zero. It therefore represents the predicted probability for a hypothetical average participant on a hypothetical average item, rather than the average probability across all participants and items. Individual participants and items vary substantially around this value (see the varying effects SDs in #NormalTok("summary(fit_b1)");).
 
 ==== Scale 3 --- Cohen's #emph[h]
 <scale-3-cohens-h>
@@ -929,11 +948,11 @@ supplement: "Table",
 <tbl-effect-sizes>
 
 
-The simulation grid varies #NormalTok("β"); across these four levels, crossed with a range of sample sizes. The log-odds value enters the data-generating process directly; the remaining columns are reported to make clear what each simulation scenario corresponds to substantively.
+The simulation grid varies #NormalTok("β"); across these four levels, crossed with a range of sample sizes. The log-odds value enters the data-generating process directly. The remaining columns are reported to make clear what each simulation scenario corresponds to substantively.
 
 == From effect sizes to posterior inference
 <from-effect-sizes-to-posterior-inference>
-Once a simulated dataset has been generated and a model fitted, effect sizes are recovered on the probability scale using #NormalTok("add_epred_draws()");, rather than point estimates. This properly propagates both parameter uncertainty and the varying effects structure:
+Once a simulated dataset has been generated and a model fitted, we can use #NormalTok("add_epred_draws()"); to express the effect on the probability scale. Unlike the point estimates used above, this gives a full posterior distribution, so it carries through the uncertainty in the fixed effects. Setting #NormalTok("re_formula = NA"); leaves out the varying effects, so the predictions are for an average participant on an average item:
 
 Two notes on terminology worth clarifying for collaborators:
 
@@ -946,7 +965,7 @@ Two notes on terminology worth clarifying for collaborators:
 In a Bayesian simulation study, the most natural design target is #strong[posterior precision], rather than a binary powered/underpowered verdict. Across simulation iterations, we can summarise:
 
 - #strong[Directional accuracy]: proportion of iterations where the posterior median is in the correct direction.
-- #strong[95% CI exclusion]: proportion of iterations where the 95% credible interval on Δ#emph[p] excludes zero (the NHST-adjacent criterion).
+- #strong[95% CI exclusion]: proportion of iterations where the 95% credible interval on Δ#emph[p] excludes zero (the NHST-adjacent criterion) or some other more relevant and justifiable value.
 - #strong[Interval width]: mean width of the 95% CI on Δ#emph[p] across iterations --- how precisely can we estimate the accuracy difference at a given #emph[N]?
 
 The last metric is arguably the most useful for design decisions: rather than asking "can we detect the effect?", we ask "how precisely can we characterise it?". For example, a width of ±5 percentage points on Δ#emph[p] means we can estimate the accuracy difference to within that margin, which is directly meaningful to a collaborator unfamiliar with null hypothesis testing.
@@ -955,7 +974,7 @@ The last metric is arguably the most useful for design decisions: rather than as
 <before-we-simulate-key-questions-and-considerations>
 The previous section established how to read and translate the effect size estimates from model #NormalTok("fit_b1");. Before proceeding to formal simulations, it is worth pausing to ask a set of questions. This is not a mechanical step. It is a scientific one: the goal is to arrive at the simulation with a clear sense of #emph[what we are trying to learn] and #emph[what design choices are still open].
 
-The three questions below are not independent. They have a natural dependency structure, and working through them in order prevents a common error in study planning --- optimising precision for an effect that may not be worth pursuing, or scaling up a design that could be restructured more efficiently. For some really helpful background context to effect sizes in psychological research more generally, I recommend first reading this paper by Funder and Ozer @funderEvaluatingEffectSize2019.
+The three questions below are not independent. They have a natural dependency structure, and working through them in order may minimise the chances of developing a study that optimises precision for an effect that may not be worth pursuing, or scaling up a design that could be restructured more efficiently. For some really helpful background context to effect sizes in psychological research more generally, I recommend first reading this paper by #cite(<funderEvaluatingEffectSize2019>, form: "prose").
 
 === Is the effect plausibly large enough to be worth pursuing?
 <is-the-effect-plausibly-large-enough-to-be-worth-pursuing>
@@ -963,34 +982,34 @@ This is the first and most important question, and it is one that pilot data wit
 
 The posterior estimate for the group effect in #NormalTok("fit_b1"); is β = 0.15 on the log-odds scale (95% CI: −0.37, 0.68), corresponding to Δ#emph[p] ≈ 4 percentage points at the estimated baseline. As the effect size table in #ref(<sec-effect-sizes>, supplement: [Section]) shows, even the upper bound of the credible interval (\~16pp, #emph[h] ≈ 0.32) would constitute only a small-to-moderate effect by conventional benchmarks. The lower bound is consistent with no effect or even a small negative effect.
 
-This is not a reason to abandon the research question. But it does frame the simulation work that follows: we are not in a situation where the effect is clearly present and the only question is how much data we need to estimate it precisely. We are in a situation where we need to ask:
+This is not a reason to abandon the research question. But it does frame the simulation work that follows: we are not in a situation where the effect is clearly present, and the only question is how much data we need to estimate it precisely. We are in a situation where we need to ask:
 
-- What is the #strong[minimum effect size that would be theoretically meaningful] or practically relevant for this intervention? If a 4pp improvement in accuracy is too small to justify adoption, then we need a design sensitive enough to rule it #emph[out] as well as detect it when present.
-- What does the #strong[wider literature] on embodied learning suggest about plausible effect magnitudes? If comparable interventions typically produce effects in the 10--20pp range, the pilot estimate is consistent with that and the question shifts to precision. If the literature suggests larger effects, the pilot may be flagging a design problem rather than a small true effect.
+- What is the #strong[minimum effect size that would be theoretically meaningful] or practically relevant in this context? If a 4 percentage point improvement in accuracy is too small to justify adoption, then we need a design sensitive enough to rule it #emph[out] as well as detect it when present.
+- What does the #strong[wider literature] on embodied learning suggest about plausible effect magnitudes? If comparable manipulations typically produce effects in the 10--20 percentage point range, and the pilot estimate is consistent with that kind of range, then the question shifts to precision. If the literature suggests larger effects, the pilot may be flagging a design problem rather than a small true effect.
 
 The simulation grid in #ref(<sec-sims>, supplement: [Section]) varies β across the range established in #ref(<sec-effect-sizes>, supplement: [Section]) precisely to avoid committing to a single assumed effect size. Power and precision are reported as a function of β or sample size, so the reader can evaluate their own substantive threshold on the resulting curves.
 
 === What does more data buy us, and how much more is feasible?
 <what-does-more-data-buy-us-and-how-much-more-is-feasible>
-Assuming the effect is worth pursuing, the next question is whether #emph[more of the same design] --- more participants, same between-person structure --- is a viable path to adequate precision.
+Assuming the effect is worth pursuing, the next question is whether #emph[more of the same design] (i.e., more participants, same between-person structure) is a viable path to adequate precision.
 
 Two features of the pilot data are relevant here.
 
-First, the #strong[between-person variance is large]: the varying intercept SD for participants is estimated at 1.03 on the log-odds scale. This is substantial. It means there is considerable variability in overall accuracy across individuals, and this variability is pure noise in a between-person comparison --- it inflates the uncertainty around the group effect without contributing any information about it. Any between-person design is fighting against this variance.
+First, the #strong[between-person variance is large]: the varying intercept SD for participants is estimated at 1.03 on the log-odds scale. This is substantial. It means there is considerable variability in overall accuracy across individuals, and this variability is pure noise in a between-person comparison. It inflates the uncertainty around the group effect without contributing any information about it. Any between-person design is fighting against this variance.
 
 Second, the #strong[item-level variance is also non-trivial] (SD(item intercept) = 1.24), and there is a varying slope for group across items (SD = 0.19). This means the effect of the intervention varies somewhat across items, which adds a further source of uncertainty that does not disappear with more participants.
 
-We can already form a rough expectation before simulating: increasing N within the current between-person design will reduce uncertainty in the group effect, but the rate of return will be modest because a large share of the residual variance is structural (between persons, between items) rather than reducible by adding participants alone. The simulations in #ref(<sec-sims>, supplement: [Section]) quantify this explicitly, but the pilot data already suggest we should think carefully about whether there is a more efficient design available (see #ref(<sec-design-change>, supplement: [Section]) below).
+We can already form a rough expectation before simulating. Increasing N within the current between-person design will reduce uncertainty in the group effect, but the rate of return will be modest because a large share of the residual variance is structural (between persons, between items) rather than reducible by adding participants alone. The simulations in #ref(<sec-sims>, supplement: [Section]) quantify this explicitly, but the pilot data already suggest we should think carefully about whether there is a more efficient design available (see #ref(<sec-design-change>, supplement: [Section]) below).
 
-A practical consideration also applies here: what sample sizes are actually feasible? The current dataset has 108 participants. Doubling to \~200 may be straightforward; scaling to 500+ may not be. The simulation section reports precision as a function of N across a range that spans plausible sample size, so collaborators can make an informed judgement about whether the precision gain at a given N justifies the recruitment cost.
+A practical consideration also applies here. What sample sizes are actually feasible? The current dataset has 108 participants. Doubling to \~200+ may be straightforward, but scaling to 500+ may not be. The simulation section reports precision as a function of N across a range that spans plausible sample size, so collaborators can make an informed judgement about whether the precision gain at a given N justifies the recruitment cost.
 
 === Does the design itself need to change?
 <sec-design-change>
 This is often the highest-leverage question, and one that is easy to overlook when the default assumption is that a larger version of the current design is the natural next step.
 
-The current design is #strong[between-person]: each participant is assigned to either the control or embodied condition, contributing data to one group only. The large between-person variance identified above (SD ≈ 1.03) is a direct cost of this design choice: individual differences in general accuracy are confounded with the group comparison, and the only way to separate them is through random assignment --- which works in expectation but leaves substantial residual uncertainty at any finite N.
+The current design is #strong[between-person]. Each participant is assigned to either the control or embodied condition, contributing data to one group only. The large between-person variance identified above (SD ≈ 1.03) is a direct cost of this design choice. Random assignment prevents individual differences from systematically favouring one group, but chance differences between the groups remain, and these add uncertainty to the estimated group effect.
 
-A #strong[within-person (crossover) design], in which each participant experiences both conditions (on different items or at different time points), would partition out this between-person variance entirely. The "group" comparison would then be estimated from within-person differences, removing the largest single source of noise in the current model. In practical terms, this is often equivalent to running a study with substantially more participants for the same data collection effort --- though it introduces its own considerations (order effects, fatigue, item overlap). And for many research designs in psychology and education research, it is simply not possible to use a within-person design.
+A #strong[within-person (crossover) design], in which each participant experiences both conditions (on different items or at different time points), would partition out this between-person variance entirely. The "group" comparison would then be estimated from within-person differences, removing the largest single source of noise in the current model. In practical terms, this is often equivalent to running a study with substantially more participants for the same data collection effort, although it introduces its own considerations (order effects, fatigue, item overlap). And for many research designs in psychology and education research, it is simply not possible to use a within-person design.
 
 === Summary: a decision sequence
 <summary-a-decision-sequence>
@@ -1022,9 +1041,9 @@ This framing means the simulations in #ref(<sec-sims>, supplement: [Section]) ar
 <sec-sims>
 === Background sources
 <background-sources>
-The basic structure and code follows the examples outlined by Solomon Kurz in his 'power' blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa DeBruine's R package #link("https://www.scienceverse.org/faux/")[faux{}] @debruineUnderstandingMixedEffectsModels2021. The faux package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are particularly useful and worthwhile working through.
+The basic structure and code follows the examples outlined by Solomon Kurz in his 'power' blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa DeBruine's R package #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] @debruineUnderstandingMixedEffectsModels2021. The #NormalTok("faux"); package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are particularly useful and worthwhile working through.
 
-You could also look at these examples by Rich, which show how you might simulate multi-level data for a range of factorial designs: #link("https://github.com/rich-ramsey/sim_demo").
+You could also look at some examples that I wrote, which show how you might simulate multi-level data for a range of factorial designs: #link("https://github.com/rich-ramsey/sim_demo").
 
 === General approach
 <general-approach>
@@ -1039,7 +1058,7 @@ The basic workflow is as follows:
 <simulate-one-dataset>
 ==== A simplified example to show the process
 <a-simplified-example-to-show-the-process>
-Let's just pretend that this is a single level model (no varying effects) with two groups and one testing time. Maybe not a sensible design, but useful for thinking about simulating data. There are just two fixed effects. b0 - intercept (control group) and b1 (embodied group estimate).
+Let's just pretend that this is a single level model (no varying effects) with two groups and one testing time. Maybe not a sensible design, but useful for thinking about simulating data. There are just two fixed effects. b0 is the intercept (control group) and b1 is the effect of group (embodied group estimate).
 
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 7");],
@@ -1058,13 +1077,13 @@ Let's just pretend that this is a single level model (no varying effects) with t
 #box(image("01-planning_files/figure-typst/create-d0-2.svg"))
 
 ]
-The point here is just to see that a "fixed effect only" model has the same probability estimate for all participants (dots in the plot) and all items (facets in the plot). That is nothing new, it merely shows what a fixed-effects only model is doing. And it makes clear the relatively unrealistic assumptions that that kind of model entails. It is not that these models cannot be useful, just that when you study human beings, as well as a variety of different stimuli/items, they are likely to be more variable. And for this kind of fixed-effects only model, if you are ok with using frequentist stats, then a programme like G\*Power would be fine to give you a ballpark estimate of power. But in most cases, a more complex model would seem better suited to studying human behaviour @barrRandomEffectsStructure2013@mcelreathStatisticalRethinkingBayesian2020.
+The point here is just to see that a "fixed effect only" model has the same probability estimate for all participants (dots in the plot) and all items (facets in the plot). That is nothing new, it merely shows what a fixed-effects only model is doing. And it makes clear the relatively unrealistic assumptions that that kind of model entails. It is not that these models cannot be useful, just that when you study human beings, as well as a variety of different stimuli/items, they are likely to be more variable than is captured by this kind of model. And for this kind of fixed-effects only model, if you are OK with using frequentist stats, then a programme like G\*Power would be fine to give you a ballpark estimate of power. But in most cases, a more complex model would seem better suited to studying human behaviour @barrRandomEffectsStructure2013@mcelreathStatisticalRethinkingBayesian2020.
 
 ==== A more realistic model
 <a-more-realistic-model>
 We already have the model object (fit\_b1) fitted to existing data, so (1) in the above workflow has been completed.
 
-Look at the model as a reminder
+Look at the model summary as a reminder.
 
 #block[
 #block[
@@ -1101,9 +1120,9 @@ Look at the model as a reminder
 [#NormalTok("scale reduction factor on split chains (at convergence, Rhat = 1).");],));
 ]
 ]
-set some values based on the model
+Set some values based on the model.
 
-Create the data using faux
+Create the data using the #NormalTok("faux"); package.
 
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 11");],
@@ -1119,11 +1138,11 @@ Create the data using faux
 ]
 #box(image("01-planning_files/figure-typst/create-d1-1.svg"))
 
-and some notes of the params
+Add a table with some notes on the parameters.
 
 #figure([
 #table(
-  columns: (13.82%, 17.51%, 11.98%, 56.68%),
+  columns: (22%, 20%, 20%, 38%),
   align: (left,left,left,left,),
   table.header([Term], [Type], [Value], [Interpretation],),
   table.hline(),
@@ -1148,7 +1167,9 @@ supplement: "Table",
 <fit-a-model-to-the-simulated-data-d1>
 Here we fit a model and look at the output.
 
-and now we can update the fit to save time
+And now we can update the fit to save time.
+
+First, simulate new data and have a look.
 
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 11");],
@@ -1164,24 +1185,28 @@ and now we can update the fit to save time
 ]
 #box(image("01-planning_files/figure-typst/create-d2-1.svg"))
 
-and now update the fit - this is probably unnecessary here, as the model fits are fast anyway. But it would be useful for fits that take a longer period of time.
+And now update the fit. Using the update function is probably unnecessary here, as the model fits are fast anyway. But it would be useful for model fits that take a longer period of time.
 
 === Create a function to simulate and fit multiple datasets
 <create-a-function-to-simulate-and-fit-multiple-datasets>
 Here's a quick example of how our function works.
 
-=== Iterate through multiple sims
-<iterate-through-multiple-sims>
-let's scale it up to multiple reps and only save the parameters of interest rather than the full brms model and the data.
+=== Iterate through multiple simulations
+<iterate-through-multiple-simulations>
+Let's scale it up to multiple repeated iterations and only save the parameters of interest rather than the full brms model and the data.
 
-Note 1: the advantage of not saving the brms model and data is that it saves memory, which can easily be exhausted with 1000s of sims. The disadvantage is that you data and models cannot be explored/summarised afterwards because they are not kept.
+Note 1: the advantage of not saving the brms model and data is that it saves memory, which can easily be exhausted with 1000s of simulations. The disadvantage is that your data and model objects cannot be explored/summarised afterwards because they are not kept. This just means you want to pilot and test which variables you want to keep before running 1000s of simulations.
 
-Note 2: model size/complexity of course determines how long this process will take. e.g., if a model takes 10s, 1 minute or 5 hours to build, then there are legitimate constraints placed on simulations and maybe using a HPC like Euler might be useful.
+Note 2: model size/complexity of course determines how long this process will take. For example, if a model takes 10s, 1 minute or 5 hours to build, then there are legitimate constraints placed on simulations and maybe using a higher performance computing cluster might be useful, or even necessary in some situations.
+
+Here is an example of how you might run 100 iterations (rep) and vary 3 sample sizes (subj\_n) and 4 effect sizes (b1). Some of the code below is more complicated than it needs to be because I tried to show how you might use parallel processing via the #NormalTok("furrr"); package to speed things up.
 
 == Let's look at the output
 <lets-look-at-the-output>
 === Quick plots and summaries
 <quick-plots-and-summaries>
+The intercept and pre\_score\_z parameters should be fairly constant as it does not vary by the effect size b1. And of course, b1 should vary and be in touching distance to the target values.
+
 #box(image("01-planning_files/figure-typst/plot-params-1.svg"))
 
 #block[
@@ -1192,7 +1217,7 @@ Note 2: model size/complexity of course determines how long this process will ta
 #box(image("01-planning_files/figure-typst/plot-params-3.svg"))
 
 ]
-ok, at this point the parameter recovery looks sensible, such that the distributions nicely overlap their target values.
+OK, at this point the parameter recovery looks sensible, such that the distributions nicely overlap their target values.
 
 But what about statistical "power" or precision?
 
@@ -1217,13 +1242,13 @@ But what about statistical "power" or precision?
 [#NormalTok("12 200    1.39  1     ");],));
 ]
 ]
-plot power
+Plot power.
 
 #box(image("01-planning_files/figure-typst/plot-power-1.svg"))
 
-plot parameters and include power as a text label
+Plot parameters and include power as a text label.
 
-wrangle
+Wrangle first.
 
 #block[
 #block[
@@ -1238,9 +1263,19 @@ wrangle
 [#NormalTok("6     1 150    0.4   groupembo…    0.291     0.274 -0.260 0.831 yes           36");],));
 ]
 ]
-plot
+Plot.
 
+#figure([
 #box(image("01-planning_files/figure-typst/plot-params-per-sim-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+The red line is always at zero, and the blue line is the target effect size for that row.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+
 
 === Let's now consider widths and precision, rather than NHST and power
 <lets-now-consider-widths-and-precision-rather-than-nhst-and-power>
@@ -1276,9 +1311,9 @@ Here's the width distribution.
 
 #box(image("01-planning_files/figure-typst/plot-width-hist-1.svg"))
 
-Instead of focusing on rejecting a null hypothesis, we might instead use our simulation skills to determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. This has been termed the accuracy in parameter estimation \[AIPE; Maxwell et al.(2008); see also Kruschke (2015)\] approach to sample size planning.
+Instead of focusing on rejecting a null hypothesis, we might instead determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. This has been termed the accuracy in parameter estimation @maxwellSampleSizePlanning2008. See also the approach by #cite(<kruschkeDoingBayesianData2015>, form: "prose") for sample size planning.
 
-Thinking in terms of AIPE, in terms of precision, let's say we wanted widths of 1.2, 1.0, 0.8 or smaller. These are just arbitrary values based on the output of the sims so far. For instance, there is no inherent meaning to these widths outside of the research context and typical precision that is expected. Here's how we did with our sims.
+Thinking in terms of precision, let's say we wanted widths of 1.2, 1.0, 0.8 or smaller. These are just arbitrary values based on the output of the simulations we have run so far. For instance, there is no inherent meaning to these widths beyond the research context and typical precision that is expected. Note that these widths are on the log-odds scale, because the simulations saved the model coefficients rather than Δ#emph[p]. Here's what the widths looked like in our simulations.
 
 #block[
 #block[
@@ -1299,9 +1334,9 @@ Thinking in terms of AIPE, in terms of precision, let's say we wanted widths of 
 [#NormalTok("12 1.39  200        0.98   0.87    0.08   ");],));
 ]
 ]
-ok, at N=150 per group (or higher), widths \< 1.2 look good. 1.0 and \.8 look much worse.
+With N=150 in total (75 per group) or more, there is a high probability of achieving 95% CI widths below 1.2. Widths below 1.0 are achieved approximately 90% of the time with N=200, but only 45--67% of the time with N=150. Widths below 0.8 are rarely achieved, even with N=200 (34% at most).
 
-This simulation suggests we have a high probability of achieving 95% CI widths of 1.2 or smaller with n=150 or higher.
+We can also calculate the average width, as follows.
 
 #block[
 #block[
@@ -1322,178 +1357,65 @@ This simulation suggests we have a high probability of achieving 95% CI widths o
 [#NormalTok("12 1.39  200        0.915");],));
 ]
 ]
-ok, so the average for N=150 is between is around 1 on average. That would mean that an effect of 0.5 could be distinguished consistently from zero. But of course, this would need some thinking about more generally.
+The average width for N=150 in total (75 per group) is around 1, so each interval extends about 0.5 either side of the estimate. That does not mean that a true effect of 0.5 would be consistently distinguished from zero. Estimates vary from study to study, so around half of them would fall below 0.5, and their intervals would include zero. In other words, an effect of 0.5 would give approximately 50% power. For approximately 80% power at this level of precision, the true effect would need to be around 0.7 on the log-odds scale.
 
 = Preregistration
 <sec-prereg>
-There are many different ways to pre-register a study, such as a #link("https://help.osf.io/article/330-welcome-to-registrations")[pre-registration vs a registered report]. And there are different philosophies of how to approach pre-registration, in terms of the amount of depth and detail required. See the following link for a justification and an example of a #link("https://datacolada.org/64")[minimalist approach to pre-registration]. A minimalist approach is not always possible, but I do like the idea of stripping the experiment back to the key verifiable aspects, and leaving the justification for the introduction to the paper.
+There are many different ways to preregister a study, such as a #link("https://help.osf.io/article/330-welcome-to-registrations")[preregistration vs a registered report]. And there are different philosophies of how to approach preregistration, in terms of the amount of depth and detail required. See the following link for a justification and an example of a #link("https://datacolada.org/64")[minimalist approach to preregistration]. A minimalist approach is not always possible, but I do like the idea of stripping the experiment back to the key verifiable aspects, and leaving the justification for the introduction to the paper.
 
-You should also ask yourself if you need to preregister the study based on the aims and objectives of the science. Preregistation has these benefits by design - it prevents p-hacking, HARKing, publication bias and places constraints on underpowered studies @scheelExcessPositiveResults2021@lakensBenefitsPreregistrationRegistered2024. But it is not magic. You could still pre-register a fundamentally flawed study, simply because you can pre-register #emph[anything].
+You should also ask yourself if you need to preregister the study based on the aims and objectives of the science. Preregistration has several benefits by design, as it prevents p-hacking, HARKing, publication bias and places constraints on underpowered studies @scheelExcessPositiveResults2021@lakensBenefitsPreregistrationRegistered2024. But it is not magic. You could still preregister a fundamentally flawed study, simply because you can preregister #emph[anything].
 
-I think the key point is that it adds an objective and verifiable aspect of transparency, which formally links thinking before and after the data were collected. And in my experience over the last \~10 years or so working with PhD students and postdocs on pre-registrations, the biggest win is that it forces everyone to address concrete questions about the links between research questions, hypotheses, analyses, and inference #strong[BEFORE] you collect the data. It moves the timeline and the type of conversation between team members from a more diffuse and abstract sense of this is the general research question, design and type of analysis to what #strong[EXACTLY] will we do and how will we analyse the data to evaluate our hypotheses. So, in my experience, it is an extremely valuable process to go through as a scientific team.
+I think the key point is that preregistration adds an objective and verifiable aspect of transparency, which formally links thinking before and after the data were collected. And in my experience over the last \~10 years or so working with PhD students and postdocs on preregistrations, the biggest win is that it forces everyone to address concrete questions about the links between research questions, hypotheses, analyses, and inference #strong[BEFORE] you collect the data. It moves the timeline and the type of conversation between team members from a more diffuse and abstract sense of this is the general research question, design and type of analysis to what #strong[EXACTLY] will we do and how will we analyse the data to evaluate our hypotheses. So, in my experience, it is an extremely valuable process to go through as a scientific team.
 
-But not all science needs to be pre-registered. This should be an obvious point. If you are trying to generate hypotheses to test in the future then there may well be no need to pre-register anything. Likewise, if you are working from a computational or mathematical model of a system, which is in the public domain, and which generates explicit hypotheses, then you could simply refer to that model as the foundation for your hypotheses. Alternatively, maybe the approach to science that you are using is an iterative, model building exercise, which emerges more organically and cannot be boiled down to a snapshot of questions and hypotheses. This is all fine.
+But not all science needs to be preregistered. This should be an obvious point. If you are trying to generate hypotheses to test in the future then there may well be no need to preregister anything. Likewise, if you are working from a computational or mathematical model of a system, which is in the public domain, and which generates explicit hypotheses, then you could simply refer to that model as the foundation for your hypotheses. Alternatively, maybe the approach to science that you are using is an iterative, model building exercise, which emerges more organically and cannot be boiled down to a snapshot of questions and hypotheses. This is all fine.
 
 I would just say that for the vast majority of contemporary research in psychological and brain science, as well as related disciplines, preregistrations can and should be a sensible default expectation. But this statement probably says as much about the dominant monoculture of modern psychological and brain science, rather than the universal need for preregistration. In other words, I think science would be far better served by a broader and more diverse research base. But until then, preregistration will probably serve a useful purpose for many active researchers.
 
-And you can pre-register exploratory work also, and this is not a contradiction. It is not necessary to pre-register exploratory work, but it could have advantages. As one example, if you have a question in mind, and you plan to access a large secondary dataset to address the question, it might be worth pre-registering your intent, if not an exact and specific analysis pipeline. This intent might be that of the 2000 variables available in the dataset, you only have interest in 12 to address your stated research question.
+And you can preregister exploratory work also, and this is not a contradiction. It is not necessary to preregister exploratory work, but it could have advantages. As one example, if you have a question in mind, and you plan to access a large secondary dataset to address the question, it might be worth preregistering your intent, if not an exact and specific analysis pipeline. This intent might be that of the 2000 variables available in the dataset, you only have interest in 12 to address your stated research question.
 
-Below is a template, which is borrowed from #link("https://osf.io/t3xw8/files/fqs6j")[James Bartlett], which can be completed as a quarto document and then published as a pdf (or whatever other format you want) and then submitted to a preregistration website. Here is a video of James explaining the #link("https://www.youtube.com/watch?v=VdhtdsKtac0")[process]. The general approach would be to setup a quarto template doc, and then for each new study, complete the sections, generate a pdf and then submit that to your preferred pre-registration site. Then keep those documents in your project folder too. The template below is largely left empty at this stage, just to show the process.
+Below is a template that was developed by #link("https://osf.io/t3xw8/files/fqs6j")[James Bartlett], and which can be completed as a quarto document and then published as a PDF (or whatever other format you want). Then you can submit the document to a preregistration website. Here is a video of James explaining the #link("https://www.youtube.com/watch?v=VdhtdsKtac0")[process]. The general approach would be to set up a quarto template document, and then for each new study, complete the sections, generate a PDF and then submit that to your preferred preregistration site. Then keep those documents in your project folder too.
 
-== A pre-registration template
-<a-pre-registration-template>
-=== Study Information
-<study-information>
-+ Title
+The template below is largely left empty at this stage, just to show the process. The guidance notes below are taken directly from James Bartlett's template as they are helpful and informative to consider when completing a preregistration. I modified the guidances notes a little in some places.
 
-Title here.
+== Preregistration templates
+<preregistration-templates>
+I recommend starting from an existing template rather than writing your own. The standard option is the #link("https://doi.org/10.31222/osf.io/epgjd")[OSF Prereg template], developed by Bowman and colleagues at the Center for Open Science and elsewhere. James Bartlett has adapted it so that it #link("https://osf.io/t3xw8/files/fqs6j")[can be completed alongside your code], and he explains the process in this #link("https://www.youtube.com/watch?v=VdhtdsKtac0")[video]. Once completed, submit it to your preferred preregistration site and keep a copy in your project folder.
 
-#block[
-#set enum(numbering: "1.", start: 2)
-+ Authorship
-]
+== A worked example
+<sec-prereg-example>
+Here is a short example, based on the study used throughout this book. It is only an illustration, because a real preregistration would be written before the data were collected. It follows the minimalist approach, so it only covers the key decisions.
 
-Author 1#super[1]
+#strong[Research question.] Does embodied learning improve performance on a delayed test, compared to a control condition?
 
-Author 2#super[1]
+#strong[Hypothesis.] The probability of a correct response will be higher in the embodied group than in the control group.
 
-#super[1] ETH Zürich
+#strong[Design.] A between-person design with one factor (group: control vs.~embodied). Participants will be randomly assigned to groups in equal numbers.
 
-#block[
-#set enum(numbering: "1.", start: 3)
-+ Description
-]
+#strong[Measures.] The outcome is accuracy (correct or incorrect) on each of 8 items in the delayed test. The covariate is the standardised pre-test score.
 
-#block[
-#set enum(numbering: "1.", start: 4)
-+ Hypotheses
-]
+#strong[Sample size.] We will recruit 200 participants (100 per group) and then stop. In our simulations, this gave a 95% credible interval narrower than 1.0 on the log-odds scale approximately 90% of the time (see #ref(<sec-sims>, supplement: [Section])). Power was approximately 100% for a medium effect (0.87 in log-odds), but only 40% for a small effect (0.40).
 
-=== Design Plan
-<design-plan>
-#block[
-#set enum(numbering: "1.", start: 5)
-+ Study Type
-]
+#strong[Exclusions and missing data.] Participants who do not complete both the pre-test and the delayed test will be excluded. Individual missing responses will be removed, and the participant's other responses will be kept.
 
-- Experiment - A researcher randomly assigns treatments to study subjects, this includes field or lab experiments. This is also known as an intervention experiment and includes randomized controlled trials.
+#strong[Statistical model.] We will fit a Bayesian multi-level logistic regression model in #NormalTok("brms");, using the priors specified in #ref(<sec-modelling>, supplement: [Chapter]).
 
-#block[
-#set enum(numbering: "1.", start: 6)
-+ Blinding
-]
+#Skylighting(([#NormalTok("correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");#NormalTok(" (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");#NormalTok(" (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],));
+#strong[Inference criteria.] We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold @cummingNewStatisticsWhy2014@frankExperimentology2025@mcelreathStatisticalRethinkingBayesian2020@kruschkeDoingBayesianData2015. The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item. We will evaluate three aspects of its posterior distribution together:
 
-#block[
-#set enum(numbering: "1.", start: 7)
-+ Is there any additional blinding in this study?
-]
+- #strong[Sign:] is the effect in the predicted direction? We will report the proportion of the posterior above zero, and whether the 95% credible interval excludes zero.
+- #strong[Size:] how large is the effect? We will report the posterior median in percentage points.
+- #strong[Precision:] how certain is the estimate? We will report the width of the 95% credible interval.
 
-#block[
-#set enum(numbering: "1.", start: 8)
-+ Study design
-]
+We will interpret a positive effect with an interval that excludes zero as support for the hypothesis, and the support will be stronger when the estimate is also large and precise. If the interval is wide and includes zero, we will describe the result as inconclusive, rather than as evidence of no effect.
 
-#block[
-#set enum(numbering: "1.", start: 9)
-+ Randomization
-]
+#strong[Exploratory analyses.] Any other analyses will be reported as exploratory.
 
-=== Sampling Plan
-<sampling-plan>
-#block[
-#set enum(numbering: "1.", start: 10)
-+ Existing data
-]
+In a full preregistration, you would add more detail, such as how the groups differ, how participants are recruited and how the items are scored. But even this short version fixes the decisions that matter most: who is included, which model is fitted and what would count as support for the hypothesis.
 
-- Registration prior to creation of data: As of the date of submission of this research plan for preregistration, the data have not yet been collected, created, or realized.
-
-#block[
-#set enum(numbering: "1.", start: 11)
-+ Explanation of existing data
-]
-
-#block[
-#set enum(numbering: "1.", start: 12)
-+ Data collection procedures
-]
-
-#block[
-#set enum(numbering: "1.", start: 13)
-+ Sample size
-]
-
-#block[
-#set enum(numbering: "1.", start: 14)
-+ Sample size rationale
-]
-
-#block[
-#set enum(numbering: "1.", start: 15)
-+ Stopping rule
-]
-
-=== Variables
-<variables>
-#block[
-#set enum(numbering: "1.", start: 16)
-+ Manipulated variables
-]
-
-#block[
-#set enum(numbering: "1.", start: 17)
-+ Measured variables
-]
-
-#block[
-#set enum(numbering: "1.", start: 18)
-+ Indices
-]
-
-=== Analysis Plan
-<analysis-plan>
-#block[
-#set enum(numbering: "1.", start: 19)
-+ Statistical models
-]
-
-#block[
-#set enum(numbering: "1.", start: 20)
-+ Transformations
-]
-
-#block[
-#set enum(numbering: "1.", start: 21)
-+ Inference criteria
-]
-
-#block[
-#set enum(numbering: "1.", start: 22)
-+ Data exclusion
-]
-
-#block[
-#set enum(numbering: "1.", start: 23)
-+ Missing data
-]
-
-#block[
-#set enum(numbering: "1.", start: 24)
-+ Exploratory analysis
-]
-
-=== Other
-<other>
-#block[
-#set enum(numbering: "1.", start: 25)
-+ Other
-]
-
-=== References
-<references>
 #part[After data collection]
 = Data processing
 <sec-data-processing>
-This chapter uses #link("https://tidyverse.org/")[#NormalTok("tidyverse");] tools to wrangle the data to re-shape it, plot it, create summary data and get it ready for modelling.
+This chapter uses #link("https://tidyverse.org/")[#NormalTok("tidyverse");] tools to reshape, summarise and plot the data, and to get it ready for modelling. For more on this topic, see these two extremely helpful textbooks, which can be read online #link("https://r4ds.hadley.nz/")[here] and #link("https://wrangling.tidyver.se/")[here] @wickhamDataScience2023@hussey-data-book-26
 
 The basic structure here is as follows:
 
@@ -1502,17 +1424,11 @@ The basic structure here is as follows:
 + Filter and create factors.
 + Run some data checks.
 + Plot the data.
-+ Save our the data ready for modelling.
++ Save out the data ready for modelling.
 
 == Read in the data
 <read-in-the-data>
 #block[
-#Skylighting(([#NormalTok("dat_wide ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
-[#NormalTok("  ");#StringTok("\"data/sim_dat_wide.csv\"");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
-[#NormalTok(")");],
-[],
-[#FunctionTok("head");#NormalTok("(dat_wide)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 12");],
 [#NormalTok("  pid   group    test_time pre_score_z item_22 item_23 item_28 item_17 item_1");],
@@ -1525,23 +1441,49 @@ The basic structure here is as follows:
 [#NormalTok("6 P007  embodied post           -0.608       1       1       1       1      1");],
 [#NormalTok("# ℹ 3 more variables: item_26 <dbl>, item_25 <dbl>, item_19 <dbl>");],));
 ]
-#Skylighting(([#CommentTok("# glimpse(dat_wide)");],
-[#CommentTok("# summary(dat_wide)");],));
+#block[
+#Skylighting(([#NormalTok("Rows: 216");],
+[#NormalTok("Columns: 12");],
+[#NormalTok("$ pid         <chr> \"P001\", \"P002\", \"P003\", \"P004\", \"P006\", \"P007\", \"P008\", \"P…");],
+[#NormalTok("$ group       <chr> \"control\", \"control\", \"embodied\", \"control\", \"control\", \"e…");],
+[#NormalTok("$ test_time   <chr> \"post\", \"post\", \"post\", \"post\", \"post\", \"post\", \"post\", \"p…");],
+[#NormalTok("$ pre_score_z <dbl> 0.3608853, 1.3301002, -0.6083295, -1.0929369, -0.1237221, …");],
+[#NormalTok("$ item_22     <dbl> 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0…");],
+[#NormalTok("$ item_23     <dbl> 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1…");],
+[#NormalTok("$ item_28     <dbl> 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0…");],
+[#NormalTok("$ item_17     <dbl> 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…");],
+[#NormalTok("$ item_1      <dbl> 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1…");],
+[#NormalTok("$ item_26     <dbl> 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0…");],
+[#NormalTok("$ item_25     <dbl> 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1…");],
+[#NormalTok("$ item_19     <dbl> 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1…");],));
+]
+#block[
+#Skylighting(([#NormalTok("        pid            group         test_time    pre_score_z      ");],
+[#NormalTok(" Length   :216   Length   :216   Length   :216   Min.   :-2.06215  ");],
+[#NormalTok(" N.unique :108   N.unique :  2   N.unique :  2   1st Qu.:-0.60833  ");],
+[#NormalTok(" N.blank  :  0   N.blank  :  0   N.blank  :  0   Median :-0.12372  ");],
+[#NormalTok(" Min.nchar:  4   Min.nchar:  7   Min.nchar:  4   Mean   :-0.01154  ");],
+[#NormalTok(" Max.nchar:  4   Max.nchar:  8   Max.nchar:  5   3rd Qu.: 0.36089  ");],
+[#NormalTok("                                                 Max.   : 3.26853  ");],
+[#NormalTok("    item_22          item_23          item_28          item_17      ");],
+[#NormalTok(" Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000  ");],
+[#NormalTok(" 1st Qu.:0.0000   1st Qu.:1.0000   1st Qu.:0.0000   1st Qu.:0.0000  ");],
+[#NormalTok(" Median :1.0000   Median :1.0000   Median :0.0000   Median :0.0000  ");],
+[#NormalTok(" Mean   :0.6759   Mean   :0.7778   Mean   :0.2407   Mean   :0.1667  ");],
+[#NormalTok(" 3rd Qu.:1.0000   3rd Qu.:1.0000   3rd Qu.:0.0000   3rd Qu.:0.0000  ");],
+[#NormalTok(" Max.   :1.0000   Max.   :1.0000   Max.   :1.0000   Max.   :1.0000  ");],
+[#NormalTok("     item_1          item_26         item_25          item_19      ");],
+[#NormalTok(" Min.   :0.0000   Min.   :0.000   Min.   :0.0000   Min.   :0.0000  ");],
+[#NormalTok(" 1st Qu.:0.0000   1st Qu.:0.000   1st Qu.:0.0000   1st Qu.:0.0000  ");],
+[#NormalTok(" Median :0.0000   Median :1.000   Median :1.0000   Median :0.0000  ");],
+[#NormalTok(" Mean   :0.4769   Mean   :0.625   Mean   :0.5046   Mean   :0.3935  ");],
+[#NormalTok(" 3rd Qu.:1.0000   3rd Qu.:1.000   3rd Qu.:1.0000   3rd Qu.:1.0000  ");],
+[#NormalTok(" Max.   :1.0000   Max.   :1.000   Max.   :1.0000   Max.   :1.0000  ");],));
+]
 ]
 == Reshape from wide to long
 <reshape-from-wide-to-long>
 #block[
-#Skylighting(([#NormalTok("dat_long ");#OtherTok("<-");#NormalTok(" dat_wide ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("pivot_longer");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("cols =");#NormalTok(" ");#FunctionTok("starts_with");#NormalTok("(");#StringTok("\"item_\"");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("names_to =");#NormalTok(" ");#StringTok("\"item_id\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("names_prefix =");#NormalTok(" ");#StringTok("\"item_\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("values_to =");#NormalTok(" ");#StringTok("\"correct\"");],
-[#NormalTok("  ) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("item_id =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(item_id)) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("relocate");#NormalTok("(item_id, ");#AttributeTok(".after =");#NormalTok(" ");#StringTok("\"pid\"");#NormalTok(")");],
-[],
-[#FunctionTok("head");#NormalTok("(dat_long)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 6");],
 [#NormalTok("  pid   item_id group   test_time pre_score_z correct");],
@@ -1553,23 +1495,10 @@ The basic structure here is as follows:
 [#NormalTok("5 P001        1 control post            0.361       0");],
 [#NormalTok("6 P001       26 control post            0.361       0");],));
 ]
-#Skylighting(([#CommentTok("# glimpse(dat_long)");],
-[#CommentTok("# summary(dat_long)");],));
 ]
 == Filter and create factors for plotting
 <filter-and-create-factors-for-plotting>
 #block[
-#Skylighting(([#NormalTok("dat ");#OtherTok("<-");#NormalTok(" dat_long ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(test_time ");#SpecialCharTok("==");#NormalTok(" ");#StringTok("\"delay\"");#NormalTok(") ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("select");#NormalTok("(");#SpecialCharTok("-");#NormalTok("test_time) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
-[#NormalTok("      group,");],
-[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
-[#NormalTok("    )");],
-[#NormalTok("  )");],
-[],
-[#FunctionTok("head");#NormalTok("(dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   pre_score_z correct");],
@@ -1588,30 +1517,20 @@ At this point, it would be worth running some checks on the data. This will almo
 
 Basic checks might be:
 
-- how many pids and trials per group?
-- Are there any implausible values? e.g., values outside of a sensible range, given the measure?
+- How many participants and trials per group?
+- Are there any implausible values? For example, are there any values outside a sensible range, given the measure?
 - Any missing data?
-- Ceiling or floor effects per pid or item?
-- What do the data distributions look like? Density/Histrograms would be useful.
-- Have exclusion criteria been applied accurately and as per the pre-registration (if one exists)?
+- Ceiling or floor effects per participant or item?
+- What do the data distributions look like? Density/histrograms would be useful.
+- Have exclusion criteria been applied accurately and as per the preregistration (if one exists)?
 
 There will also be a bunch of other very sensible things that you should check and plot. And this is the engine room of data analysis, so seeking advice on good data hygiene and principles for data cleaning would be a good idea.
 
 == Plot the data
 <plot-the-data>
-And now summarise and plot
+And now summarise and plot the data.
 
 #block[
-#Skylighting(([#NormalTok("dat_summary ");#OtherTok("<-");#NormalTok(" dat ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(");#SpecialCharTok("!");#FunctionTok("is.na");#NormalTok("(correct)) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("summarise");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("score =");#NormalTok(" ");#FunctionTok("sum");#NormalTok("(correct),");],
-[#NormalTok("    ");#AttributeTok("n_items =");#NormalTok(" ");#FunctionTok("n");#NormalTok("(),");],
-[#NormalTok("    ");#AttributeTok(".by =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(pid, group)");],
-[#NormalTok("  ) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("arrange");#NormalTok("(pid, group)");],
-[],
-[#FunctionTok("head");#NormalTok("(dat_summary)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 4");],
 [#NormalTok("  pid   group    score n_items");],
@@ -1624,78 +1543,22 @@ And now summarise and plot
 [#NormalTok("6 P007  embodied     6       8");],));
 ]
 ]
-#Skylighting(([#NormalTok("group_colours ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#AttributeTok("control =");#NormalTok(" ");#StringTok("\"#4477AA\"");#NormalTok(", ");#AttributeTok("embodied =");#NormalTok(" ");#StringTok("\"#228833\"");#NormalTok(")");],
-[],
-[#NormalTok("p1 ");#OtherTok("<-");#NormalTok(" dat_summary ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("y =");#NormalTok(" score, ");#AttributeTok("fill =");#NormalTok(" group, ");#AttributeTok("colour =");#NormalTok(" group)) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#CommentTok("# histogram slab nudged right");],
-[#NormalTok("  ");#FunctionTok("stat_slab");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group) ");#SpecialCharTok("+");#NormalTok(" ");#FloatTok("0.05");#NormalTok(", ");#AttributeTok("thickness =");#NormalTok(" ");#FunctionTok("after_stat");#NormalTok("(pdf)),");],
-[#NormalTok("    ");#AttributeTok("side =");#NormalTok(" ");#StringTok("\"right\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("scale =");#NormalTok(" ");#FloatTok("0.4");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("density =");#NormalTok(" ");#StringTok("\"histogram\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("breaks =");#NormalTok(" ");#FunctionTok("breaks_fixed");#NormalTok("(");#AttributeTok("width =");#NormalTok(" ");#DecValTok("1");#NormalTok(")");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#CommentTok("# dots nudged left with jitter");],
-[#NormalTok("  ");#FunctionTok("geom_point");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group) ");#SpecialCharTok("-");#NormalTok(" ");#FloatTok("0.15");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("position =");#NormalTok(" ");#FunctionTok("position_jitter");#NormalTok("(");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.1");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.4");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("2");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#CommentTok("# mean + SE at centre");],
-[#NormalTok("  ");#FunctionTok("stat_summary");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group)),");],
-[#NormalTok("    ");#AttributeTok("fun.data =");#NormalTok(" mean_se,");],
-[#NormalTok("    ");#AttributeTok("geom =");#NormalTok(" ");#StringTok("\"pointrange\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("colour =");#NormalTok(" ");#StringTok("\"black\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("size =");#NormalTok(" ");#FloatTok("0.6");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("linewidth =");#NormalTok(" ");#FloatTok("1.2");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("stat_summary");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group), ");#AttributeTok("group =");#NormalTok(" ");#DecValTok("1");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("fun =");#NormalTok(" mean,");],
-[#NormalTok("    ");#AttributeTok("geom =");#NormalTok(" ");#StringTok("\"line\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("linewidth =");#NormalTok(" ");#DecValTok("1");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("colour =");#NormalTok(" ");#StringTok("\"black\"");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("scale_x_continuous");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("breaks =");#NormalTok(" ");#DecValTok("1");#SpecialCharTok(":");#DecValTok("2");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("labels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("expand =");#NormalTok(" ");#FunctionTok("expansion");#NormalTok("(");#AttributeTok("add =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#FloatTok("0.3");#NormalTok(", ");#SpecialCharTok("-");#FloatTok("0.3");#NormalTok(")) ");#CommentTok("# more space left, less right");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("scale_fill_manual");#NormalTok("(");#AttributeTok("values =");#NormalTok(" group_colours, ");#AttributeTok("name =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("scale_colour_manual");#NormalTok("(");#AttributeTok("values =");#NormalTok(" group_colours, ");#AttributeTok("name =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("labs");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("title =");#NormalTok(" ");#StringTok("\"Score by group\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("x =");#NormalTok(" ");#ConstantTok("NULL");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("y =");#NormalTok(" ");#StringTok("\"Score\"");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("theme");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("axis.text.x =");#NormalTok(" ");#FunctionTok("element_blank");#NormalTok("()");],
-[#NormalTok("  )");],
-[],
-[#FunctionTok("print");#NormalTok("(p1)");],));
 #box(image("03-wrangle_files/figure-typst/create-plots-1.svg"))
 
 == Save out the data for modelling
 <save-out-the-data-for-modelling>
-#block[
-#Skylighting(([#FunctionTok("write_csv");#NormalTok("(dat, ");#StringTok("\"data/dat.csv\"");#NormalTok(")");],));
-]
 = Modelling
 <sec-modelling>
-This chapter fits a Bayesian multi-level regression model to the data using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] @burknerBrmsPackageBayesian2017 and #link("https://mc-stan.org/docs/cmdstan-guide/")[#NormalTok("CmdStan");]. The general approach largely follows Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 and adopts a maximal varying effects structure @barrRandomEffectsStructure2013. #NormalTok("brms"); is handy for many reasons, one of which being that it uses the same formula syntax as #NormalTok("lme4");, which many people in psychology are already familiar with.
+This chapter fits a Bayesian multi-level regression model to the data using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] @burknerBrmsPackageBayesian2017 and #link("https://mc-stan.org/docs/cmdstan-guide/")[#NormalTok("CmdStan");]. The general approach largely follows Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 and adopts a maximal varying effects structure @barrRandomEffectsStructure2013. #NormalTok("brms"); is handy for many reasons, one of which is that it uses the same formula syntax as #NormalTok("lme4");, which many people in psychology are already familiar with.
 
-And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by Krushcke & Liddell @kruschkeBayesianNewStatistics2018. Figure 1 from #cite(<kruschkeBayesianNewStatistics2018>, form: "prose") is especially informative, as it nicely compares and contrasts how estimation approaches to data analysis compare to other approaches (#ref(<fig-kruschke>, supplement: [Figure])).
+And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Figure 1 from #cite(<kruschkeBayesianNewStatistics2018>, form: "prose") is especially informative, as it compares estimation with hypothesis testing, for both frequentist and Bayesian approaches (#ref(<fig-kruschke>, supplement: [Figure])).
 
 #figure([
-#box(image("img/kruschke_fig1.png", alt: "Comparison of estimation, hypothesis testing, and other approaches to data analysis."))
+#box(image("04-model_files/figure-typst/fig-kruschke-1.svg"))
 ], caption: figure.caption(
 position: bottom, 
 [
-Adapted from Figure 1 in #cite(<kruschkeBayesianNewStatistics2018>, form: "prose").
+Adapted from Figure 1 in #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22. The Bayes factor is expressed in favour of the null, so values below 1 are evidence against the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92. This figure is also used in #cite(<ramsey-doing-psych-brain-science-2026>, form: "prose")
 ]), 
 kind: "quarto-float-fig", 
 supplement: "Figure", 
@@ -1706,17 +1569,6 @@ supplement: "Figure",
 == Read in the data
 <read-in-the-data-1>
 #block[
-#Skylighting(([#NormalTok("dat ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
-[#NormalTok("  ");#StringTok("\"data/dat.csv\"");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
-[#NormalTok(") ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
-[#NormalTok("      group,");],
-[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
-[#NormalTok("    )");],
-[#NormalTok("  )");],
-[#FunctionTok("head");#NormalTok("(dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   pre_score_z correct");],
@@ -1728,150 +1580,42 @@ supplement: "Figure",
 [#NormalTok("5 P001        1 control       0.361       0");],
 [#NormalTok("6 P001       26 control       0.361       1");],));
 ]
-#Skylighting(([#CommentTok("# glimpse(dat)");],
-[#CommentTok("# summary(dat)");],));
 ]
 == Plot and check
 <plot-and-check>
-This just feels like good practice to take a look at the data again.
+This just feels like good practice to look at the data again.
 
-#Skylighting(([#NormalTok("dat_summary ");#OtherTok("<-");#NormalTok(" dat ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(");#SpecialCharTok("!");#FunctionTok("is.na");#NormalTok("(correct)) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("summarise");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("score =");#NormalTok(" ");#FunctionTok("sum");#NormalTok("(correct),");],
-[#NormalTok("    ");#AttributeTok("n_items =");#NormalTok(" ");#FunctionTok("n");#NormalTok("(),");],
-[#NormalTok("    ");#AttributeTok(".by =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(pid, group)");],
-[#NormalTok("  ) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("arrange");#NormalTok("(pid, group)");],
-[],
-[#CommentTok("# head(dat_summary)");],
-[#CommentTok("# glimpse(dat_summary)");],
-[],
-[#NormalTok("group_colours ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#AttributeTok("control =");#NormalTok(" ");#StringTok("\"#4477AA\"");#NormalTok(", ");#AttributeTok("embodied =");#NormalTok(" ");#StringTok("\"#228833\"");#NormalTok(")");],
-[],
-[#NormalTok("p1 ");#OtherTok("<-");#NormalTok(" dat_summary ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("y =");#NormalTok(" score, ");#AttributeTok("fill =");#NormalTok(" group, ");#AttributeTok("colour =");#NormalTok(" group)) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#CommentTok("# histogram slab nudged right");],
-[#NormalTok("  ");#FunctionTok("stat_slab");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group) ");#SpecialCharTok("+");#NormalTok(" ");#FloatTok("0.05");#NormalTok(", ");#AttributeTok("thickness =");#NormalTok(" ");#FunctionTok("after_stat");#NormalTok("(pdf)),");],
-[#NormalTok("    ");#AttributeTok("side =");#NormalTok(" ");#StringTok("\"right\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("scale =");#NormalTok(" ");#FloatTok("0.4");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("density =");#NormalTok(" ");#StringTok("\"histogram\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("breaks =");#NormalTok(" ");#FunctionTok("breaks_fixed");#NormalTok("(");#AttributeTok("width =");#NormalTok(" ");#DecValTok("1");#NormalTok(")");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#CommentTok("# dots nudged left with jitter");],
-[#NormalTok("  ");#FunctionTok("geom_point");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group) ");#SpecialCharTok("-");#NormalTok(" ");#FloatTok("0.15");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("position =");#NormalTok(" ");#FunctionTok("position_jitter");#NormalTok("(");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.1");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.4");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("2");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#CommentTok("# mean + SE at centre");],
-[#NormalTok("  ");#FunctionTok("stat_summary");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group)),");],
-[#NormalTok("    ");#AttributeTok("fun.data =");#NormalTok(" mean_se,");],
-[#NormalTok("    ");#AttributeTok("geom =");#NormalTok(" ");#StringTok("\"pointrange\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("colour =");#NormalTok(" ");#StringTok("\"black\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("size =");#NormalTok(" ");#FloatTok("0.6");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("linewidth =");#NormalTok(" ");#FloatTok("1.2");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("stat_summary");#NormalTok("(");],
-[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group), ");#AttributeTok("group =");#NormalTok(" ");#DecValTok("1");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("fun =");#NormalTok(" mean,");],
-[#NormalTok("    ");#AttributeTok("geom =");#NormalTok(" ");#StringTok("\"line\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("linewidth =");#NormalTok(" ");#DecValTok("1");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("colour =");#NormalTok(" ");#StringTok("\"black\"");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("scale_x_continuous");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("breaks =");#NormalTok(" ");#DecValTok("1");#SpecialCharTok(":");#DecValTok("2");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("labels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok("),");],
-[#NormalTok("    ");#AttributeTok("expand =");#NormalTok(" ");#FunctionTok("expansion");#NormalTok("(");#AttributeTok("add =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#FloatTok("0.3");#NormalTok(", ");#SpecialCharTok("-");#FloatTok("0.3");#NormalTok(")) ");#CommentTok("# more space left, less right");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("scale_fill_manual");#NormalTok("(");#AttributeTok("values =");#NormalTok(" group_colours, ");#AttributeTok("name =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("scale_colour_manual");#NormalTok("(");#AttributeTok("values =");#NormalTok(" group_colours, ");#AttributeTok("name =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("labs");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("title =");#NormalTok(" ");#StringTok("\"Score by group\"");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("x =");#NormalTok(" ");#ConstantTok("NULL");#NormalTok(",");],
-[#NormalTok("    ");#AttributeTok("y =");#NormalTok(" ");#StringTok("\"Score\"");],
-[#NormalTok("  ) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("theme");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("axis.text.x =");#NormalTok(" ");#FunctionTok("element_blank");#NormalTok("()");],
-[#NormalTok("  )");],
-[],
-[#FunctionTok("print");#NormalTok("(p1)");],));
 #box(image("04-model_files/figure-typst/summarise-and-plot-1.svg"))
 
 == Fit a model
 <fit-a-model-1>
-Fit a "maximal" model as specified by the design.
-
-Maximal varying effects (varying effects are "random" effects in frequentist language) model that is specified by the design. See this paper by Barr et al., (2013) for a clear justification of taking the "maximal" approach: #link("https://www.sciencedirect.com/science/article/abs/pii/S0749596X12001180")
+Here we fit a "maximal" model, which includes all varying effects specified by the design. Varying effects are called "random" effects in frequentist language. See #cite(<barrRandomEffectsStructure2013>, form: "prose") for a clear justification of the "maximal" approach.
 
 To help develop understanding, I will build up to the maximal model here by showing the formulas for two other models first.
 
-+ A single level model formula.
++ A single-level model, with no varying effects.
 
-#Skylighting(([#NormalTok("formula <- bf(correct ~ group + pre_score_z)");],));
-#block[
-#set enum(numbering: "1.", start: 2)
-+ Add varying intercepts by pid.
-]
+  #Skylighting(([#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+  [#NormalTok("  correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z");],
+  [#NormalTok(")");],));
 
-#Skylighting(([#NormalTok("formula <- bf(correct ~ group + pre_score_z +");],
-[#NormalTok("    (1 | pid))");],));
-#block[
-#set enum(numbering: "1.", start: 3)
-+ Add varying intercepts and slopes by item\_id.
-]
++ Add varying intercepts by participant (#NormalTok("pid");).
 
-#Skylighting(([#NormalTok("formula <- bf(correct ~ group + pre_score_z +");],
-[#NormalTok("    (1 | pid),");],
-[#NormalTok("    (1 + group | item_id))");],));
-But in the below, we will only fit one model, using formula 3.
+  #Skylighting(([#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+  [#NormalTok("  correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");],
+  [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid)");],
+  [#NormalTok(")");],));
 
-#block[
-#Skylighting(([#DocumentationTok("## formula");],
-[#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
-[#NormalTok("  correct ");#SpecialCharTok("~");],
-[#NormalTok("    group ");#SpecialCharTok("+");],
-[#NormalTok("    pre_score_z ");#SpecialCharTok("+");],
-[#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");],
-[#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],
-[#NormalTok(")");],
-[],
-[#DocumentationTok("## priors");],
-[#FunctionTok("get_prior");#NormalTok("(formula, ");#AttributeTok("data =");#NormalTok(" dat, ");#AttributeTok("family =");#NormalTok(" ");#FunctionTok("bernoulli");#NormalTok("())");],
-[],
-[#DocumentationTok("## priors");],
-[#NormalTok("priors ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");],
-[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("normal");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("2");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" Intercept),");],
-[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("normal");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" b),");],
-[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("exponential");#NormalTok("(");#DecValTok("1");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" sd),");],
-[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("lkj");#NormalTok("(");#DecValTok("2");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" cor)");],
-[#NormalTok(")");],
-[],
-[#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("brm");#NormalTok("(");],
-[#NormalTok("  ");#AttributeTok("formula =");#NormalTok(" formula,");],
-[#NormalTok("  ");#AttributeTok("data =");#NormalTok(" dat,");],
-[#NormalTok("  ");#AttributeTok("family =");#NormalTok(" ");#FunctionTok("bernoulli");#NormalTok("(),");],
-[#NormalTok("  ");#AttributeTok("prior =");#NormalTok(" priors,");],
-[#NormalTok("  ");#AttributeTok("chains =");#NormalTok(" ");#DecValTok("4");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("cores =");#NormalTok(" ");#DecValTok("24");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("iter =");#NormalTok(" ");#DecValTok("4000");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("warmup =");#NormalTok(" ");#DecValTok("2000");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("seed =");#NormalTok(" ");#DecValTok("123");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("save_pars =");#NormalTok(" ");#FunctionTok("save_pars");#NormalTok("(");#AttributeTok("all =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok("),");],
-[#NormalTok("  ");#AttributeTok("file =");#NormalTok(" ");#StringTok("\"models/fit_b2\"");],
-[#NormalTok(")");],));
-]
-#Skylighting(([#CommentTok("# read in the model");],
-[#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("readRDS");#NormalTok("(");#StringTok("\"models/fit_b2.rds\"");#NormalTok(")");],
-[#CommentTok("# Summary");],
-[#FunctionTok("summary");#NormalTok("(fit_b2)");],));
-#block[
-#Skylighting(([#NormalTok("Loading required namespace: rstan");],));
-]
++ Add varying intercepts and varying slopes for group by item (#NormalTok("item_id");).
+
+  #Skylighting(([#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+  [#NormalTok("  correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");],
+  [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");],
+  [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],
+  [#NormalTok(")");],));
+
+But in the below, we will only fit one model using formula 3.
+
 #block[
 #Skylighting(([#NormalTok(" Family: bernoulli ");],
 [#NormalTok("  Links: mu = logit ");],
@@ -1905,8 +1649,6 @@ But in the below, we will only fit one model, using formula 3.
 [#NormalTok("and Tail_ESS are effective sample size measures, and Rhat is the potential");],
 [#NormalTok("scale reduction factor on split chains (at convergence, Rhat = 1).");],));
 ]
-#Skylighting(([#CommentTok("# Diagnotics");],
-[#FunctionTok("pp_check");#NormalTok("(fit_b2, ");#AttributeTok("ndraws =");#NormalTok(" ");#DecValTok("100");#NormalTok(", ");#AttributeTok("type =");#NormalTok(" ");#StringTok("\"bars_grouped\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(")");],));
 #box(image("04-model_files/figure-typst/summary-model-b2-1.svg"))
 
 At this point, you would run various model checks such as plotting chain convergence and other model checking metrics. These are skipped for now, given that this is a simple test workflow. But the basic idea would be that you wouldn't go to the next step of inference if the model had not been built in a satisfactory manner.
@@ -1917,23 +1659,15 @@ This chapter uses posterior predictions to make inferences and evaluate hypothes
 
 For more details on this kind of workflow for making inferences, I would suggest reading the following:
 
-- #link("https://xcelab.net/rm/")[Statistical rethinking] by Richard McElreath @mcelreathStatisticalRethinkingBayesian2020. This provides a nice overview of prediction in the context of Bayesian data analysis.
-- #link("https://marginaleffects.com/")[Model to meaning] by Vincent Arel-Bundock @arel-bundockModelMeaningHow2025, as well as these related journal articles @arel-bundockHowInterpretStatistical2024@rohrerModelsPredictionMachines2026. These articles provide the intuition and the tools to make it clear why it can often be advantageous to take a model and make predictions in a natural scale that that data were recorded in, rather than parameters in a regression model.
+- #link("https://xcelab.net/rm/")[Statistical Rethinking] by Richard McElreath @mcelreathStatisticalRethinkingBayesian2020. This provides a nice overview of prediction in the context of Bayesian data analysis.
+
+- #link("https://marginaleffects.com/")[Model to Meaning] by Vincent Arel-Bundock @arel-bundockModelMeaningHow2025, as well as these related journal articles @arel-bundockHowInterpretStatistical2024@rohrerModelsPredictionMachines2026. These articles provide the intuition and the tools to make it clear why it can often be advantageous to take a model and make predictions in the natural scale that data were recorded in, rather than parameters in a regression model.
 
 == Read in the data and models
 <read-in-the-data-and-models-1>
+Read in the data.
+
 #block[
-#Skylighting(([#NormalTok("dat ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
-[#NormalTok("  ");#StringTok("\"data/dat.csv\"");#NormalTok(",");],
-[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
-[#NormalTok(") ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
-[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
-[#NormalTok("      group,");],
-[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
-[#NormalTok("    )");],
-[#NormalTok("  )");],
-[#FunctionTok("head");#NormalTok("(dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   pre_score_z correct");],
@@ -1945,14 +1679,10 @@ For more details on this kind of workflow for making inferences, I would suggest
 [#NormalTok("5 P001        1 control       0.361       0");],
 [#NormalTok("6 P001       26 control       0.361       1");],));
 ]
-#Skylighting(([#CommentTok("# glimpse(dat)");],
-[#CommentTok("# summary(dat)");],));
 ]
-read models, if already computed
+Read in the models, if already computed.
 
 #block[
-#Skylighting(([#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("readRDS");#NormalTok("(");#StringTok("\"models/fit_b2.rds\"");#NormalTok(")");],
-[#FunctionTok("summary");#NormalTok("(fit_b2)");],));
 #block[
 #Skylighting(([#NormalTok("Loading required namespace: rstan");],));
 ]
@@ -1992,43 +1722,19 @@ read models, if already computed
 ]
 == Calculate posterior predictions
 <calculate-posterior-predictions>
-Here we try a simple version, which is the population-average probability for a hypothetical average participant on a hypothetical average item.
+Here we try a simple version, which is the predicted probability of a correct response for a hypothetical average participant on a hypothetical average item.
 
-#Skylighting(([#CommentTok("# create a dataframe to make predictions on");],
-[#CommentTok("# two groups, avg pre-test score");],
-[#NormalTok("nd ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("tibble");#NormalTok("(");],
-[#NormalTok("  ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok("),");],
-[#NormalTok("  ");#AttributeTok("pre_score_z =");#NormalTok(" ");#DecValTok("0");],
-[#NormalTok(")");],
-[],
-[#CommentTok("# all draws per group");],
-[#NormalTok("epred ");#OtherTok("<-");#NormalTok(" fit_b2 ");#SpecialCharTok("|>");],
-[#NormalTok("  tidybayes");#SpecialCharTok("::");#FunctionTok("add_epred_draws");#NormalTok("(");#AttributeTok("newdata =");#NormalTok(" nd, ");#AttributeTok("re_formula =");#NormalTok(" ");#ConstantTok("NA");#NormalTok(")");],
-[],
-[#CommentTok("# difference (all draws)");],
-[#NormalTok("epred_diff ");#OtherTok("<-");#NormalTok(" epred ");#SpecialCharTok("|>");],
-[#NormalTok("  tidybayes");#SpecialCharTok("::");#FunctionTok("compare_levels");#NormalTok("(.epred, ");#AttributeTok("by =");#NormalTok(" group)");],
-[],
-[#CommentTok("# plot group epreds");],
-[#NormalTok("plot_epred ");#OtherTok("<-");#NormalTok(" epred ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" .epred, ");#AttributeTok("y =");#NormalTok(" group, ");#AttributeTok("fill =");#NormalTok(" group)) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("stat_halfeye");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.7");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("labs");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#StringTok("\"P(correct)\"");#NormalTok(", ");#AttributeTok("y =");#NormalTok(" ");#ConstantTok("NULL");#NormalTok(")");],
-[],
-[#CommentTok("# plot the difference");],
-[#NormalTok("plot_diff ");#OtherTok("<-");#NormalTok(" epred_diff ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" .epred)) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("stat_halfeye");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.7");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("geom_vline");#NormalTok("(");#AttributeTok("xintercept =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("linetype =");#NormalTok(" ");#StringTok("\"dashed\"");#NormalTok(") ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("labs");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#StringTok("\"Δ P(correct) [embodied - control]\"");#NormalTok(", ");#AttributeTok("y =");#NormalTok(" ");#ConstantTok("NULL");#NormalTok(")");],
-[],
-[#NormalTok("p1 ");#OtherTok("<-");#NormalTok(" plot_epred ");#SpecialCharTok("|");#NormalTok(" plot_diff");],
-[#NormalTok("p1");],));
-#box(image("05-effects_files/figure-typst/calc-posterior-preds-1.svg"))
+The parameters in the model summary above are on the log-odds scale, which is difficult to interpret directly. In contrast, #NormalTok("add_epred_draws()"); returns predictions on the probability scale, from 0 to 1. This is the natural scale for these data, because each response was either correct (1) or incorrect (0). The difference between groups is therefore a difference in the probability of a correct response.
 
-#Skylighting(([#CommentTok("# summarise if needed");],
-[#NormalTok("epred ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("median_qi");#NormalTok("(.epred, ");#AttributeTok(".width =");#NormalTok(" ");#FloatTok("0.95");#NormalTok(")");],));
+First, calculate posterior predictions.
+
+Then plot them.
+
+#box(image("05-effects_files/figure-typst/plot-posterior-preds-1.svg"))
+
+And summarise them.
+
+#block[
 #block[
 #Skylighting(([#NormalTok("# A tibble: 2 × 9");],
 [#NormalTok("  group    pre_score_z  .row .epred .lower .upper .width .point .interval");],
@@ -2036,14 +1742,23 @@ Here we try a simple version, which is the population-average probability for a 
 [#NormalTok("1 control            0     1  0.460  0.245  0.686   0.95 median qi       ");],
 [#NormalTok("2 embodied           0     2  0.497  0.275  0.717   0.95 median qi       ");],));
 ]
-#Skylighting(([#NormalTok("epred_diff ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#FunctionTok("median_qi");#NormalTok("(.epred, ");#AttributeTok(".width =");#NormalTok(" ");#FloatTok("0.95");#NormalTok(")");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 1 × 8");],
 [#NormalTok("  group              pre_score_z .epred  .lower .upper .width .point .interval");],
 [#NormalTok("  <chr>                    <dbl>  <dbl>   <dbl>  <dbl>  <dbl> <chr>  <chr>    ");],
 [#NormalTok("1 embodied - control           0 0.0372 -0.0894  0.157   0.95 median qi       ");],));
 ]
+#block[
+#Skylighting(([#NormalTok("# A tibble: 1 × 3");],
+[#NormalTok("  group              pre_score_z prop_above_zero");],
+[#NormalTok("  <chr>                    <dbl>           <dbl>");],
+[#NormalTok("1 embodied - control           0           0.729");],));
+]
+]
+== Evaluation and judgment
+<evaluation-and-judgment>
+Following the approach outlined in #ref(<sec-prereg-example>, supplement: [Section]), we consider the sign, size and precision of the estimated effect. For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.28, 0.72). The estimated difference was approximately 4 percentage points in favour of the embodied group, but the 95% credible interval ranged from 9 percentage points in favour of control to 16 in favour of embodied. Approximately 73% of the posterior distribution was above zero, so a benefit of embodied learning is more likely than not, but the evidence is weak. Overall, the estimate is too imprecise to support a clear conclusion. The data are compatible with a moderate benefit, no difference, or a small cost of embodied learning. Remember that these are synthetic data, so this only illustrates the workflow and is not evidence about embodied learning itself.
+
 #show: appendices.with("Appendices", hide-parent: true)
 #heading(level: 1, numbering: none)[Appendices]
 #heading(level: 1, numbering: none)[Data dictionary]

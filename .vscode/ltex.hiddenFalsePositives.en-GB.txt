@@ -1,1 +1,16 @@
 {"rule":"OXFORD_SPELLING_Z_NOT_S","sentence":"^\\QPart 2: After data collection: how to process and visualise data (@sec-data-processing), fit a multilevel Bayesian regression model (@sec-modelling), and generate and communicate inferences (@sec-inference).\\E$"}
+{"rule":"POSSESSIVE_APOSTROPHE","sentence":"^\\QExponentiating the log-odds coefficient converts it to an odds ratio (OR):\\E$"}
+{"rule":"TO_TOO","sentence":"^\\QThe remaining columns are reported to make clear what each simulation scenario corresponds to substantively.\\E$"}
+{"rule":"ADD_AN_ADDITIONAL","sentence":"^\\QThis means the effect of the intervention varies somewhat across items, which adds a further source of uncertainty that does not disappear with more participants.\\E$"}
+{"rule":"MORFOLOGIK_RULE_EN_GB","sentence":"^\\QHere is an example of how you might run 100 iterations (rep) and vary 3 sample sizes (subj_n) and 4 effect sizes (b1).\\E$"}
+{"rule":"COMMA_PARENTHESIS_WHITESPACE","sentence":"^\\QThis file is .gitignored from the repo and so will not appear when shared.\\E$"}
+{"rule":"MORFOLOGIK_RULE_EN_GB","sentence":"^\\QThis may include demonstration of methods, many varieties of modeling, prediction of policy impacts, simulating behavior or outcomes in a population, and other designs.\\E$"}
+{"rule":"EN_COMPOUNDS_CROSS_SECTIONAL","sentence":"^\\QTypical study designs for observation studies include cohort, cross sectional, and case-control studies.\\E$"}
+{"rule":"ALL_OF_THE","sentence":"^\\QThat is OK, as long as sufficient detail is given in one of the areas to provide all of the requested information.\\E$"}
+{"rule":"EN_WORD_COHERENCY","sentence":"^\\QHow many units will be analyzed in the study?\\E$"}
+{"rule":"MORFOLOGIK_RULE_EN_GB","sentence":"^\\QFor example, 'intelligence,' 'accuracy,' 'aggression,' and 'color' are too vague.\\E$"}
+{"rule":"EN_WORD_COHERENCY","sentence":"^\\QExample: We will use a one-way between subjects ANOVA to analyze our results.\\E$"}
+{"rule":"ALL_OF_THE","sentence":"^\\QAs with all of the other questions, the key is to provide a specific recipe for analyzing the collected data.\\E$"}
+{"rule":"DT_JJ_NO_NOUN","sentence":"^\\QEither a repeated measures ANOVA (RMANOVA) or a multivariate ANOVA (MANOVA) could be used for that design, which are two different tests.\\E$"}
+{"rule":"IN_OR_WITH_REGARDS_TO_OF","sentence":"^\\QIn regards to multiple comparisons, this is a question with few “wrong” answers.\\E$"}
+{"rule":"OXFORD_SPELLING_Z_NOT_S","sentence":"^\\QThis chapter uses \\E(?:Dummy|Ina|Jimmy-|Dummy-|Maniquí-|Maniquíes-|Atrapa-|Dummy\\+|Dummy's\\+)[0-9]+\\Q tools to reshape, summarise and plot the data, and to get it ready for modelling.\\E$"}

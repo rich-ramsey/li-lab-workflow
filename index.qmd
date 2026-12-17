@@ -21,27 +21,32 @@ The book follows the natural sequence of a study from planning to inference, spl
 ## What this book does not cover
 
 This is deliberately a workflow document, not a methods textbook.
-The most important scientific decisions — framing the theoretical context, specifying research questions, choosing appropriate measures — are not covered here.
+The most important scientific decisions, such as framing the theoretical context, specifying research questions, and choosing appropriate measures, are not covered here.
 Those decisions should come first, and nothing in this workflow substitutes for them.
 
 ## A note on code 
 
 All code is written in R and uses a tidyverse + CmdStan/brms stack.
-Slow-running chunks (model fitting, simulations) are pre-compiled; the book renders from saved outputs by default.
+Slow-running chunks (model fitting, simulations) are pre-compiled. 
+The book renders from saved outputs by default.
 See the reproducibility note in the README for details on refitting from scratch.
+
+This book is designed to be read online, where all the code is available.
+The PDF version only shows the main code chunks, so please see the online version for the rest.
 
 ## A note on data
 
 The data are simulated based on the structure and parameter estimates of a dataset collected by a lab member as part of their PhD research.
-The simulated data preserve the key features of the original — sample size, design structure, effect magnitudes, and variability — but contain no real participant data.
+The simulated data preserve the key features of the original, such as sample size, design structure, effect magnitudes, and variability, but contain no real participant data.
 
 Simulated data are used for two reasons.
 First, they allow the book to be fully self-contained and publicly shareable without raising data privacy concerns.
-Second, because the true parameter values are known by construction, they make it easier to check that models are recovering what they should — a useful property when the goal is to outline a data analysis and modelling workflow.
+Second, because the true parameter values are known by construction, they make it easier to check that models are recovering what they should.
+This is a useful property when the goal is to outline a data analysis and modelling workflow.
 
 ## Feedback
 
-This is a first draft version of the document, and therefore I welcome constructive feedback on things that could be improved. 
+This is a first draft version of the document, and therefore I welcome constructive feedback on things that could be improved or clarified. 
 
 ## Acknowledgments
 

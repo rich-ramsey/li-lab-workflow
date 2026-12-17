@@ -4,49 +4,25 @@ This chapter uses posterior predictions to make inferences and evaluate hypothes
 
 For more details on this kind of workflow for making inferences, I would suggest reading the following:
 
-- [Statistical rethinking](https://xcelab.net/rm/) by Richard McElreath [@mcelreathStatisticalRethinkingBayesian2020]. This provides a nice overview of prediction in the context of Bayesian data analysis.
-- [Model to meaning](https://marginaleffects.com/) by Vincent Arel-Bundock [@arel-bundockModelMeaningHow2025], as well as these related journal articles [@arel-bundockHowInterpretStatistical2024; @rohrerModelsPredictionMachines2026]. These articles provide the intuition and the tools to make it clear why it can often be advantageous to take a model and make predictions in a natural scale that that data were recorded in, rather than parameters in a regression model.
+- [Statistical Rethinking](https://xcelab.net/rm/) by Richard McElreath [@mcelreathStatisticalRethinkingBayesian2020]. This provides a nice overview of prediction in the context of Bayesian data analysis.
+
+- [Model to Meaning](https://marginaleffects.com/) by Vincent Arel-Bundock [@arel-bundockModelMeaningHow2025], as well as these related journal articles [@arel-bundockHowInterpretStatistical2024; @rohrerModelsPredictionMachines2026]. These articles provide the intuition and the tools to make it clear why it can often be advantageous to take a model and make predictions in the natural scale that data were recorded in, rather than parameters in a regression model.
 
 ```{r}
 #| label: setup
 #| include: false
+
 ## load packages
-pkgs <- c(
-  "tidyverse",
-  "patchwork",
-  "ggdist",
-  "brms",
-  "bayesplot",
-  "tidybayes",
-  "parallel",
-  "future",
-  "furrr"
-)
-vapply(
-  pkgs,
-  library,
-  logical(1),
-  character.only = TRUE,
-  logical.return = TRUE
-)
+library(readr)
+library(dplyr)
+library(tibble)
+library(ggplot2)
+library(ggdist)
+library(patchwork)
+library(brms)
+library(tidybayes)
 
-## set options
-## other settings
-options(
-  brms.backend = "cmdstanr",
-  mc.cores = parallel::detectCores(),
-  future.fork.enable = TRUE
-  #future.rng.onMisuse = "ignore"
-) ## automatically set in RStudio
-
-supportsMulticore()
-
-detectCores()
-
-# plan(multicore)
-## use multisession instead of multicore for Stan compatibility on Mac
-plan(multisession, workers = 7) ##
-# Set theme for all plots
+## set theme for all plots
 theme_set(
   theme_bw() +
     theme(
@@ -58,6 +34,8 @@ theme_set(
 ```
 
 ## Read in the data and models
+
+Read in the data.
 
 ```{r}
 #| label: read-data
@@ -77,7 +55,7 @@ head(dat)
 # summary(dat)
 ```
 
-read models, if already computed
+Read in the models, if already computed.
 
 ```{r}
 #| label: read-models
@@ -89,13 +67,19 @@ summary(fit_b2)
 
 ## Calculate posterior predictions
 
-Here we try a simple version, which is the population-average probability for a hypothetical average participant on a hypothetical average item.
+Here we try a simple version, which is the predicted probability of a correct response for a hypothetical average participant on a hypothetical average item.
+
+The parameters in the model summary above are on the log-odds scale, which is difficult to interpret directly.
+In contrast, `add_epred_draws()` returns predictions on the probability scale, from 0 to 1.
+This is the natural scale for these data, because each response was either correct (1) or incorrect (0).
+The difference between groups is therefore a difference in the probability of a correct response.
+
+First, calculate posterior predictions. 
 
 ```{r}
 #| label: calc-posterior-preds
 #| code-fold: false
-#| fig-width: 10 
-#| fig-height: 7 
+
 # create a dataframe to make predictions on
 # two groups, avg pre-test score
 nd <- tibble(
@@ -105,32 +89,77 @@ nd <- tibble(
 
 # all draws per group
 epred <- fit_b2 |>
-  tidybayes::add_epred_draws(newdata = nd, re_formula = NA)
+  add_epred_draws(newdata = nd, re_formula = NA)
 
 # difference (all draws)
 epred_diff <- epred |>
-  tidybayes::compare_levels(.epred, by = group)
+  compare_levels(.epred, by = group)
+```
+
+Then plot them.
+
+```{r}
+#| label: plot-posterior-preds
+#| code-fold: true
+#| fig-width: 10 
+#| fig-height: 7 
+
+# grey = control, skyblue = embodied
+group_colours <- c(control = "grey80", embodied = "skyblue")
 
 # plot group epreds
 plot_epred <- epred |>
   ggplot(aes(x = .epred, y = group, fill = group)) +
   stat_halfeye(alpha = 0.7) +
+  scale_fill_manual(values = group_colours, guide = "none") +
+  scale_y_discrete(expand = expansion(add = c(0.1, 0.6))) + # less space below control
   labs(x = "P(correct)", y = NULL)
 
-# plot the difference
+# plot the difference (skyblue = embodied higher, grey = control higher)
 plot_diff <- epred_diff |>
   ggplot(aes(x = .epred)) +
-  stat_halfeye(alpha = 0.7) +
+  stat_halfeye(aes(fill = after_stat(x > 0)), alpha = 0.7) +
   geom_vline(xintercept = 0, linetype = "dashed") +
-  labs(x = "Δ P(correct) [embodied - control]", y = NULL)
+  scale_fill_manual(
+    values = c("FALSE" = "grey80", "TRUE" = "skyblue"),
+    guide = "none" # hide the TRUE/FALSE legend
+  ) +
+  labs(x = "Δ P(correct) [embodied - control]", y = NULL) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.ticks.y = element_blank(),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor.y = element_blank()
+  )
 
 p1 <- plot_epred | plot_diff
 p1
+```
 
-# summarise if needed
+And summarise them.
+
+```{r}
+#| label: summarise-posterior-preds
+#| code-fold: false
+
+## medians and 95% intervals
 epred |>
   median_qi(.epred, .width = 0.95)
 
 epred_diff |>
   median_qi(.epred, .width = 0.95)
+
+# proportion of the posterior above zero
+epred_diff |>
+  summarise(prop_above_zero = mean(.epred > 0), .groups = "drop")
 ```
+
+## Evaluation and judgment
+
+Following the approach outlined in @sec-prereg-example, we consider the sign, size and precision of the estimated effect.
+For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.28, 0.72).
+The estimated difference was approximately 4 percentage points in favour of the embodied group, but the 95% credible interval ranged from 9 percentage points in favour of control to 16 in favour of embodied.
+Approximately 73% of the posterior distribution was above zero, so a benefit of embodied learning is more likely than not, but the evidence is weak.
+Overall, the estimate is too imprecise to support a clear conclusion. 
+The data are compatible with a moderate benefit, no difference, or a small cost of embodied learning.
+Remember that these are synthetic data, so this only illustrates the workflow and is not evidence about embodied learning itself.

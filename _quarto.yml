@@ -8,7 +8,7 @@ profile:
 book:
   title: "A Workflow for Experiment Planning and Data Analysis in Education Research"
   author: 
-    - name: "Rich Ramsey"
+    - name: "Richard Ramsey"
       orcid: 0000-0002-0329-2112
       email: git.ramsey@gmail.com
       url: https://rich-ramsey.com
@@ -18,7 +18,7 @@ book:
   repo-actions: [issue, source]
 
   page-footer:
-    left: "© Rich Ramsey (2026). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+    left: "© Richard Ramsey (2026). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
     right:
       - icon: github
       - href: https://github.com/rich-ramsey/li-lab-workflow
