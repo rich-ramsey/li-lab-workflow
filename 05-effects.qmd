@@ -21,16 +21,10 @@ library(ggdist)
 library(patchwork)
 library(brms)
 library(tidybayes)
+library(tinytable)
 
-## set theme for all plots
-theme_set(
-  theme_bw() +
-    theme(
-      text = element_text(size = 18, face = "bold"),
-      title = element_text(size = 18, face = "bold"),
-      legend.position = "bottom"
-    )
-)
+## Set theme for all plots and tables
+source("_theme-book.R")
 ```
 
 ## Read in the data and models
@@ -40,6 +34,7 @@ Read in the data.
 ```{r}
 #| label: read-data
 #| code-fold: false
+#| echo: true
 dat <- read_csv(
   "data/dat.csv",
   show_col_types = FALSE
@@ -61,15 +56,16 @@ Read in the models, if already computed.
 #| label: read-models
 #| eval: true # always runs — fast
 #| code-fold: false
+#| echo: true
 fit_b2 <- readRDS("models/fit_b2.rds")
-summary(fit_b2)
+# summary(fit_b2)
 ```
 
 ## Calculate posterior predictions
 
 Here we try a simple version, which is the predicted probability of a correct response for a hypothetical average participant on a hypothetical average item.
 
-The parameters in the model summary above are on the log-odds scale, which is difficult to interpret directly.
+The parameters in the model summary in @sec-modelling are on the log-odds scale, which is difficult to interpret directly.
 In contrast, `add_epred_draws()` returns predictions on the probability scale, from 0 to 1.
 This is the natural scale for these data, because each response was either correct (1) or incorrect (0).
 The difference between groups is therefore a difference in the probability of a correct response.
@@ -79,6 +75,8 @@ First, calculate posterior predictions.
 ```{r}
 #| label: calc-posterior-preds
 #| code-fold: false
+#| echo: true
+#| message: false
 
 # create a dataframe to make predictions on
 # two groups, avg pre-test score
@@ -139,19 +137,30 @@ p1
 And summarise them.
 
 ```{r}
-#| label: summarise-posterior-preds
-#| code-fold: false
+#| label: tbl-posterior-preds
+#| tbl-cap: "Predicted probability of a correct response (posterior median and 95% interval), and the difference between groups. The last column shows the percentage of the posterior above zero, which only applies to the difference."
+#| code-fold: true
+#| echo: true
+# percentage of the posterior difference above zero
+above_zero <- round(mean(epred_diff$.epred > 0) * 100)
 
-## medians and 95% intervals
-epred |>
-  median_qi(.epred, .width = 0.95)
-
-epred_diff |>
-  median_qi(.epred, .width = 0.95)
-
-# proportion of the posterior above zero
-epred_diff |>
-  summarise(prop_above_zero = mean(.epred > 0), .groups = "drop")
+bind_rows(
+  epred |> median_qi(.epred, .width = 0.95),
+  epred_diff |> median_qi(.epred, .width = 0.95)
+) |>
+  ungroup() |>
+  mutate(
+    above_zero = if_else(
+      group == "embodied - control",
+      as.character(above_zero),
+      "" # blank for the two groups
+    )
+  ) |>
+  select(group, .epred, .lower, .upper, above_zero) |>
+  setNames(c("Group", "Median", "Lower 95%", "Upper 95%", "Above zero (%)")) |>
+  tt() |>
+  format_tt(j = 2:4, digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  style_tt(j = 2:5, align = "r")
 ```
 
 ## Evaluation and judgment

@@ -32,16 +32,6 @@ It is not necessary to preregister exploratory work, but it could have advantage
 As one example, if you have a question in mind, and you plan to access a large secondary dataset to address the question, it might be worth preregistering your intent, if not an exact and specific analysis pipeline.
 This intent might be that of the 2000 variables available in the dataset, you only have interest in 12 to address your stated research question.
 
-Below is a template that was developed by [James Bartlett](https://osf.io/t3xw8/files/fqs6j), and which can be completed as a quarto document and then published as a PDF (or whatever other format you want). 
-Then you can submit the document to a preregistration website. 
-Here is a video of James explaining the [process](https://www.youtube.com/watch?v=VdhtdsKtac0). 
-The general approach would be to set up a quarto template document, and then for each new study, complete the sections, generate a PDF and then submit that to your preferred preregistration site. 
-Then keep those documents in your project folder too.
-
-The template below is largely left empty at this stage, just to show the process. 
-The guidance notes below are taken directly from James Bartlett's template as they are helpful and informative to consider when completing a preregistration. 
-I modified the guidances notes a little in some places. 
-
 ## Preregistration templates
 
 I recommend starting from an existing template rather than writing your own.
@@ -86,7 +76,7 @@ correct ~ group + pre_score_z + (1 | pid) + (1 + group | item_id)
 ```
 
 **Inference criteria.**
-We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold [@cummingNewStatisticsWhy2014; @frankExperimentology2025; @mcelreathStatisticalRethinkingBayesian2020; @kruschkeDoingBayesianData2015].
+We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold [@cummingNewStatisticsWhy2014; @frankExperimentology2025; @mcelreathStatisticalRethinkingBayesian2020; @kruschkeBayesianNewStatistics2018].
 The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item.
 We will evaluate three aspects of its posterior distribution together:
 

@@ -473,6 +473,14 @@
 // Sets body text size directly, because the Typst book template
 // doesn't apply the `fontsize` YAML option.
 #set text(size: 12pt)
+
+// Tables: left-aligned rather than justified, and no hyphenation,
+// so narrow columns don't split words like "Justifica-tion".
+#show table: set text(hyphenate: false)
+#show table: set par(justify: false)
+
+// Tables: slightly tighter cells, so tables take up less space.
+#show table: set table(inset: (x: 5pt, y: 4pt))
 // Reset Quarto's custom figure counters at each chapter (level-1 heading).
 // Orange-book only resets kind:image and kind:table, but Quarto uses custom kinds.
 // This list is generated dynamically from crossref.categories.
@@ -513,6 +521,8 @@ This is deliberately a workflow document, not a methods textbook. The most impor
 <a-note-on-code>
 All code is written in R and uses a tidyverse + CmdStan/brms stack. Slow-running chunks (model fitting, simulations) are pre-compiled. The book renders from saved outputs by default. See the reproducibility note in the README for details on refitting from scratch.
 
+This book is designed to be read online, where all the code is available. The PDF version only shows the main code chunks, so please see the online version for the rest.
+
 #heading(level: 2, numbering: none)[A note on data]
 <a-note-on-data>
 The data are simulated based on the structure and parameter estimates of a dataset collected by a lab member as part of their PhD research. The simulated data preserve the key features of the original, such as sample size, design structure, effect magnitudes, and variability, but contain no real participant data.
@@ -549,20 +559,21 @@ Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Educa
 This chapter summarises one approach to planning a study. For a good summary of various approaches to sample size planning, see this paper by Daniel Lakens @lakensSampleSizeJustification2022. Here is a table from the paper (#ref(<tbl-lakens-justification>, supplement: [Table])).
 
 #figure([
-#show figure: set block(breakable: true)
+#show figure: set block(breakable: false)
 
 #block[ // start block
 
   #let style-dict = (
     // tinytable style-dict after
-    "1_1": 0, "3_1": 0, "5_1": 0, "0_0": 1, "2_0": 1, "4_0": 1, "6_0": 1, "1_0": 2, "3_0": 2, "5_0": 2
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_0": 1, "3_0": 1, "5_0": 1, "0_0": 2, "2_0": 2, "4_0": 2, "6_0": 2, "0_1": 2, "2_1": 3, "4_1": 3, "6_1": 3
   )
 
   #let style-array = ( 
     // tinytable cell style after
-    (background: rgb("#ededed"),),
-    (bold: true,),
-    (bold: true, background: rgb("#ededed"),),
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
   )
 
   // Helper function to get cell style
@@ -571,8 +582,6 @@ This chapter summarises one approach to planning a study. For a good summary of 
     if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
   }
 
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, ) // tinytable align-default-array here
   #show table.cell: it => {
     if style-array.len() == 0 { return it }
     
@@ -586,13 +595,13 @@ This chapter summarises one approach to planning a study. For a good summary of 
     if ("underline" in style) { tmp = underline(tmp) }
     if ("italic" in style) { tmp = emph(tmp) }
     if ("bold" in style) { tmp = strong(tmp) }
-    if ("mono" in style) { tmp = math.mono(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
     if ("strikeout" in style) { tmp = strike(tmp) }
     if ("smallcaps" in style) { tmp = smallcaps(tmp) }
     tmp
   }
 
-  #align(center, [
+  // tinytable align-figure before
 
   #table( // tinytable table start
     columns: (25.00%, 75.00%),
@@ -606,9 +615,20 @@ This chapter summarises one approach to planning a study. For a good summary of 
       let style = get-style(x, y)
       if style != none and "background" in style { style.background }
     },
- table.hline(y: 1, start: 0, end: 2, stroke: 0.05em + black),
- table.hline(y: 7, start: 0, end: 2, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 2, stroke: 0.08em + black),
+ table.hline(y: 2, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 7, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
     // tinytable lines before
 
     // tinytable header start
@@ -630,7 +650,7 @@ This chapter summarises one approach to planning a study. For a good summary of 
 
   ) // end table
 
-  ]) // end align
+  // tinytable align-figure after
 
 ] // end block
 ], caption: figure.caption(
@@ -651,20 +671,21 @@ The resource constraints approach targets the maximum reasonable sample size pos
 And for reasonably simple designs and analyses that avoid more complex, multi-level modelling approaches, then a tool like #link("https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower")[G\*Power] can be very useful. And even if you plan on fitting a multi-level model, G\*Power can be useful to give you a quick-and-dirty ballpark estimate based on a simplified aspect of your research design. So, I would recommend becoming familiar with G\*Power.
 
 #figure([
-#show figure: set block(breakable: true)
+#show figure: set block(breakable: false)
 
 #block[ // start block
 
   #let style-dict = (
     // tinytable style-dict after
-    "1_1": 0, "3_1": 0, "5_1": 0, "0_0": 1, "2_0": 1, "4_0": 1, "6_0": 1, "1_0": 2, "3_0": 2, "5_0": 2
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_0": 1, "3_0": 1, "5_0": 1, "0_0": 2, "2_0": 2, "4_0": 2, "6_0": 2, "0_1": 2, "2_1": 3, "4_1": 3, "6_1": 3
   )
 
   #let style-array = ( 
     // tinytable cell style after
-    (background: rgb("#ededed"),),
-    (bold: true,),
-    (bold: true, background: rgb("#ededed"),),
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
   )
 
   // Helper function to get cell style
@@ -673,8 +694,6 @@ And for reasonably simple designs and analyses that avoid more complex, multi-le
     if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
   }
 
-  // tinytable align-default-array before
-  #let align-default-array = ( left, left, ) // tinytable align-default-array here
   #show table.cell: it => {
     if style-array.len() == 0 { return it }
     
@@ -688,13 +707,13 @@ And for reasonably simple designs and analyses that avoid more complex, multi-le
     if ("underline" in style) { tmp = underline(tmp) }
     if ("italic" in style) { tmp = emph(tmp) }
     if ("bold" in style) { tmp = strong(tmp) }
-    if ("mono" in style) { tmp = math.mono(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
     if ("strikeout" in style) { tmp = strike(tmp) }
     if ("smallcaps" in style) { tmp = smallcaps(tmp) }
     tmp
   }
 
-  #align(center, [
+  // tinytable align-figure before
 
   #table( // tinytable table start
     columns: (25.00%, 75.00%),
@@ -708,9 +727,20 @@ And for reasonably simple designs and analyses that avoid more complex, multi-le
       let style = get-style(x, y)
       if style != none and "background" in style { style.background }
     },
- table.hline(y: 1, start: 0, end: 2, stroke: 0.05em + black),
- table.hline(y: 7, start: 0, end: 2, stroke: 0.08em + black),
- table.hline(y: 0, start: 0, end: 2, stroke: 0.08em + black),
+ table.hline(y: 2, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 2, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 7, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 2, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
     // tinytable lines before
 
     // tinytable header start
@@ -732,7 +762,7 @@ And for reasonably simple designs and analyses that avoid more complex, multi-le
 
   ) // end table
 
-  ]) // end align
+  // tinytable align-figure after
 
 ] // end block
 ], caption: figure.caption(
@@ -764,6 +794,19 @@ Here we use simulated data, which is based on the structure of existing data fro
 Here we read the data in and simplify the research design for the ease of this worked example.
 
 #block[
+#Skylighting(([#NormalTok("sim_dat ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
+[#NormalTok("  ");#StringTok("\"data/sim_dat.csv\"");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
+[#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(test_time ");#SpecialCharTok("==");#NormalTok(" ");#StringTok("\"delay\"");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("select");#NormalTok("(");#SpecialCharTok("-");#NormalTok("test_time) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
+[#NormalTok("      group,");],
+[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
+[#NormalTok("    )");],
+[#NormalTok("  )");],
+[#FunctionTok("head");#NormalTok("(sim_dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   correct pre_score_z");],
@@ -775,14 +818,29 @@ Here we read the data in and simplify the research design for the ease of this w
 [#NormalTok("5 P001       17 control       1       0.361");],
 [#NormalTok("6 P001       19 control       0       0.361");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(sim_dat)");],
+[#CommentTok("# summary(sim_dat)");],));
 ]
 Read models (if already computed, as they have been in this example project).
 
+#block[
+#Skylighting(([#NormalTok("fit_b1 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("readRDS");#NormalTok("(");#StringTok("\"models/fit_b1.rds\"");#NormalTok(")");],));
+]
 == Summarise and plot the data
 <summarise-and-plot-the-data>
 Summarise the data.
 
 #block[
+#Skylighting(([#NormalTok("sim_summary ");#OtherTok("<-");#NormalTok(" sim_dat ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(");#SpecialCharTok("!");#FunctionTok("is.na");#NormalTok("(correct)) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("summarise");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("score =");#NormalTok(" ");#FunctionTok("sum");#NormalTok("(correct),");],
+[#NormalTok("    ");#AttributeTok("n_items =");#NormalTok(" ");#FunctionTok("n");#NormalTok("(),");],
+[#NormalTok("    ");#AttributeTok(".by =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(pid, group)");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("arrange");#NormalTok("(pid, group)");],
+[],
+[#FunctionTok("head");#NormalTok("(sim_summary)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 4");],
 [#NormalTok("  pid   group    score n_items");],
@@ -794,6 +852,7 @@ Summarise the data.
 [#NormalTok("5 P006  control      3       8");],
 [#NormalTok("6 P007  embodied     6       8");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(sim_summary)");],));
 ]
 And now plot the data.
 
@@ -829,8 +888,42 @@ To help develop understanding, I will build up to the maximal model here by show
 But in the below, we will only fit one model using formula 3.
 
 #block[
-#Skylighting(([#NormalTok("Loading required namespace: rstan");],));
+#Skylighting(([#DocumentationTok("## formula");],
+[#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+[#NormalTok("  correct ");#SpecialCharTok("~");],
+[#NormalTok("    group ");#SpecialCharTok("+");],
+[#NormalTok("    pre_score_z ");#SpecialCharTok("+");],
+[#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");],
+[#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],
+[#NormalTok(")");],
+[],
+[#DocumentationTok("## check priors");],
+[#FunctionTok("get_prior");#NormalTok("(formula, ");#AttributeTok("data =");#NormalTok(" sim_dat, ");#AttributeTok("family =");#NormalTok(" ");#FunctionTok("bernoulli");#NormalTok("())");],
+[],
+[#DocumentationTok("## set priors");],
+[#NormalTok("priors ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("normal");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("2");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" Intercept),");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("normal");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" b),");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("exponential");#NormalTok("(");#DecValTok("1");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" sd),");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("lkj");#NormalTok("(");#DecValTok("2");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" cor)");],
+[#NormalTok(")");],
+[],
+[#NormalTok("fit_b1 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("brm");#NormalTok("(");],
+[#NormalTok("  ");#AttributeTok("formula =");#NormalTok(" formula,");],
+[#NormalTok("  ");#AttributeTok("data =");#NormalTok(" sim_dat,");],
+[#NormalTok("  ");#AttributeTok("family =");#NormalTok(" ");#FunctionTok("bernoulli");#NormalTok("(),");],
+[#NormalTok("  ");#AttributeTok("prior =");#NormalTok(" priors,");],
+[#NormalTok("  ");#AttributeTok("chains =");#NormalTok(" ");#DecValTok("4");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("cores =");#NormalTok(" ");#DecValTok("24");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("iter =");#NormalTok(" ");#DecValTok("4000");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("warmup =");#NormalTok(" ");#DecValTok("2000");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("seed =");#NormalTok(" ");#DecValTok("123");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("save_pars =");#NormalTok(" ");#FunctionTok("save_pars");#NormalTok("(");#AttributeTok("all =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok("),");],
+[#NormalTok("  ");#AttributeTok("file =");#NormalTok(" ");#StringTok("\"models/fit_b1\"");],
+[#NormalTok(")");],));
 ]
+#Skylighting(([#CommentTok("# Summary");],
+[#FunctionTok("summary");#NormalTok("(fit_b1)");],));
 #block[
 #Skylighting(([#NormalTok(" Family: bernoulli ");],
 [#NormalTok("  Links: mu = logit ");],
@@ -841,29 +934,37 @@ But in the below, we will only fit one model using formula 3.
 [],
 [#NormalTok("Multilevel Hyperparameters:");],
 [#NormalTok("~item_id (Number of levels: 8) ");],
-[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
-[#NormalTok("sd(Intercept)                    1.24      0.37     0.72     2.13 1.00     3567");],
-[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.59 1.00     5716");],
-[#NormalTok("cor(Intercept,groupembodied)    -0.11      0.44    -0.85     0.74 1.00    13905");],
-[#NormalTok("                             Tail_ESS");],
-[#NormalTok("sd(Intercept)                    5137");],
-[#NormalTok("sd(groupembodied)                4972");],
-[#NormalTok("cor(Intercept,groupembodied)     6087");],
+[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI");],
+[#NormalTok("sd(Intercept)                    1.24      0.37     0.72     2.13");],
+[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.59");],
+[#NormalTok("cor(Intercept,groupembodied)    -0.11      0.44    -0.85     0.74");],
+[#NormalTok("                             Rhat Bulk_ESS Tail_ESS");],
+[#NormalTok("sd(Intercept)                1.00     3567     5137");],
+[#NormalTok("sd(groupembodied)            1.00     5716     4972");],
+[#NormalTok("cor(Intercept,groupembodied) 1.00    13905     6087");],
 [],
 [#NormalTok("~pid (Number of levels: 108) ");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("sd(Intercept)     1.03      0.14     0.76     1.34 1.00     3544     5113");],
+[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
+[#NormalTok("sd(Intercept)     1.03      0.14     0.76     1.34 1.00     3544");],
+[#NormalTok("              Tail_ESS");],
+[#NormalTok("sd(Intercept)     5113");],
 [],
 [#NormalTok("Regression Coefficients:");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("Intercept        -0.17      0.47    -1.10     0.78 1.00     2864     4051");],
-[#NormalTok("groupembodied     0.15      0.27    -0.37     0.68 1.00     6588     6915");],
-[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     6161     6059");],
+[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
+[#NormalTok("Intercept        -0.17      0.47    -1.10     0.78 1.00     2864");],
+[#NormalTok("groupembodied     0.15      0.27    -0.37     0.68 1.00     6588");],
+[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     6161");],
+[#NormalTok("              Tail_ESS");],
+[#NormalTok("Intercept         4051");],
+[#NormalTok("groupembodied     6915");],
+[#NormalTok("pre_score_z       6059");],
 [],
 [#NormalTok("Draws were sampled using sample(hmc). For each parameter, Bulk_ESS");],
 [#NormalTok("and Tail_ESS are effective sample size measures, and Rhat is the potential");],
 [#NormalTok("scale reduction factor on split chains (at convergence, Rhat = 1).");],));
 ]
+#Skylighting(([#CommentTok("# Diagnostics");],
+[#FunctionTok("pp_check");#NormalTok("(fit_b1, ");#AttributeTok("ndraws =");#NormalTok(" ");#DecValTok("100");#NormalTok(", ");#AttributeTok("type =");#NormalTok(" ");#StringTok("\"bars_grouped\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(")");],));
 #box(image("01-planning_files/figure-typst/summary-model-b1-1.svg"))
 
 == Understanding effect sizes under the logit link
@@ -883,12 +984,15 @@ There are three useful scales for communicating this effect, each suited to a di
 Exponentiating the log-odds coefficient converts it to an #strong[odds ratio] (OR):
 
 #block[
+#Skylighting(([#FunctionTok("exp");#NormalTok("(");#FloatTok("0.15");#NormalTok(") ");#CommentTok("# point estimate → 1.16");],));
 #block[
 #Skylighting(([#NormalTok("[1] 1.161834");],));
 ]
+#Skylighting(([#FunctionTok("exp");#NormalTok("(");#SpecialCharTok("-");#FloatTok("0.37");#NormalTok(") ");#CommentTok("# lower 95% CI  → 0.69");],));
 #block[
 #Skylighting(([#NormalTok("[1] 0.6907343");],));
 ]
+#Skylighting(([#FunctionTok("exp");#NormalTok("(");#FloatTok("0.68");#NormalTok(") ");#CommentTok("# upper 95% CI  → 1.97");],));
 #block[
 #Skylighting(([#NormalTok("[1] 1.973878");],));
 ]
@@ -900,9 +1004,11 @@ An OR of 1.16 means the odds of a correct response are 16% higher in the embodie
 The most interpretable scale for a general audience is the #strong[probability] of a correct response. Converting from log-odds to probability requires a baseline, which is provided by the model intercept (−0.17 at #NormalTok("pre_score_z = 0");, reference group = control). The conversion uses the inverse-logit function #NormalTok("plogis()");:
 
 #block[
+#Skylighting(([#FunctionTok("plogis");#NormalTok("(");#SpecialCharTok("-");#FloatTok("0.17");#NormalTok(") ");#CommentTok("# control group baseline: ~0.46");],));
 #block[
 #Skylighting(([#NormalTok("[1] 0.4576021");],));
 ]
+#Skylighting(([#FunctionTok("plogis");#NormalTok("(");#SpecialCharTok("-");#FloatTok("0.17");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" ");#FloatTok("0.15");#NormalTok(") ");#CommentTok("# embodied group:         ~0.50");],));
 #block[
 #Skylighting(([#NormalTok("[1] 0.4950002");],));
 ]
@@ -916,6 +1022,8 @@ Note that this calculation uses fixed-effect point estimates only and sets the v
 For collaborators accustomed to thinking in terms of Cohen's #emph[d], #strong[Cohen's h] is the natural standardised effect size for a difference between two proportions:
 
 #block[
+#Skylighting(([#CommentTok("# h = 2 * arcsin(sqrt(p1)) - 2 * arcsin(sqrt(p2))");],
+[#DecValTok("2");#NormalTok(" ");#SpecialCharTok("*");#NormalTok(" ");#FunctionTok("asin");#NormalTok("(");#FunctionTok("sqrt");#NormalTok("(");#FloatTok("0.50");#NormalTok(")) ");#SpecialCharTok("-");#NormalTok(" ");#DecValTok("2");#NormalTok(" ");#SpecialCharTok("*");#NormalTok(" ");#FunctionTok("asin");#NormalTok("(");#FunctionTok("sqrt");#NormalTok("(");#FloatTok("0.46");#NormalTok(")) ");#CommentTok("# → ~0.08");],));
 #block[
 #Skylighting(([#NormalTok("[1] 0.08008558");],));
 ]
@@ -927,16 +1035,108 @@ Conventional benchmarks for #emph[h]: 0.2 = small, 0.5 = medium, 0.8 = large. Th
 The table below shows how different log-odds values translate across all three scales, anchored at the model's estimated baseline (intercept = −0.17, #emph[p]#sub[control] ≈ 0.46). These values define the simulation grid used in #ref(<sec-sims>, supplement: [Section]).
 
 #figure([
-#table(
-  columns: (28.89%, 14.44%, 12.22%, 13.33%, 14.44%, 5.56%, 11.11%),
-  align: (left,right,right,right,right,right,right,),
-  table.header([Label], [Log-odds (β)], [Odds ratio], [p (control)], [p (embodied)], [Δp], [Cohen's h],),
-  table.hline(),
-  [Observed (model estimate)], [0.15], [1.16], [0.46], [0.50], [0.04], [0.08],
-  [Small], [0.40], [1.49], [0.46], [0.56], [0.10], [0.20],
-  [Medium], [0.87], [2.39], [0.46], [0.67], [0.21], [0.43],
-  [Large], [1.39], [4.01], [0.46], [0.77], [0.31], [0.65],
-)
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_0": 0, "3_0": 0, "1_1": 1, "3_1": 1, "1_2": 1, "3_2": 1, "1_3": 1, "3_3": 1, "1_4": 1, "3_4": 1, "1_5": 1, "3_5": 1, "1_6": 1, "3_6": 1, "0_0": 2, "0_1": 3, "0_2": 3, "0_3": 3, "0_4": 3, "0_5": 3, "0_6": 3, "2_0": 4, "4_0": 4, "2_1": 5, "4_1": 5, "2_2": 5, "4_2": 5, "2_3": 5, "4_3": 5, "2_4": 5, "4_4": 5, "2_5": 5, "4_5": 5, "2_6": 5, "4_6": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: right,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: right,),
+    (fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: right,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (27.00%, 13.00%, 12.00%, 12.00%, 15.00%, 9.00%, 12.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 7, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 5, start: 0, end: 7, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 7, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 6, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 6, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 7, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Label], [Log-odds (β)], [Odds ratio], [p (control)], [p (embodied)], [Δp], [Cohen's h],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[Observed (model estimate)], [0.15], [1.16], [0.46], [0.50], [0.04], [0.08],
+[Small], [0.40], [1.49], [0.46], [0.56], [0.10], [0.20],
+[Medium], [0.87], [2.39], [0.46], [0.67], [0.21], [0.43],
+[Large], [1.39], [4.01], [0.46], [0.77], [0.31], [0.65],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
 ], caption: figure.caption(
 position: top, 
 [
@@ -954,6 +1154,24 @@ The simulation grid varies #NormalTok("β"); across these four levels, crossed w
 <from-effect-sizes-to-posterior-inference>
 Once a simulated dataset has been generated and a model fitted, we can use #NormalTok("add_epred_draws()"); to express the effect on the probability scale. Unlike the point estimates used above, this gives a full posterior distribution, so it carries through the uncertainty in the fixed effects. Setting #NormalTok("re_formula = NA"); leaves out the varying effects, so the predictions are for an average participant on an average item:
 
+#block[
+#Skylighting(([#CommentTok("# newdata grid: one row per group, pre_score_z held at 0");],
+[#NormalTok("nd ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("tibble");#NormalTok("(");],
+[#NormalTok("  ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok("),");],
+[#NormalTok("  ");#AttributeTok("pre_score_z =");#NormalTok(" ");#DecValTok("0");],
+[#NormalTok(")");],
+[],
+[#CommentTok("# posterior over Δp for a single fitted model");],
+[#NormalTok("delta_p_post ");#OtherTok("<-");#NormalTok(" sim_b1 ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_epred_draws");#NormalTok("(");#AttributeTok("newdata =");#NormalTok(" nd, ");#AttributeTok("re_formula =");#NormalTok(" ");#ConstantTok("NA");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("compare_levels");#NormalTok("(.epred, ");#AttributeTok("by =");#NormalTok(" group) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("summarise");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("median =");#NormalTok(" ");#FunctionTok("median");#NormalTok("(.epred),");],
+[#NormalTok("    ");#AttributeTok("q025 =");#NormalTok(" ");#FunctionTok("quantile");#NormalTok("(.epred, ");#FloatTok("0.025");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("q975 =");#NormalTok(" ");#FunctionTok("quantile");#NormalTok("(.epred, ");#FloatTok("0.975");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("width =");#NormalTok(" q975 ");#SpecialCharTok("-");#NormalTok(" q025");],
+[#NormalTok("  )");],));
+]
 Two notes on terminology worth clarifying for collaborators:
 
 - #strong[#NormalTok("add_epred_draws()");] returns the posterior over the #emph[expected probability] --- i.e., #NormalTok("plogis(η)"); for each draw --- and is the right tool for estimating and comparing group-level probabilities. It does #emph[not] return 0/1 outcomes.
@@ -1060,6 +1278,34 @@ The basic workflow is as follows:
 <a-simplified-example-to-show-the-process>
 Let's just pretend that this is a single level model (no varying effects) with two groups and one testing time. Maybe not a sensible design, but useful for thinking about simulating data. There are just two fixed effects. b0 is the intercept (control group) and b1 is the effect of group (embodied group estimate).
 
+#Skylighting(([#DocumentationTok("## set some values");],
+[#NormalTok("subj_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("108");#NormalTok(" ");#CommentTok("# number of subjects in total");],
+[#NormalTok("group_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("2");#NormalTok(" ");#CommentTok("# number of pid groups");],
+[#NormalTok("item_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("8");#NormalTok(" ");#CommentTok("# number of items");],
+[],
+[#CommentTok("# fixed effects");],
+[#NormalTok("b0 ");#OtherTok("<-");#NormalTok(" ");#SpecialCharTok("-");#FloatTok("0.17");#NormalTok(" ");#CommentTok("# intercept");],
+[#NormalTok("b1 ");#OtherTok("<-");#NormalTok(" ");#FloatTok("0.15");#NormalTok(" ");#CommentTok("# fixed effect groupembodied");],
+[],
+[#DocumentationTok("## make it reproducible");],
+[#FunctionTok("set.seed");#NormalTok("(");#DecValTok("1");#NormalTok(")");],
+[#DocumentationTok("## create the data");],
+[#NormalTok("d0 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("add_random");#NormalTok("(");#AttributeTok("subj =");#NormalTok(" subj_n, ");#AttributeTok("item =");#NormalTok(" item_n) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_between");#NormalTok("(");#StringTok("\"subj\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_contrast");#NormalTok("(");],
+[#NormalTok("    ");#StringTok("\"group\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"treatment\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("add_cols =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("colnames =");#NormalTok(" ");#StringTok("\"group_contrast\"");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("y =");#NormalTok(" b0 ");#SpecialCharTok("+");#NormalTok(" b1 ");#SpecialCharTok("*");#NormalTok(" group_contrast) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("prob =");#NormalTok(" ");#FunctionTok("plogis");#NormalTok("(y)) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#DocumentationTok("## calculate outcome");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("correct =");#NormalTok(" ");#FunctionTok("rbinom");#NormalTok("(");#FunctionTok("n");#NormalTok("(), ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok("prob =");#NormalTok(" prob))");],
+[],
+[#FunctionTok("head");#NormalTok("(d0)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 7");],
 [#NormalTok("  subj    item  group   group_contrast     y  prob correct");],
@@ -1071,8 +1317,27 @@ Let's just pretend that this is a single level model (no varying effects) with t
 [#NormalTok("5 subj001 item5 control              0 -0.17 0.458       0");],
 [#NormalTok("6 subj001 item6 control              0 -0.17 0.458       1");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(d0)");],
+[],
+[#DocumentationTok("## check");],
+[#CommentTok("# d0 |>");],
+[#CommentTok("#   group_by(subj, group) |>");],
+[#CommentTok("#   tally()");],
+[],
+[#DocumentationTok("## quick plots");],
+[#NormalTok("d0 ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" group, ");#AttributeTok("y =");#NormalTok(" prob, ");#AttributeTok("colour =");#NormalTok(" group, ");#AttributeTok("fill =");#NormalTok(" group)) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("geom_jitter");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.3");#NormalTok(") ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("scale_y_continuous");#NormalTok("(");#AttributeTok("limits =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok(")) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],));
 #box(image("01-planning_files/figure-typst/create-d0-1.svg"))
 
+#Skylighting(([#DocumentationTok("## and zoom in to make the tiny effect of group easier to see");],
+[#NormalTok("d0 ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" group, ");#AttributeTok("y =");#NormalTok(" prob, ");#AttributeTok("colour =");#NormalTok(" group, ");#AttributeTok("fill =");#NormalTok(" group)) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("geom_jitter");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.3");#NormalTok(") ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("scale_y_continuous");#NormalTok("(");#AttributeTok("limits =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#FloatTok("0.45");#NormalTok(", ");#FloatTok("0.5");#NormalTok(")) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],));
 #block[
 #box(image("01-planning_files/figure-typst/create-d0-2.svg"))
 
@@ -1096,24 +1361,30 @@ Look at the model summary as a reminder.
 [],
 [#NormalTok("Multilevel Hyperparameters:");],
 [#NormalTok("~item_id (Number of levels: 8) ");],
-[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
-[#NormalTok("sd(Intercept)                    1.24      0.37     0.72     2.13 1.00     3567");],
-[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.59 1.00     5716");],
-[#NormalTok("cor(Intercept,groupembodied)    -0.11      0.44    -0.85     0.74 1.00    13905");],
-[#NormalTok("                             Tail_ESS");],
-[#NormalTok("sd(Intercept)                    5137");],
-[#NormalTok("sd(groupembodied)                4972");],
-[#NormalTok("cor(Intercept,groupembodied)     6087");],
+[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI");],
+[#NormalTok("sd(Intercept)                    1.24      0.37     0.72     2.13");],
+[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.59");],
+[#NormalTok("cor(Intercept,groupembodied)    -0.11      0.44    -0.85     0.74");],
+[#NormalTok("                             Rhat Bulk_ESS Tail_ESS");],
+[#NormalTok("sd(Intercept)                1.00     3567     5137");],
+[#NormalTok("sd(groupembodied)            1.00     5716     4972");],
+[#NormalTok("cor(Intercept,groupembodied) 1.00    13905     6087");],
 [],
 [#NormalTok("~pid (Number of levels: 108) ");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("sd(Intercept)     1.03      0.14     0.76     1.34 1.00     3544     5113");],
+[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
+[#NormalTok("sd(Intercept)     1.03      0.14     0.76     1.34 1.00     3544");],
+[#NormalTok("              Tail_ESS");],
+[#NormalTok("sd(Intercept)     5113");],
 [],
 [#NormalTok("Regression Coefficients:");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("Intercept        -0.17      0.47    -1.10     0.78 1.00     2864     4051");],
-[#NormalTok("groupembodied     0.15      0.27    -0.37     0.68 1.00     6588     6915");],
-[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     6161     6059");],
+[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
+[#NormalTok("Intercept        -0.17      0.47    -1.10     0.78 1.00     2864");],
+[#NormalTok("groupembodied     0.15      0.27    -0.37     0.68 1.00     6588");],
+[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     6161");],
+[#NormalTok("              Tail_ESS");],
+[#NormalTok("Intercept         4051");],
+[#NormalTok("groupembodied     6915");],
+[#NormalTok("pre_score_z       6059");],
 [],
 [#NormalTok("Draws were sampled using sample(hmc). For each parameter, Bulk_ESS");],
 [#NormalTok("and Tail_ESS are effective sample size measures, and Rhat is the potential");],
@@ -1122,36 +1393,199 @@ Look at the model summary as a reminder.
 ]
 Set some values based on the model.
 
+#block[
+#Skylighting(([#DocumentationTok("## set some values");],
+[],
+[#NormalTok("subj_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("108");#NormalTok(" ");#CommentTok("# number of subjects in total");],
+[#NormalTok("group_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("2");#NormalTok(" ");#CommentTok("# number of pid groups");],
+[#NormalTok("item_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("8");#NormalTok(" ");#CommentTok("# number of items");],
+[],
+[#CommentTok("# fixed effects");],
+[#NormalTok("b0 ");#OtherTok("<-");#NormalTok(" ");#SpecialCharTok("-");#FloatTok("0.17");#NormalTok(" ");#CommentTok("# intercept");],
+[#NormalTok("b1 ");#OtherTok("<-");#NormalTok(" ");#FloatTok("0.15");#NormalTok(" ");#CommentTok("# fixed effect groupembodied");],
+[#NormalTok("b2 ");#OtherTok("<-");#NormalTok(" ");#FloatTok("0.31");#NormalTok(" ");#CommentTok("# fixed effect pre_score_z");],
+[],
+[#CommentTok("# varying effects");],
+[#DocumentationTok("## item_id");],
+[#NormalTok("u0i_sd ");#OtherTok("<-");#NormalTok(" ");#FloatTok("1.24");#NormalTok(" ");#CommentTok("# varying intercept SD for items");],
+[#NormalTok("u1i_sd ");#OtherTok("<-");#NormalTok(" ");#FloatTok("0.19");#NormalTok(" ");#CommentTok("# varying b1 slope SD for items (effect of groupembodied)");],
+[#NormalTok("r01i ");#OtherTok("<-");#NormalTok(" ");#SpecialCharTok("-");#FloatTok("0.11");#NormalTok(" ");#CommentTok("# correlation between varying effects 0 and 1 for items");],
+[],
+[#DocumentationTok("## subject id");],
+[#NormalTok("u0s_sd ");#OtherTok("<-");#NormalTok(" ");#FloatTok("1.03");#NormalTok(" ");#CommentTok("# varying intercept SD for subjects");],));
+]
 Create the data using the #NormalTok("faux"); package.
 
+#Skylighting(([#DocumentationTok("## make it reproducible");],
+[#FunctionTok("set.seed");#NormalTok("(");#DecValTok("1");#NormalTok(")");],
+[#DocumentationTok("## create the data");],
+[#NormalTok("d1 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("add_random");#NormalTok("(");#AttributeTok("subj =");#NormalTok(" subj_n, ");#AttributeTok("item =");#NormalTok(" item_n) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_between");#NormalTok("(");#StringTok("\"subj\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_contrast");#NormalTok("(");],
+[#NormalTok("    ");#StringTok("\"group\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"treatment\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("add_cols =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("colnames =");#NormalTok(" ");#StringTok("\"group_contrast\"");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_ranef");#NormalTok("(");#StringTok("\"subj\"");#NormalTok(", ");#AttributeTok("u0s =");#NormalTok(" u0s_sd, ");#AttributeTok("pre_score_z =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok(".cors =");#NormalTok(" ");#DecValTok("0");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_ranef");#NormalTok("(");#StringTok("\"item\"");#NormalTok(", ");#AttributeTok("u0i =");#NormalTok(" u0i_sd, ");#AttributeTok("u1i =");#NormalTok(" u1i_sd, ");#AttributeTok(".cors =");#NormalTok(" r01i) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("y =");#NormalTok(" b0 ");#SpecialCharTok("+");#NormalTok(" u0s ");#SpecialCharTok("+");#NormalTok(" u0i ");#SpecialCharTok("+");#NormalTok(" (b1 ");#SpecialCharTok("+");#NormalTok(" u1i) ");#SpecialCharTok("*");#NormalTok(" group_contrast ");#SpecialCharTok("+");#NormalTok(" b2 ");#SpecialCharTok("*");#NormalTok(" pre_score_z) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("prob =");#NormalTok(" ");#FunctionTok("plogis");#NormalTok("(y)) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#DocumentationTok("## calculate outcome");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("correct =");#NormalTok(" ");#FunctionTok("rbinom");#NormalTok("(");#FunctionTok("n");#NormalTok("(), ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok("prob =");#NormalTok(" prob))");],
+[],
+[#FunctionTok("head");#NormalTok("(d1)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 11");],
-[#NormalTok("  subj    item  group   group_contrast   u0s pre_score_z      u0i     u1i      y");],
-[#NormalTok("  <chr>   <chr> <fct>            <dbl> <dbl>       <dbl>    <dbl>   <dbl>  <dbl>");],
-[#NormalTok("1 subj001 item1 control              0 0.645      -0.384  0.387    0.212   0.743");],
-[#NormalTok("2 subj001 item2 control              0 0.645      -0.384  1.55    -0.367   1.90 ");],
-[#NormalTok("3 subj001 item3 control              0 0.645      -0.384 -0.795    0.0763 -0.439");],
-[#NormalTok("4 subj001 item4 control              0 0.645      -0.384  0.0607   0.302   0.417");],
-[#NormalTok("5 subj001 item5 control              0 0.645      -0.384  2.15    -0.0743  2.50 ");],
-[#NormalTok("6 subj001 item6 control              0 0.645      -0.384 -0.00350 -0.0496  0.353");],
-[#NormalTok("# ℹ 2 more variables: prob <dbl>, correct <int>");],));
+[#NormalTok("  subj   item  group group_contrast   u0s pre_score_z      u0i     u1i");],
+[#NormalTok("  <chr>  <chr> <fct>          <dbl> <dbl>       <dbl>    <dbl>   <dbl>");],
+[#NormalTok("1 subj0… item1 cont…              0 0.645      -0.384  0.387    0.212 ");],
+[#NormalTok("2 subj0… item2 cont…              0 0.645      -0.384  1.55    -0.367 ");],
+[#NormalTok("3 subj0… item3 cont…              0 0.645      -0.384 -0.795    0.0763");],
+[#NormalTok("4 subj0… item4 cont…              0 0.645      -0.384  0.0607   0.302 ");],
+[#NormalTok("5 subj0… item5 cont…              0 0.645      -0.384  2.15    -0.0743");],
+[#NormalTok("6 subj0… item6 cont…              0 0.645      -0.384 -0.00350 -0.0496");],
+[#NormalTok("# ℹ 3 more variables: y <dbl>, prob <dbl>, correct <int>");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(d1)");],
+[],
+[#DocumentationTok("## run some checks - some of these have been commented out. Uncomment them to run them yourself.");],
+[],
+[#DocumentationTok("## test it for row 1 of the dataframe");],
+[#CommentTok("# y = b0    + u0s   + u0i   + (b1   + u1i)  * group_contrast + b2   * pre_score_z");],
+[#CommentTok("#   = -0.17 + 0.757 + 0.387 + (0.15 + 0.212) * 0             + 0.31 * 0.250");],
+[#CommentTok("#   = -0.17 + 0.757 + 0.387 + 0                               + 0.0775");],
+[#CommentTok("#   = 1.0515");],
+[],
+[#DocumentationTok("## that seems in the right range - but run a quick sim to check");],
+[#CommentTok("# replicate(1000, {");],
+[#CommentTok("#   dat <- add_random(subj = subj_n, item = item_n) |>");],
+[#CommentTok("#     add_between(\"subj\", group = c(\"control\", \"embodied\")) |>");],
+[#CommentTok("#     add_ranef(\"subj\", u0s = u0s_sd, pre_score_z = 1, .cors = 0) |>");],
+[#CommentTok("#     summarise(u0s = first(u0s), pre_score_z = first(pre_score_z), .by = subj)");],
+[#CommentTok("#   cor(dat$u0s, dat$pre_score_z)");],
+[#CommentTok("# }) |>");],
+[#CommentTok("#   quantile(c(0.025, 0.5, 0.975))");],
+[#DocumentationTok("## this looks sensible");],
+[#CommentTok("#  2.5%          50%        97.5%");],
+[#CommentTok("# -0.171272951 -0.001374927  0.186254182");],
+[],
+[#DocumentationTok("## check some counts");],
+[#CommentTok("# d1 |>");],
+[#CommentTok("#   group_by(subj, group) |>");],
+[#CommentTok("#   tally()");],
+[],
+[#DocumentationTok("## a quick plot");],
+[#NormalTok("d1 ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" group, ");#AttributeTok("y =");#NormalTok(" prob, ");#AttributeTok("colour =");#NormalTok(" group, ");#AttributeTok("fill =");#NormalTok(" group)) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("geom_jitter");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.3");#NormalTok(") ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("scale_y_continuous");#NormalTok("(");#AttributeTok("limits =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok(")) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],));
 #box(image("01-planning_files/figure-typst/create-d1-1.svg"))
 
 Add a table with some notes on the parameters.
 
 #figure([
-#table(
-  columns: (22%, 20%, 20%, 38%),
-  align: (left,left,left,left,),
-  table.header([Term], [Type], [Value], [Interpretation],),
-  table.hline(),
-  [#NormalTok("b0");], [Fixed effect], [-0.17], [Average log-odds of correct for a control participant on an average item with average pre-score],
-  [#NormalTok("u0s");], [Varying effect (subject)], [SD = 1.03], [This participant's deviation from average --- are they generally more or less accurate?],
-  [#NormalTok("u0i");], [Varying effect (item)], [SD = 1.24], [This item's deviation from average --- is it generally harder or easier?],
-  [#NormalTok("(b1 + u1i) * group_contrast");], [Fixed + varying effect (group × item)], [b1 = 0.15, SD(u1i) = 0.19], [The group effect: average across items (b1) plus this item's specific deviation (u1i), active only when group\_contrast = 1],
-  [#NormalTok("b2 * pre_score_z");], [Fixed effect (covariate)], [b2 = 0.31], [Pre-test score contribution --- each SD shift in pre-score moves log-odds by 0.31],
-)
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "0_1": 1, "0_2": 1, "0_3": 1, "0_0": 2, "2_1": 3, "4_1": 3, "2_2": 3, "4_2": 3, "2_3": 3, "4_3": 3, "1_0": 4, "3_0": 4, "5_0": 4, "2_0": 5, "4_0": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (22.00%, 20.00%, 20.00%, 38.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Term], [Type], [Value], [Interpretation],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[b0], [Fixed effect], [\-0.17], [Average log\-odds of correct for a control participant on an average item with average pre\-score],
+[u0s], [Varying effect (subject)], [SD \= 1.03], [This participant's deviation from average — are they generally more or less accurate?],
+[u0i], [Varying effect (item)], [SD \= 1.24], [This item's deviation from average — is it generally harder or easier?],
+[(b1 \+ u1i) \* group\_contrast], [Fixed \+ varying effect (group × item)], [b1 \= 0.15, SD(u1i) \= 0.19], [The group effect: average across items (b1) plus this item's specific deviation (u1i), active only when group\_contrast \= 1],
+[b2 \* pre\_score\_z], [Fixed effect (covariate)], [b2 \= 0.31], [Pre\-test score contribution — each SD shift in pre\-score moves log\-odds by 0.31],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
 ], caption: figure.caption(
 position: top, 
 [
@@ -1173,15 +1607,15 @@ First, simulate new data and have a look.
 
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 11");],
-[#NormalTok("  subj    item  group   group_contrast   u0s pre_score_z    u0i      u1i       y");],
-[#NormalTok("  <chr>   <chr> <fct>            <dbl> <dbl>       <dbl>  <dbl>    <dbl>   <dbl>");],
-[#NormalTok("1 subj001 item1 control              0 0.924       0.421 -1.51   0.0127  -0.622 ");],
-[#NormalTok("2 subj001 item2 control              0 0.924       0.421  1.64  -0.117    2.53  ");],
-[#NormalTok("3 subj001 item3 control              0 0.924       0.421  1.41  -0.00742  2.30  ");],
-[#NormalTok("4 subj001 item4 control              0 0.924       0.421 -2.08  -0.133   -1.20  ");],
-[#NormalTok("5 subj001 item5 control              0 0.924       0.421 -0.492  0.0791   0.392 ");],
-[#NormalTok("6 subj001 item6 control              0 0.924       0.421 -0.895 -0.411   -0.0101");],
-[#NormalTok("# ℹ 2 more variables: prob <dbl>, correct <int>");],));
+[#NormalTok("  subj    item  group group_contrast   u0s pre_score_z    u0i      u1i");],
+[#NormalTok("  <chr>   <chr> <fct>          <dbl> <dbl>       <dbl>  <dbl>    <dbl>");],
+[#NormalTok("1 subj001 item1 cont…              0 0.924       0.421 -1.51   0.0127 ");],
+[#NormalTok("2 subj001 item2 cont…              0 0.924       0.421  1.64  -0.117  ");],
+[#NormalTok("3 subj001 item3 cont…              0 0.924       0.421  1.41  -0.00742");],
+[#NormalTok("4 subj001 item4 cont…              0 0.924       0.421 -2.08  -0.133  ");],
+[#NormalTok("5 subj001 item5 cont…              0 0.924       0.421 -0.492  0.0791 ");],
+[#NormalTok("6 subj001 item6 cont…              0 0.924       0.421 -0.895 -0.411  ");],
+[#NormalTok("# ℹ 3 more variables: y <dbl>, prob <dbl>, correct <int>");],));
 ]
 #box(image("01-planning_files/figure-typst/create-d2-1.svg"))
 
@@ -1189,8 +1623,56 @@ And now update the fit. Using the update function is probably unnecessary here, 
 
 === Create a function to simulate and fit multiple datasets
 <create-a-function-to-simulate-and-fit-multiple-datasets>
+#block[
+#Skylighting(([#CommentTok("# these can be changed when calling the function");],
+[#NormalTok("sim ");#OtherTok("<-");#NormalTok(" ");#ControlFlowTok("function");#NormalTok("(");],
+[#NormalTok("  ");#AttributeTok("subj_n =");#NormalTok(" ");#DecValTok("100");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("item_n =");#NormalTok(" ");#DecValTok("8");#NormalTok(",");],
+[#NormalTok("  ");#CommentTok("# fixed effects");],
+[#NormalTok("  ");#AttributeTok("b0 =");#NormalTok(" ");#SpecialCharTok("-");#FloatTok("0.17");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("b1 =");#NormalTok(" ");#FloatTok("0.15");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("b2 =");#NormalTok(" ");#FloatTok("0.31");#NormalTok(",");],
+[#NormalTok("  ");#CommentTok("# varying effects by items");],
+[#NormalTok("  ");#AttributeTok("u0i_sd =");#NormalTok(" ");#FloatTok("1.24");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("u1i_sd =");#NormalTok(" ");#FloatTok("0.19");#NormalTok(",");],
+[#NormalTok("  ");#CommentTok("# varying effects by subjects");],
+[#NormalTok("  ");#AttributeTok("u0s_sd =");#NormalTok(" ");#FloatTok("1.03");#NormalTok(",");],
+[#NormalTok("  ");#CommentTok("# cors");],
+[#NormalTok("  ");#AttributeTok("r01i =");#NormalTok(" ");#SpecialCharTok("-");#FloatTok("0.11");#NormalTok(", ");#CommentTok("# correlation between varying effects 0 and 1 for items");],
+[#NormalTok("  ... ");#CommentTok("# helps the function work with pmap() below");],
+[#NormalTok(") {");],
+[#NormalTok("  ");#CommentTok("# set up data structure");],
+[#NormalTok("  data ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("add_random");#NormalTok("(");#AttributeTok("subj =");#NormalTok(" subj_n, ");#AttributeTok("item =");#NormalTok(" item_n) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#FunctionTok("add_between");#NormalTok("(");#StringTok("\"subj\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#FunctionTok("add_contrast");#NormalTok("(");],
+[#NormalTok("      ");#StringTok("\"group\"");#NormalTok(",");],
+[#NormalTok("      ");#StringTok("\"treatment\"");#NormalTok(",");],
+[#NormalTok("      ");#AttributeTok("add_cols =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok(",");],
+[#NormalTok("      ");#AttributeTok("colnames =");#NormalTok(" ");#StringTok("\"embodied\"");],
+[#NormalTok("    ) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#FunctionTok("add_ranef");#NormalTok("(");#StringTok("\"subj\"");#NormalTok(", ");#AttributeTok("u0s =");#NormalTok(" u0s_sd, ");#AttributeTok("pre_score_z =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok(".cors =");#NormalTok(" ");#DecValTok("0");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#FunctionTok("add_ranef");#NormalTok("(");#StringTok("\"item\"");#NormalTok(", ");#AttributeTok("u0i =");#NormalTok(" u0i_sd, ");#AttributeTok("u1i =");#NormalTok(" u1i_sd, ");#AttributeTok(".cors =");#NormalTok(" r01i) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("    ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("      ");#AttributeTok("y =");#NormalTok(" b0 ");#SpecialCharTok("+");#NormalTok(" u0s ");#SpecialCharTok("+");#NormalTok(" u0i ");#SpecialCharTok("+");#NormalTok(" (b1 ");#SpecialCharTok("+");#NormalTok(" u1i) ");#SpecialCharTok("*");#NormalTok(" embodied ");#SpecialCharTok("+");#NormalTok(" b2 ");#SpecialCharTok("*");#NormalTok(" pre_score_z");],
+[#NormalTok("    ) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("    ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("prob =");#NormalTok(" ");#FunctionTok("plogis");#NormalTok("(y)) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#DocumentationTok("## calculate outcome");],
+[#NormalTok("    ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("correct =");#NormalTok(" ");#FunctionTok("rbinom");#NormalTok("(");#FunctionTok("n");#NormalTok("(), ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok("prob =");#NormalTok(" prob)) ");#SpecialCharTok("|>");],
+[#NormalTok("    ");#DocumentationTok("## rename to match fit_b1 column names");],
+[#NormalTok("    ");#FunctionTok("rename");#NormalTok("(");#AttributeTok("pid =");#NormalTok(" subj, ");#AttributeTok("item_id =");#NormalTok(" item)");],
+[#NormalTok("  ");#CommentTok("#glimpse(data) # only use this when testing the code");],
+[#NormalTok("}");],));
+]
 Here's a quick example of how our function works.
 
+#block[
+#Skylighting(([#FunctionTok("sim");#NormalTok("(");#AttributeTok("subj_n =");#NormalTok(" ");#DecValTok("100");#NormalTok(")");],
+[#CommentTok("# if you uncomment glimpse above, it will let you glimpse the data that's generated.");],
+[#CommentTok("# this is useful for checking / testing code purposes.");],
+[#CommentTok("# and you can vary any parameters, as you wish.");],));
+]
 === Iterate through multiple simulations
 <iterate-through-multiple-simulations>
 Let's scale it up to multiple repeated iterations and only save the parameters of interest rather than the full brms model and the data.
@@ -1201,6 +1683,44 @@ Note 2: model size/complexity of course determines how long this process will ta
 
 Here is an example of how you might run 100 iterations (rep) and vary 3 sample sizes (subj\_n) and 4 effect sizes (b1). Some of the code below is more complicated than it needs to be because I tried to show how you might use parallel processing via the #NormalTok("furrr"); package to speed things up.
 
+#block[
+#Skylighting(([#DocumentationTok("## now try 100 iterations");],
+[#NormalTok("x_100 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("crossing");#NormalTok("(");],
+[#NormalTok("  ");#AttributeTok("rep =");#NormalTok(" ");#DecValTok("1");#SpecialCharTok(":");#DecValTok("100");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("subj_n =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#DecValTok("100");#NormalTok(", ");#DecValTok("150");#NormalTok(", ");#DecValTok("200");#NormalTok("),");],
+[#NormalTok("  ");#AttributeTok("b1 =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#FloatTok("0.15");#NormalTok(", ");#FloatTok("0.40");#NormalTok(", ");#FloatTok("0.87");#NormalTok(", ");#FloatTok("1.39");#NormalTok("),");],
+[#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("d =");#NormalTok(" ");#FunctionTok("pmap");#NormalTok("(");#FunctionTok("pick");#NormalTok("(");#FunctionTok("everything");#NormalTok("()), sim)) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("params =");#NormalTok(" ");#FunctionTok("future_map2");#NormalTok("(");],
+[#NormalTok("      d,");],
+[#NormalTok("      rep,");],
+[#NormalTok("      \\(data, seed) {");],
+[#NormalTok("        ");#FunctionTok("update");#NormalTok("(fit_b1, ");#AttributeTok("newdata =");#NormalTok(" data, ");#AttributeTok("seed =");#NormalTok(" seed, ");#AttributeTok("cores =");#NormalTok(" ");#DecValTok("1");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("          ");#FunctionTok("fixef");#NormalTok("() ");#SpecialCharTok("|>");],
+[#NormalTok("          ");#FunctionTok("data.frame");#NormalTok("() ");#SpecialCharTok("|>");],
+[#NormalTok("          ");#FunctionTok("rownames_to_column");#NormalTok("(");#StringTok("\"parameter\"");#NormalTok(")");],
+[#NormalTok("      },");],
+[#NormalTok("      ");#AttributeTok(".options =");#NormalTok(" ");#FunctionTok("furrr_options");#NormalTok("(");],
+[#NormalTok("        ");#AttributeTok("seed =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok(",");],
+[#NormalTok("        ");#AttributeTok("packages =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"brms\"");#NormalTok(", ");#StringTok("\"tibble\"");#NormalTok(")");],
+[#NormalTok("      ),");],
+[#NormalTok("      ");#AttributeTok(".progress =");#NormalTok(" ");#ConstantTok("TRUE");],
+[#NormalTok("    )");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("select");#NormalTok("(");#SpecialCharTok("-");#NormalTok("d)");],
+[],
+[#FunctionTok("head");#NormalTok("(x_100)");],
+[#FunctionTok("glimpse");#NormalTok("(x_100)");],
+[],
+[#NormalTok("p_100 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("unnest");#NormalTok("(x_100, params) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("parameter =");#NormalTok(" ");#FunctionTok("str_replace");#NormalTok("(parameter, ");#StringTok("\"groupgroup_contrast\"");#NormalTok(", ");#StringTok("\"groupembodied\"");#NormalTok(")");],
+[#NormalTok("  )");],
+[#FunctionTok("head");#NormalTok("(p_100)");],
+[],
+[#FunctionTok("write_csv");#NormalTok("(p_100, ");#StringTok("\"data/p_100_sims.csv\"");#NormalTok(")");],));
+]
 == Let's look at the output
 <lets-look-at-the-output>
 === Quick plots and summaries
@@ -1253,14 +1773,15 @@ Wrangle first.
 #block[
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 10");],
-[#NormalTok("    rep subj_n b1    parameter  Estimate Est.Error   Q2.5 Q97.5 below_zero power");],
-[#NormalTok("  <dbl> <fct>  <fct> <chr>         <dbl>     <dbl>  <dbl> <dbl> <fct>      <dbl>");],
-[#NormalTok("1     1 100    0.15  groupembo…   -0.248     0.319 -0.871 0.383 yes            3");],
-[#NormalTok("2     1 100    0.4   groupembo…    0.319     0.318 -0.305 0.949 yes           23");],
-[#NormalTok("3     1 100    0.87  groupembo…    0.930     0.270  0.396 1.47  no            74");],
-[#NormalTok("4     1 100    1.39  groupembo…    1.19      0.324  0.568 1.83  no           100");],
-[#NormalTok("5     1 150    0.15  groupembo…    0.283     0.286 -0.280 0.845 yes            5");],
-[#NormalTok("6     1 150    0.4   groupembo…    0.291     0.274 -0.260 0.831 yes           36");],));
+[#NormalTok("    rep subj_n b1    parameter     Estimate Est.Error   Q2.5 Q97.5");],
+[#NormalTok("  <dbl> <fct>  <fct> <chr>            <dbl>     <dbl>  <dbl> <dbl>");],
+[#NormalTok("1     1 100    0.15  groupembodied   -0.248     0.319 -0.871 0.383");],
+[#NormalTok("2     1 100    0.4   groupembodied    0.319     0.318 -0.305 0.949");],
+[#NormalTok("3     1 100    0.87  groupembodied    0.930     0.270  0.396 1.47 ");],
+[#NormalTok("4     1 100    1.39  groupembodied    1.19      0.324  0.568 1.83 ");],
+[#NormalTok("5     1 150    0.15  groupembodied    0.283     0.286 -0.280 0.845");],
+[#NormalTok("6     1 150    0.4   groupembodied    0.291     0.274 -0.260 0.831");],
+[#NormalTok("# ℹ 2 more variables: below_zero <fct>, power <dbl>");],));
 ]
 ]
 Plot.
@@ -1281,14 +1802,14 @@ supplement: "Figure",
 <lets-now-consider-widths-and-precision-rather-than-nhst-and-power>
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 9");],
-[#NormalTok("    rep subj_n b1    parameter     Estimate Est.Error   Q2.5  Q97.5  rank");],
-[#NormalTok("  <dbl> <fct>  <fct> <chr>            <dbl>     <dbl>  <dbl>  <dbl> <int>");],
-[#NormalTok("1    33 100    0.15  groupembodied   -0.537     0.292 -1.12  0.0504     1");],
-[#NormalTok("2    29 100    0.15  groupembodied   -0.292     0.340 -0.960 0.376      2");],
-[#NormalTok("3    60 100    0.15  groupembodied   -0.379     0.283 -0.925 0.190      3");],
-[#NormalTok("4    70 100    0.15  groupembodied   -0.329     0.294 -0.905 0.247      4");],
-[#NormalTok("5    32 100    0.15  groupembodied   -0.302     0.293 -0.889 0.271      5");],
-[#NormalTok("6    99 100    0.15  groupembodied   -0.333     0.281 -0.888 0.218      6");],));
+[#NormalTok("    rep subj_n b1    parameter  Estimate Est.Error   Q2.5  Q97.5  rank");],
+[#NormalTok("  <dbl> <fct>  <fct> <chr>         <dbl>     <dbl>  <dbl>  <dbl> <int>");],
+[#NormalTok("1    33 100    0.15  groupembo…   -0.537     0.292 -1.12  0.0504     1");],
+[#NormalTok("2    29 100    0.15  groupembo…   -0.292     0.340 -0.960 0.376      2");],
+[#NormalTok("3    60 100    0.15  groupembo…   -0.379     0.283 -0.925 0.190      3");],
+[#NormalTok("4    70 100    0.15  groupembo…   -0.329     0.294 -0.905 0.247      4");],
+[#NormalTok("5    32 100    0.15  groupembo…   -0.302     0.293 -0.889 0.271      5");],
+[#NormalTok("6    99 100    0.15  groupembo…   -0.333     0.281 -0.888 0.218      6");],));
 ]
 #box(image("01-planning_files/figure-typst/plot-lower-q-1.svg"))
 
@@ -1297,66 +1818,172 @@ This arrangement highlights the differences in widths among the intervals. The w
 #block[
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 10");],
-[#NormalTok("    rep subj_n b1    parameter     Estimate Est.Error   Q2.5  Q97.5  rank width");],
-[#NormalTok("  <dbl> <fct>  <fct> <chr>            <dbl>     <dbl>  <dbl>  <dbl> <int> <dbl>");],
-[#NormalTok("1    33 100    0.15  groupembodied   -0.537     0.292 -1.12  0.0504     1  1.17");],
-[#NormalTok("2    29 100    0.15  groupembodied   -0.292     0.340 -0.960 0.376      2  1.34");],
-[#NormalTok("3    60 100    0.15  groupembodied   -0.379     0.283 -0.925 0.190      3  1.11");],
-[#NormalTok("4    70 100    0.15  groupembodied   -0.329     0.294 -0.905 0.247      4  1.15");],
-[#NormalTok("5    32 100    0.15  groupembodied   -0.302     0.293 -0.889 0.271      5  1.16");],
-[#NormalTok("6    99 100    0.15  groupembodied   -0.333     0.281 -0.888 0.218      6  1.11");],));
+[#NormalTok("    rep subj_n b1    parameter  Estimate Est.Error   Q2.5  Q97.5  rank");],
+[#NormalTok("  <dbl> <fct>  <fct> <chr>         <dbl>     <dbl>  <dbl>  <dbl> <int>");],
+[#NormalTok("1    33 100    0.15  groupembo…   -0.537     0.292 -1.12  0.0504     1");],
+[#NormalTok("2    29 100    0.15  groupembo…   -0.292     0.340 -0.960 0.376      2");],
+[#NormalTok("3    60 100    0.15  groupembo…   -0.379     0.283 -0.925 0.190      3");],
+[#NormalTok("4    70 100    0.15  groupembo…   -0.329     0.294 -0.905 0.247      4");],
+[#NormalTok("5    32 100    0.15  groupembo…   -0.302     0.293 -0.889 0.271      5");],
+[#NormalTok("6    99 100    0.15  groupembo…   -0.333     0.281 -0.888 0.218      6");],
+[#NormalTok("# ℹ 1 more variable: width <dbl>");],));
 ]
 ]
 Here's the width distribution.
 
 #box(image("01-planning_files/figure-typst/plot-width-hist-1.svg"))
 
-Instead of focusing on rejecting a null hypothesis, we might instead determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. This has been termed the accuracy in parameter estimation @maxwellSampleSizePlanning2008. See also the approach by #cite(<kruschkeDoingBayesianData2015>, form: "prose") for sample size planning.
+Instead of focusing on rejecting a null hypothesis, we might instead determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. This has been termed the accuracy in parameter estimation approach @maxwellSampleSizePlanning2008. See also the approach by #cite(<kruschkeDoingBayesianData2015>, form: "prose") for sample size planning.
 
-Thinking in terms of precision, let's say we wanted widths of 1.2, 1.0, 0.8 or smaller. These are just arbitrary values based on the output of the simulations we have run so far. For instance, there is no inherent meaning to these widths beyond the research context and typical precision that is expected. Note that these widths are on the log-odds scale, because the simulations saved the model coefficients rather than Δ#emph[p]. Here's what the widths looked like in our simulations.
+Thinking in terms of precision, let's say we wanted widths of 1.2, 1.0, 0.8 or smaller. These are just arbitrary values based on the output of the simulations we have run so far. They have no inherent meaning beyond the research context and typical precision that is expected. Note that these widths are on the log-odds scale, because the simulations saved the model coefficients rather than Δ#emph[p]. #ref(<tbl-precision>, supplement: [Table]) shows what the widths looked like in our simulations.
 
-#block[
-#block[
-#Skylighting(([#NormalTok("# A tibble: 12 × 5");],
-[#NormalTok("   b1    subj_n power_12 power_10 power_08");],
-[#NormalTok("   <fct> <fct>     <dbl>    <dbl>    <dbl>");],
-[#NormalTok(" 1 0.15  100        0.71   0.0400  0      ");],
-[#NormalTok(" 2 0.15  150        0.98   0.67    0      ");],
-[#NormalTok(" 3 0.15  200        0.98   0.91    0.34   ");],
-[#NormalTok(" 4 0.4   100        0.59   0.08    0      ");],
-[#NormalTok(" 5 0.4   150        0.99   0.63    0.03   ");],
-[#NormalTok(" 6 0.4   200        0.98   0.89    0.25   ");],
-[#NormalTok(" 7 0.87  100        0.57   0.0300  0      ");],
-[#NormalTok(" 8 0.87  150        0.98   0.58    0.01000");],
-[#NormalTok(" 9 0.87  200        1      0.89    0.25   ");],
-[#NormalTok("10 1.39  100        0.44   0.03    0      ");],
-[#NormalTok("11 1.39  150        0.94   0.45    0      ");],
-[#NormalTok("12 1.39  200        0.98   0.87    0.08   ");],));
-]
-]
+#Skylighting(([#NormalTok("lower_q ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("summarise");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("avg_width =");#NormalTok(" ");#FunctionTok("mean");#NormalTok("(width),");],
+[#NormalTok("    ");#AttributeTok("below_12 =");#NormalTok(" ");#FunctionTok("mean");#NormalTok("(width ");#SpecialCharTok("<");#NormalTok(" ");#FloatTok("1.2");#NormalTok(") ");#SpecialCharTok("*");#NormalTok(" ");#DecValTok("100");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("below_10 =");#NormalTok(" ");#FunctionTok("mean");#NormalTok("(width ");#SpecialCharTok("<");#NormalTok(" ");#FloatTok("1.0");#NormalTok(") ");#SpecialCharTok("*");#NormalTok(" ");#DecValTok("100");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("below_08 =");#NormalTok(" ");#FunctionTok("mean");#NormalTok("(width ");#SpecialCharTok("<");#NormalTok(" ");#FloatTok("0.8");#NormalTok(") ");#SpecialCharTok("*");#NormalTok(" ");#DecValTok("100");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok(".by =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(b1, subj_n)");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("setNames");#NormalTok("(");#FunctionTok("c");#NormalTok("(");],
+[#NormalTok("    ");#StringTok("\"True effect (b1)\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"N\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"Average width\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"< 1.2 (%)\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"< 1.0 (%)\"");#NormalTok(",");],
+[#NormalTok("    ");#StringTok("\"< 0.8 (%)\"");],
+[#NormalTok("  )) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("tt");#NormalTok("() ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("format_tt");#NormalTok("(");#AttributeTok("j =");#NormalTok(" ");#DecValTok("3");#NormalTok(", ");#AttributeTok("digits =");#NormalTok(" ");#DecValTok("2");#NormalTok(", ");#AttributeTok("num_fmt =");#NormalTok(" ");#StringTok("\"decimal\"");#NormalTok(", ");#AttributeTok("num_zero =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("format_tt");#NormalTok("(");#AttributeTok("j =");#NormalTok(" ");#DecValTok("4");#SpecialCharTok(":");#DecValTok("6");#NormalTok(", ");#AttributeTok("digits =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("num_fmt =");#NormalTok(" ");#StringTok("\"decimal\"");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("style_tt");#NormalTok("(");#AttributeTok("align =");#NormalTok(" ");#StringTok("\"r\"");#NormalTok(")");],));
+#figure([
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_0": 0, "3_0": 0, "5_0": 0, "7_0": 0, "9_0": 0, "11_0": 0, "1_1": 0, "3_1": 0, "5_1": 0, "7_1": 0, "9_1": 0, "11_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "7_2": 0, "9_2": 0, "11_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "7_3": 0, "9_3": 0, "11_3": 0, "1_4": 0, "3_4": 0, "5_4": 0, "7_4": 0, "9_4": 0, "11_4": 0, "1_5": 0, "3_5": 0, "5_5": 0, "7_5": 0, "9_5": 0, "11_5": 0, "0_0": 1, "0_1": 1, "0_2": 1, "0_3": 1, "0_4": 1, "0_5": 1, "2_0": 2, "4_0": 2, "6_0": 2, "8_0": 2, "10_0": 2, "12_0": 2, "2_1": 2, "4_1": 2, "6_1": 2, "8_1": 2, "10_1": 2, "12_1": 2, "2_2": 2, "4_2": 2, "6_2": 2, "8_2": 2, "10_2": 2, "12_2": 2, "2_3": 2, "4_3": 2, "6_3": 2, "8_3": 2, "10_3": 2, "12_3": 2, "2_4": 2, "4_4": 2, "6_4": 2, "8_4": 2, "10_4": 2, "12_4": 2, "2_5": 2, "4_5": 2, "6_5": 2, "8_5": 2, "10_5": 2, "12_5": 2
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: right,),
+    (bold: true, fontsize: 0.9em, align: right,),
+    (fontsize: 0.9em, align: right,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (auto, auto, auto, auto, auto, auto),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 8, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 9, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 10, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 11, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 12, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 13, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 6, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 13, start: 0, end: 6, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 6, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 6, start: 0, end: 13, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[True effect (b1)], [N], [Average width], [< 1.2 (%)], [< 1.0 (%)], [< 0.8 (%)],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[0.15], [100], [1.16], [71], [4], [0],
+[0.15], [150], [0.97], [98], [67], [0],
+[0.15], [200], [0.86], [98], [91], [34],
+[0.4], [100], [1.17], [59], [8], [0],
+[0.4], [150], [0.97], [99], [63], [3],
+[0.4], [200], [0.88], [98], [89], [25],
+[0.87], [100], [1.20], [57], [3], [0],
+[0.87], [150], [0.99], [98], [58], [1],
+[0.87], [200], [0.87], [100], [89], [25],
+[1.39], [100], [1.22], [44], [3], [0],
+[1.39], [150], [1.02], [94], [45], [0],
+[1.39], [200], [0.92], [98], [87], [8],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+], caption: figure.caption(
+position: top, 
+[
+Precision by effect size and sample size. The last three columns show the percentage of simulations with a 95% interval narrower than 1.2, 1.0 and 0.8 (log-odds).
+]), 
+kind: "quarto-float-tbl", 
+supplement: "Table", 
+)
+<tbl-precision>
+
+
 With N=150 in total (75 per group) or more, there is a high probability of achieving 95% CI widths below 1.2. Widths below 1.0 are achieved approximately 90% of the time with N=200, but only 45--67% of the time with N=150. Widths below 0.8 are rarely achieved, even with N=200 (34% at most).
 
-We can also calculate the average width, as follows.
-
-#block[
-#block[
-#Skylighting(([#NormalTok("# A tibble: 12 × 3");],
-[#NormalTok("   b1    subj_n avg_width");],
-[#NormalTok("   <fct> <fct>      <dbl>");],
-[#NormalTok(" 1 0.15  100        1.16 ");],
-[#NormalTok(" 2 0.15  150        0.974");],
-[#NormalTok(" 3 0.15  200        0.857");],
-[#NormalTok(" 4 0.4   100        1.17 ");],
-[#NormalTok(" 5 0.4   150        0.974");],
-[#NormalTok(" 6 0.4   200        0.877");],
-[#NormalTok(" 7 0.87  100        1.20 ");],
-[#NormalTok(" 8 0.87  150        0.992");],
-[#NormalTok(" 9 0.87  200        0.868");],
-[#NormalTok("10 1.39  100        1.22 ");],
-[#NormalTok("11 1.39  150        1.02 ");],
-[#NormalTok("12 1.39  200        0.915");],));
-]
-]
 The average width for N=150 in total (75 per group) is around 1, so each interval extends about 0.5 either side of the estimate. That does not mean that a true effect of 0.5 would be consistently distinguished from zero. Estimates vary from study to study, so around half of them would fall below 0.5, and their intervals would include zero. In other words, an effect of 0.5 would give approximately 50% power. For approximately 80% power at this level of precision, the true effect would need to be around 0.7 on the log-odds scale.
 
 = Preregistration
@@ -1372,10 +1999,6 @@ But not all science needs to be preregistered. This should be an obvious point. 
 I would just say that for the vast majority of contemporary research in psychological and brain science, as well as related disciplines, preregistrations can and should be a sensible default expectation. But this statement probably says as much about the dominant monoculture of modern psychological and brain science, rather than the universal need for preregistration. In other words, I think science would be far better served by a broader and more diverse research base. But until then, preregistration will probably serve a useful purpose for many active researchers.
 
 And you can preregister exploratory work also, and this is not a contradiction. It is not necessary to preregister exploratory work, but it could have advantages. As one example, if you have a question in mind, and you plan to access a large secondary dataset to address the question, it might be worth preregistering your intent, if not an exact and specific analysis pipeline. This intent might be that of the 2000 variables available in the dataset, you only have interest in 12 to address your stated research question.
-
-Below is a template that was developed by #link("https://osf.io/t3xw8/files/fqs6j")[James Bartlett], and which can be completed as a quarto document and then published as a PDF (or whatever other format you want). Then you can submit the document to a preregistration website. Here is a video of James explaining the #link("https://www.youtube.com/watch?v=VdhtdsKtac0")[process]. The general approach would be to set up a quarto template document, and then for each new study, complete the sections, generate a PDF and then submit that to your preferred preregistration site. Then keep those documents in your project folder too.
-
-The template below is largely left empty at this stage, just to show the process. The guidance notes below are taken directly from James Bartlett's template as they are helpful and informative to consider when completing a preregistration. I modified the guidances notes a little in some places.
 
 == Preregistration templates
 <preregistration-templates>
@@ -1400,7 +2023,7 @@ Here is a short example, based on the study used throughout this book. It is onl
 #strong[Statistical model.] We will fit a Bayesian multi-level logistic regression model in #NormalTok("brms");, using the priors specified in #ref(<sec-modelling>, supplement: [Chapter]).
 
 #Skylighting(([#NormalTok("correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");#NormalTok(" (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");#NormalTok(" (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],));
-#strong[Inference criteria.] We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold @cummingNewStatisticsWhy2014@frankExperimentology2025@mcelreathStatisticalRethinkingBayesian2020@kruschkeDoingBayesianData2015. The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item. We will evaluate three aspects of its posterior distribution together:
+#strong[Inference criteria.] We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold @cummingNewStatisticsWhy2014@frankExperimentology2025@mcelreathStatisticalRethinkingBayesian2020@kruschkeBayesianNewStatistics2018. The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item. We will evaluate three aspects of its posterior distribution together:
 
 - #strong[Sign:] is the effect in the predicted direction? We will report the proportion of the posterior above zero, and whether the 95% credible interval excludes zero.
 - #strong[Size:] how large is the effect? We will report the posterior median in percentage points.
@@ -1429,61 +2052,42 @@ The basic structure here is as follows:
 == Read in the data
 <read-in-the-data>
 #block[
+#Skylighting(([#NormalTok("dat_wide ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
+[#NormalTok("  ");#StringTok("\"data/sim_dat_wide.csv\"");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
+[#NormalTok(")");],
+[],
+[#FunctionTok("head");#NormalTok("(dat_wide)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 12");],
-[#NormalTok("  pid   group    test_time pre_score_z item_22 item_23 item_28 item_17 item_1");],
-[#NormalTok("  <chr> <chr>    <chr>           <dbl>   <dbl>   <dbl>   <dbl>   <dbl>  <dbl>");],
-[#NormalTok("1 P001  control  post            0.361       0       1       1       1      0");],
-[#NormalTok("2 P002  control  post            1.33        1       1       0       0      1");],
-[#NormalTok("3 P003  embodied post           -0.608       1       1       0       0      0");],
-[#NormalTok("4 P004  control  post           -1.09        0       0       0       0      0");],
-[#NormalTok("5 P006  control  post           -0.124       1       1       1       0      0");],
-[#NormalTok("6 P007  embodied post           -0.608       1       1       1       1      1");],
-[#NormalTok("# ℹ 3 more variables: item_26 <dbl>, item_25 <dbl>, item_19 <dbl>");],));
+[#NormalTok("  pid   group    test_time pre_score_z item_22 item_23 item_28 item_17");],
+[#NormalTok("  <chr> <chr>    <chr>           <dbl>   <dbl>   <dbl>   <dbl>   <dbl>");],
+[#NormalTok("1 P001  control  post            0.361       0       1       1       1");],
+[#NormalTok("2 P002  control  post            1.33        1       1       0       0");],
+[#NormalTok("3 P003  embodied post           -0.608       1       1       0       0");],
+[#NormalTok("4 P004  control  post           -1.09        0       0       0       0");],
+[#NormalTok("5 P006  control  post           -0.124       1       1       1       0");],
+[#NormalTok("6 P007  embodied post           -0.608       1       1       1       1");],
+[#NormalTok("# ℹ 4 more variables: item_1 <dbl>, item_26 <dbl>, item_25 <dbl>,");],
+[#NormalTok("#   item_19 <dbl>");],));
 ]
-#block[
-#Skylighting(([#NormalTok("Rows: 216");],
-[#NormalTok("Columns: 12");],
-[#NormalTok("$ pid         <chr> \"P001\", \"P002\", \"P003\", \"P004\", \"P006\", \"P007\", \"P008\", \"P…");],
-[#NormalTok("$ group       <chr> \"control\", \"control\", \"embodied\", \"control\", \"control\", \"e…");],
-[#NormalTok("$ test_time   <chr> \"post\", \"post\", \"post\", \"post\", \"post\", \"post\", \"post\", \"p…");],
-[#NormalTok("$ pre_score_z <dbl> 0.3608853, 1.3301002, -0.6083295, -1.0929369, -0.1237221, …");],
-[#NormalTok("$ item_22     <dbl> 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0…");],
-[#NormalTok("$ item_23     <dbl> 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1…");],
-[#NormalTok("$ item_28     <dbl> 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0…");],
-[#NormalTok("$ item_17     <dbl> 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…");],
-[#NormalTok("$ item_1      <dbl> 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1…");],
-[#NormalTok("$ item_26     <dbl> 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0…");],
-[#NormalTok("$ item_25     <dbl> 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1…");],
-[#NormalTok("$ item_19     <dbl> 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1…");],));
-]
-#block[
-#Skylighting(([#NormalTok("        pid            group         test_time    pre_score_z      ");],
-[#NormalTok(" Length   :216   Length   :216   Length   :216   Min.   :-2.06215  ");],
-[#NormalTok(" N.unique :108   N.unique :  2   N.unique :  2   1st Qu.:-0.60833  ");],
-[#NormalTok(" N.blank  :  0   N.blank  :  0   N.blank  :  0   Median :-0.12372  ");],
-[#NormalTok(" Min.nchar:  4   Min.nchar:  7   Min.nchar:  4   Mean   :-0.01154  ");],
-[#NormalTok(" Max.nchar:  4   Max.nchar:  8   Max.nchar:  5   3rd Qu.: 0.36089  ");],
-[#NormalTok("                                                 Max.   : 3.26853  ");],
-[#NormalTok("    item_22          item_23          item_28          item_17      ");],
-[#NormalTok(" Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000  ");],
-[#NormalTok(" 1st Qu.:0.0000   1st Qu.:1.0000   1st Qu.:0.0000   1st Qu.:0.0000  ");],
-[#NormalTok(" Median :1.0000   Median :1.0000   Median :0.0000   Median :0.0000  ");],
-[#NormalTok(" Mean   :0.6759   Mean   :0.7778   Mean   :0.2407   Mean   :0.1667  ");],
-[#NormalTok(" 3rd Qu.:1.0000   3rd Qu.:1.0000   3rd Qu.:0.0000   3rd Qu.:0.0000  ");],
-[#NormalTok(" Max.   :1.0000   Max.   :1.0000   Max.   :1.0000   Max.   :1.0000  ");],
-[#NormalTok("     item_1          item_26         item_25          item_19      ");],
-[#NormalTok(" Min.   :0.0000   Min.   :0.000   Min.   :0.0000   Min.   :0.0000  ");],
-[#NormalTok(" 1st Qu.:0.0000   1st Qu.:0.000   1st Qu.:0.0000   1st Qu.:0.0000  ");],
-[#NormalTok(" Median :0.0000   Median :1.000   Median :1.0000   Median :0.0000  ");],
-[#NormalTok(" Mean   :0.4769   Mean   :0.625   Mean   :0.5046   Mean   :0.3935  ");],
-[#NormalTok(" 3rd Qu.:1.0000   3rd Qu.:1.000   3rd Qu.:1.0000   3rd Qu.:1.0000  ");],
-[#NormalTok(" Max.   :1.0000   Max.   :1.000   Max.   :1.0000   Max.   :1.0000  ");],));
-]
+#Skylighting(([#CommentTok("#glimpse(dat_wide)");],
+[#CommentTok("#summary(dat_wide)");],));
 ]
 == Reshape from wide to long
 <reshape-from-wide-to-long>
 #block[
+#Skylighting(([#NormalTok("dat_long ");#OtherTok("<-");#NormalTok(" dat_wide ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("pivot_longer");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("cols =");#NormalTok(" ");#FunctionTok("starts_with");#NormalTok("(");#StringTok("\"item_\"");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("names_to =");#NormalTok(" ");#StringTok("\"item_id\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("names_prefix =");#NormalTok(" ");#StringTok("\"item_\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("values_to =");#NormalTok(" ");#StringTok("\"correct\"");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("item_id =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(item_id)) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("relocate");#NormalTok("(item_id, ");#AttributeTok(".after =");#NormalTok(" ");#StringTok("\"pid\"");#NormalTok(")");],
+[],
+[#FunctionTok("head");#NormalTok("(dat_long)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 6");],
 [#NormalTok("  pid   item_id group   test_time pre_score_z correct");],
@@ -1495,10 +2099,23 @@ The basic structure here is as follows:
 [#NormalTok("5 P001        1 control post            0.361       0");],
 [#NormalTok("6 P001       26 control post            0.361       0");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(dat_long)");],
+[#CommentTok("# summary(dat_long)");],));
 ]
 == Filter and create factors for plotting
 <filter-and-create-factors-for-plotting>
 #block[
+#Skylighting(([#NormalTok("dat ");#OtherTok("<-");#NormalTok(" dat_long ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(test_time ");#SpecialCharTok("==");#NormalTok(" ");#StringTok("\"delay\"");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("select");#NormalTok("(");#SpecialCharTok("-");#NormalTok("test_time) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
+[#NormalTok("      group,");],
+[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
+[#NormalTok("    )");],
+[#NormalTok("  )");],
+[],
+[#FunctionTok("head");#NormalTok("(dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   pre_score_z correct");],
@@ -1531,6 +2148,16 @@ There will also be a bunch of other very sensible things that you should check a
 And now summarise and plot the data.
 
 #block[
+#Skylighting(([#NormalTok("dat_summary ");#OtherTok("<-");#NormalTok(" dat ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("filter");#NormalTok("(");#SpecialCharTok("!");#FunctionTok("is.na");#NormalTok("(correct)) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("summarise");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("score =");#NormalTok(" ");#FunctionTok("sum");#NormalTok("(correct),");],
+[#NormalTok("    ");#AttributeTok("n_items =");#NormalTok(" ");#FunctionTok("n");#NormalTok("(),");],
+[#NormalTok("    ");#AttributeTok(".by =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(pid, group)");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("arrange");#NormalTok("(pid, group)");],
+[],
+[#FunctionTok("head");#NormalTok("(dat_summary)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 4");],
 [#NormalTok("  pid   group    score n_items");],
@@ -1543,10 +2170,66 @@ And now summarise and plot the data.
 [#NormalTok("6 P007  embodied     6       8");],));
 ]
 ]
+#Skylighting(([#NormalTok("group_colours ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#AttributeTok("control =");#NormalTok(" ");#StringTok("\"#4477AA\"");#NormalTok(", ");#AttributeTok("embodied =");#NormalTok(" ");#StringTok("\"#228833\"");#NormalTok(")");],
+[],
+[#NormalTok("p1 ");#OtherTok("<-");#NormalTok(" dat_summary ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("y =");#NormalTok(" score, ");#AttributeTok("fill =");#NormalTok(" group, ");#AttributeTok("colour =");#NormalTok(" group)) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#CommentTok("# histogram slab nudged right");],
+[#NormalTok("  ");#FunctionTok("stat_slab");#NormalTok("(");],
+[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group) ");#SpecialCharTok("+");#NormalTok(" ");#FloatTok("0.05");#NormalTok(", ");#AttributeTok("thickness =");#NormalTok(" ");#FunctionTok("after_stat");#NormalTok("(pdf)),");],
+[#NormalTok("    ");#AttributeTok("side =");#NormalTok(" ");#StringTok("\"right\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("scale =");#NormalTok(" ");#FloatTok("0.4");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("density =");#NormalTok(" ");#StringTok("\"histogram\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("breaks =");#NormalTok(" ");#FunctionTok("breaks_fixed");#NormalTok("(");#AttributeTok("width =");#NormalTok(" ");#DecValTok("1");#NormalTok(")");],
+[#NormalTok("  ) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#CommentTok("# dots nudged left with jitter");],
+[#NormalTok("  ");#FunctionTok("geom_point");#NormalTok("(");],
+[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group) ");#SpecialCharTok("-");#NormalTok(" ");#FloatTok("0.15");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("position =");#NormalTok(" ");#FunctionTok("position_jitter");#NormalTok("(");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.1");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.4");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("2");],
+[#NormalTok("  ) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#CommentTok("# mean + SE at centre");],
+[#NormalTok("  ");#FunctionTok("stat_summary");#NormalTok("(");],
+[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group)),");],
+[#NormalTok("    ");#AttributeTok("fun.data =");#NormalTok(" mean_se,");],
+[#NormalTok("    ");#AttributeTok("geom =");#NormalTok(" ");#StringTok("\"pointrange\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("colour =");#NormalTok(" ");#StringTok("\"black\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("size =");#NormalTok(" ");#FloatTok("0.6");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("linewidth =");#NormalTok(" ");#FloatTok("1.2");],
+[#NormalTok("  ) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("stat_summary");#NormalTok("(");],
+[#NormalTok("    ");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" ");#FunctionTok("as.numeric");#NormalTok("(group), ");#AttributeTok("group =");#NormalTok(" ");#DecValTok("1");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("fun =");#NormalTok(" mean,");],
+[#NormalTok("    ");#AttributeTok("geom =");#NormalTok(" ");#StringTok("\"line\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("linewidth =");#NormalTok(" ");#DecValTok("1");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("colour =");#NormalTok(" ");#StringTok("\"black\"");],
+[#NormalTok("  ) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("scale_x_continuous");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("breaks =");#NormalTok(" ");#DecValTok("1");#SpecialCharTok(":");#DecValTok("2");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("labels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok("),");],
+[#NormalTok("    ");#AttributeTok("expand =");#NormalTok(" ");#FunctionTok("expansion");#NormalTok("(");#AttributeTok("add =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#FloatTok("0.3");#NormalTok(", ");#SpecialCharTok("-");#FloatTok("0.3");#NormalTok(")) ");#CommentTok("# more space left, less right");],
+[#NormalTok("  ) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("scale_fill_manual");#NormalTok("(");#AttributeTok("values =");#NormalTok(" group_colours, ");#AttributeTok("name =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(") ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("scale_colour_manual");#NormalTok("(");#AttributeTok("values =");#NormalTok(" group_colours, ");#AttributeTok("name =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(") ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("labs");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("title =");#NormalTok(" ");#StringTok("\"Score by group\"");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("x =");#NormalTok(" ");#ConstantTok("NULL");#NormalTok(",");],
+[#NormalTok("    ");#AttributeTok("y =");#NormalTok(" ");#StringTok("\"Score\"");],
+[#NormalTok("  ) ");#SpecialCharTok("+");],
+[#NormalTok("  ");#FunctionTok("theme");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("axis.text.x =");#NormalTok(" ");#FunctionTok("element_blank");#NormalTok("()");],
+[#NormalTok("  )");],
+[],
+[#FunctionTok("print");#NormalTok("(p1)");],));
 #box(image("03-wrangle_files/figure-typst/create-plots-1.svg"))
 
 == Save out the data for modelling
 <save-out-the-data-for-modelling>
+#block[
+#Skylighting(([#FunctionTok("write_csv");#NormalTok("(dat, ");#StringTok("\"data/dat.csv\"");#NormalTok(")");],));
+]
 = Modelling
 <sec-modelling>
 This chapter fits a Bayesian multi-level regression model to the data using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] @burknerBrmsPackageBayesian2017 and #link("https://mc-stan.org/docs/cmdstan-guide/")[#NormalTok("CmdStan");]. The general approach largely follows Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 and adopts a maximal varying effects structure @barrRandomEffectsStructure2013. #NormalTok("brms"); is handy for many reasons, one of which is that it uses the same formula syntax as #NormalTok("lme4");, which many people in psychology are already familiar with.
@@ -1569,6 +2252,17 @@ supplement: "Figure",
 == Read in the data
 <read-in-the-data-1>
 #block[
+#Skylighting(([#NormalTok("dat ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
+[#NormalTok("  ");#StringTok("\"data/dat.csv\"");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
+[#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
+[#NormalTok("      group,");],
+[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
+[#NormalTok("    )");],
+[#NormalTok("  )");],
+[#FunctionTok("head");#NormalTok("(dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   pre_score_z correct");],
@@ -1580,6 +2274,8 @@ supplement: "Figure",
 [#NormalTok("5 P001        1 control       0.361       0");],
 [#NormalTok("6 P001       26 control       0.361       1");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(dat)");],
+[#CommentTok("# summary(dat)");],));
 ]
 == Plot and check
 <plot-and-check>
@@ -1617,6 +2313,46 @@ To help develop understanding, I will build up to the maximal model here by show
 But in the below, we will only fit one model using formula 3.
 
 #block[
+#Skylighting(([#DocumentationTok("## formula");],
+[#NormalTok("formula ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("bf");#NormalTok("(");],
+[#NormalTok("  correct ");#SpecialCharTok("~");],
+[#NormalTok("    group ");#SpecialCharTok("+");],
+[#NormalTok("    pre_score_z ");#SpecialCharTok("+");],
+[#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");],
+[#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],
+[#NormalTok(")");],
+[],
+[#DocumentationTok("## check priors");],
+[#FunctionTok("get_prior");#NormalTok("(formula, ");#AttributeTok("data =");#NormalTok(" dat, ");#AttributeTok("family =");#NormalTok(" ");#FunctionTok("bernoulli");#NormalTok("())");],
+[],
+[#DocumentationTok("## set priors");],
+[#NormalTok("priors ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("normal");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("2");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" Intercept),");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("normal");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" b),");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("exponential");#NormalTok("(");#DecValTok("1");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" sd),");],
+[#NormalTok("  ");#FunctionTok("prior");#NormalTok("(");#FunctionTok("lkj");#NormalTok("(");#DecValTok("2");#NormalTok("), ");#AttributeTok("class =");#NormalTok(" cor)");],
+[#NormalTok(")");],
+[],
+[#DocumentationTok("## fit the model");],
+[#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("brm");#NormalTok("(");],
+[#NormalTok("  ");#AttributeTok("formula =");#NormalTok(" formula,");],
+[#NormalTok("  ");#AttributeTok("data =");#NormalTok(" dat,");],
+[#NormalTok("  ");#AttributeTok("family =");#NormalTok(" ");#FunctionTok("bernoulli");#NormalTok("(),");],
+[#NormalTok("  ");#AttributeTok("prior =");#NormalTok(" priors,");],
+[#NormalTok("  ");#AttributeTok("chains =");#NormalTok(" ");#DecValTok("4");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("cores =");#NormalTok(" ");#DecValTok("24");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("iter =");#NormalTok(" ");#DecValTok("4000");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("warmup =");#NormalTok(" ");#DecValTok("2000");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("seed =");#NormalTok(" ");#DecValTok("123");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("save_pars =");#NormalTok(" ");#FunctionTok("save_pars");#NormalTok("(");#AttributeTok("all =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok("),");],
+[#NormalTok("  ");#AttributeTok("file =");#NormalTok(" ");#StringTok("\"models/fit_b2\"");],
+[#NormalTok(")");],));
+]
+#Skylighting(([#CommentTok("# read in the model");],
+[#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("readRDS");#NormalTok("(");#StringTok("\"models/fit_b2.rds\"");#NormalTok(")");],
+[#CommentTok("# Summary");],
+[#FunctionTok("summary");#NormalTok("(fit_b2)");],));
+#block[
 #Skylighting(([#NormalTok(" Family: bernoulli ");],
 [#NormalTok("  Links: mu = logit ");],
 [#NormalTok("Formula: correct ~ group + pre_score_z + (1 | pid) + (1 + group | item_id) ");],
@@ -1626,29 +2362,37 @@ But in the below, we will only fit one model using formula 3.
 [],
 [#NormalTok("Multilevel Hyperparameters:");],
 [#NormalTok("~item_id (Number of levels: 8) ");],
-[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
-[#NormalTok("sd(Intercept)                    1.26      0.38     0.73     2.17 1.00     3077");],
-[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.58 1.00     6573");],
-[#NormalTok("cor(Intercept,groupembodied)    -0.12      0.44    -0.86     0.74 1.00    13550");],
-[#NormalTok("                             Tail_ESS");],
-[#NormalTok("sd(Intercept)                    4576");],
-[#NormalTok("sd(groupembodied)                4954");],
-[#NormalTok("cor(Intercept,groupembodied)     6384");],
+[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI");],
+[#NormalTok("sd(Intercept)                    1.26      0.38     0.73     2.17");],
+[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.58");],
+[#NormalTok("cor(Intercept,groupembodied)    -0.12      0.44    -0.86     0.74");],
+[#NormalTok("                             Rhat Bulk_ESS Tail_ESS");],
+[#NormalTok("sd(Intercept)                1.00     3077     4576");],
+[#NormalTok("sd(groupembodied)            1.00     6573     4954");],
+[#NormalTok("cor(Intercept,groupembodied) 1.00    13550     6384");],
 [],
 [#NormalTok("~pid (Number of levels: 108) ");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("sd(Intercept)     1.04      0.15     0.76     1.34 1.00     3713     5535");],
+[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
+[#NormalTok("sd(Intercept)     1.04      0.15     0.76     1.34 1.00     3713");],
+[#NormalTok("              Tail_ESS");],
+[#NormalTok("sd(Intercept)     5535");],
 [],
 [#NormalTok("Regression Coefficients:");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("Intercept        -0.16      0.48    -1.13     0.78 1.00     2297     3384");],
-[#NormalTok("groupembodied     0.16      0.26    -0.37     0.67 1.00     5834     5995");],
-[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     5733     6060");],
+[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
+[#NormalTok("Intercept        -0.16      0.48    -1.13     0.78 1.00     2297");],
+[#NormalTok("groupembodied     0.16      0.26    -0.37     0.67 1.00     5834");],
+[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     5733");],
+[#NormalTok("              Tail_ESS");],
+[#NormalTok("Intercept         3384");],
+[#NormalTok("groupembodied     5995");],
+[#NormalTok("pre_score_z       6060");],
 [],
 [#NormalTok("Draws were sampled using sample(hmc). For each parameter, Bulk_ESS");],
 [#NormalTok("and Tail_ESS are effective sample size measures, and Rhat is the potential");],
 [#NormalTok("scale reduction factor on split chains (at convergence, Rhat = 1).");],));
 ]
+#Skylighting(([#CommentTok("# Diagnostics");],
+[#FunctionTok("pp_check");#NormalTok("(fit_b2, ");#AttributeTok("ndraws =");#NormalTok(" ");#DecValTok("100");#NormalTok(", ");#AttributeTok("type =");#NormalTok(" ");#StringTok("\"bars_grouped\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(")");],));
 #box(image("04-model_files/figure-typst/summary-model-b2-1.svg"))
 
 At this point, you would run various model checks such as plotting chain convergence and other model checking metrics. These are skipped for now, given that this is a simple test workflow. But the basic idea would be that you wouldn't go to the next step of inference if the model had not been built in a satisfactory manner.
@@ -1668,6 +2412,17 @@ For more details on this kind of workflow for making inferences, I would suggest
 Read in the data.
 
 #block[
+#Skylighting(([#NormalTok("dat ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("read_csv");#NormalTok("(");],
+[#NormalTok("  ");#StringTok("\"data/dat.csv\"");#NormalTok(",");],
+[#NormalTok("  ");#AttributeTok("show_col_types =");#NormalTok(" ");#ConstantTok("FALSE");],
+[#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("factor");#NormalTok("(");],
+[#NormalTok("      group,");],
+[#NormalTok("      ");#AttributeTok("levels =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok(")");],
+[#NormalTok("    )");],
+[#NormalTok("  )");],
+[#FunctionTok("head");#NormalTok("(dat)");],));
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 5");],
 [#NormalTok("  pid   item_id group   pre_score_z correct");],
@@ -1679,82 +2434,173 @@ Read in the data.
 [#NormalTok("5 P001        1 control       0.361       0");],
 [#NormalTok("6 P001       26 control       0.361       1");],));
 ]
+#Skylighting(([#CommentTok("# glimpse(dat)");],
+[#CommentTok("# summary(dat)");],));
 ]
 Read in the models, if already computed.
 
 #block[
-#block[
-#Skylighting(([#NormalTok("Loading required namespace: rstan");],));
-]
-#block[
-#Skylighting(([#NormalTok(" Family: bernoulli ");],
-[#NormalTok("  Links: mu = logit ");],
-[#NormalTok("Formula: correct ~ group + pre_score_z + (1 | pid) + (1 + group | item_id) ");],
-[#NormalTok("   Data: dat (Number of observations: 864) ");],
-[#NormalTok("  Draws: 4 chains, each with iter = 4000; warmup = 2000; thin = 1;");],
-[#NormalTok("         total post-warmup draws = 8000");],
-[],
-[#NormalTok("Multilevel Hyperparameters:");],
-[#NormalTok("~item_id (Number of levels: 8) ");],
-[#NormalTok("                             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS");],
-[#NormalTok("sd(Intercept)                    1.26      0.38     0.73     2.17 1.00     3077");],
-[#NormalTok("sd(groupembodied)                0.19      0.16     0.01     0.58 1.00     6573");],
-[#NormalTok("cor(Intercept,groupembodied)    -0.12      0.44    -0.86     0.74 1.00    13550");],
-[#NormalTok("                             Tail_ESS");],
-[#NormalTok("sd(Intercept)                    4576");],
-[#NormalTok("sd(groupembodied)                4954");],
-[#NormalTok("cor(Intercept,groupembodied)     6384");],
-[],
-[#NormalTok("~pid (Number of levels: 108) ");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("sd(Intercept)     1.04      0.15     0.76     1.34 1.00     3713     5535");],
-[],
-[#NormalTok("Regression Coefficients:");],
-[#NormalTok("              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS");],
-[#NormalTok("Intercept        -0.16      0.48    -1.13     0.78 1.00     2297     3384");],
-[#NormalTok("groupembodied     0.16      0.26    -0.37     0.67 1.00     5834     5995");],
-[#NormalTok("pre_score_z       0.31      0.13     0.06     0.56 1.00     5733     6060");],
-[],
-[#NormalTok("Draws were sampled using sample(hmc). For each parameter, Bulk_ESS");],
-[#NormalTok("and Tail_ESS are effective sample size measures, and Rhat is the potential");],
-[#NormalTok("scale reduction factor on split chains (at convergence, Rhat = 1).");],));
-]
+#Skylighting(([#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("readRDS");#NormalTok("(");#StringTok("\"models/fit_b2.rds\"");#NormalTok(")");],
+[#CommentTok("# summary(fit_b2)");],));
 ]
 == Calculate posterior predictions
 <calculate-posterior-predictions>
 Here we try a simple version, which is the predicted probability of a correct response for a hypothetical average participant on a hypothetical average item.
 
-The parameters in the model summary above are on the log-odds scale, which is difficult to interpret directly. In contrast, #NormalTok("add_epred_draws()"); returns predictions on the probability scale, from 0 to 1. This is the natural scale for these data, because each response was either correct (1) or incorrect (0). The difference between groups is therefore a difference in the probability of a correct response.
+The parameters in the model summary in #ref(<sec-modelling>, supplement: [Chapter]) are on the log-odds scale, which is difficult to interpret directly. In contrast, #NormalTok("add_epred_draws()"); returns predictions on the probability scale, from 0 to 1. This is the natural scale for these data, because each response was either correct (1) or incorrect (0). The difference between groups is therefore a difference in the probability of a correct response.
 
 First, calculate posterior predictions.
 
+#block[
+#Skylighting(([#CommentTok("# create a dataframe to make predictions on");],
+[#CommentTok("# two groups, avg pre-test score");],
+[#NormalTok("nd ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("tibble");#NormalTok("(");],
+[#NormalTok("  ");#AttributeTok("group =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#StringTok("\"control\"");#NormalTok(", ");#StringTok("\"embodied\"");#NormalTok("),");],
+[#NormalTok("  ");#AttributeTok("pre_score_z =");#NormalTok(" ");#DecValTok("0");],
+[#NormalTok(")");],
+[],
+[#CommentTok("# all draws per group");],
+[#NormalTok("epred ");#OtherTok("<-");#NormalTok(" fit_b2 ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("add_epred_draws");#NormalTok("(");#AttributeTok("newdata =");#NormalTok(" nd, ");#AttributeTok("re_formula =");#NormalTok(" ");#ConstantTok("NA");#NormalTok(")");],
+[],
+[#CommentTok("# difference (all draws)");],
+[#NormalTok("epred_diff ");#OtherTok("<-");#NormalTok(" epred ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("compare_levels");#NormalTok("(.epred, ");#AttributeTok("by =");#NormalTok(" group)");],));
+]
 Then plot them.
 
 #box(image("05-effects_files/figure-typst/plot-posterior-preds-1.svg"))
 
 And summarise them.
 
-#block[
-#block[
-#Skylighting(([#NormalTok("# A tibble: 2 × 9");],
-[#NormalTok("  group    pre_score_z  .row .epred .lower .upper .width .point .interval");],
-[#NormalTok("  <chr>          <dbl> <int>  <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>    ");],
-[#NormalTok("1 control            0     1  0.460  0.245  0.686   0.95 median qi       ");],
-[#NormalTok("2 embodied           0     2  0.497  0.275  0.717   0.95 median qi       ");],));
-]
-#block[
-#Skylighting(([#NormalTok("# A tibble: 1 × 8");],
-[#NormalTok("  group              pre_score_z .epred  .lower .upper .width .point .interval");],
-[#NormalTok("  <chr>                    <dbl>  <dbl>   <dbl>  <dbl>  <dbl> <chr>  <chr>    ");],
-[#NormalTok("1 embodied - control           0 0.0372 -0.0894  0.157   0.95 median qi       ");],));
-]
-#block[
-#Skylighting(([#NormalTok("# A tibble: 1 × 3");],
-[#NormalTok("  group              pre_score_z prop_above_zero");],
-[#NormalTok("  <chr>                    <dbl>           <dbl>");],
-[#NormalTok("1 embodied - control           0           0.729");],));
-]
-]
+#Skylighting(([#CommentTok("# percentage of the posterior difference above zero");],
+[#NormalTok("above_zero ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("round");#NormalTok("(");#FunctionTok("mean");#NormalTok("(epred_diff");#SpecialCharTok("$");#NormalTok(".epred ");#SpecialCharTok(">");#NormalTok(" ");#DecValTok("0");#NormalTok(") ");#SpecialCharTok("*");#NormalTok(" ");#DecValTok("100");#NormalTok(")");],
+[],
+[#FunctionTok("bind_rows");#NormalTok("(");],
+[#NormalTok("  epred ");#SpecialCharTok("|>");#NormalTok(" ");#FunctionTok("median_qi");#NormalTok("(.epred, ");#AttributeTok(".width =");#NormalTok(" ");#FloatTok("0.95");#NormalTok("),");],
+[#NormalTok("  epred_diff ");#SpecialCharTok("|>");#NormalTok(" ");#FunctionTok("median_qi");#NormalTok("(.epred, ");#AttributeTok(".width =");#NormalTok(" ");#FloatTok("0.95");#NormalTok(")");],
+[#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("ungroup");#NormalTok("() ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");],
+[#NormalTok("    ");#AttributeTok("above_zero =");#NormalTok(" ");#FunctionTok("if_else");#NormalTok("(");],
+[#NormalTok("      group ");#SpecialCharTok("==");#NormalTok(" ");#StringTok("\"embodied - control\"");#NormalTok(",");],
+[#NormalTok("      ");#FunctionTok("as.character");#NormalTok("(above_zero),");],
+[#NormalTok("      ");#StringTok("\"\"");#NormalTok(" ");#CommentTok("# blank for the two groups");],
+[#NormalTok("    )");],
+[#NormalTok("  ) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("select");#NormalTok("(group, .epred, .lower, .upper, above_zero) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("setNames");#NormalTok("(");#FunctionTok("c");#NormalTok("(");#StringTok("\"Group\"");#NormalTok(", ");#StringTok("\"Median\"");#NormalTok(", ");#StringTok("\"Lower 95%\"");#NormalTok(", ");#StringTok("\"Upper 95%\"");#NormalTok(", ");#StringTok("\"Above zero (%)\"");#NormalTok(")) ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("tt");#NormalTok("() ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("format_tt");#NormalTok("(");#AttributeTok("j =");#NormalTok(" ");#DecValTok("2");#SpecialCharTok(":");#DecValTok("4");#NormalTok(", ");#AttributeTok("digits =");#NormalTok(" ");#DecValTok("2");#NormalTok(", ");#AttributeTok("num_fmt =");#NormalTok(" ");#StringTok("\"decimal\"");#NormalTok(", ");#AttributeTok("num_zero =");#NormalTok(" ");#ConstantTok("TRUE");#NormalTok(") ");#SpecialCharTok("|>");],
+[#NormalTok("  ");#FunctionTok("style_tt");#NormalTok("(");#AttributeTok("j =");#NormalTok(" ");#DecValTok("2");#SpecialCharTok(":");#DecValTok("5");#NormalTok(", ");#AttributeTok("align =");#NormalTok(" ");#StringTok("\"r\"");#NormalTok(")");],));
+#figure([
+#show figure: set block(breakable: false)
+
+#block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_0": 0, "3_0": 0, "1_1": 1, "3_1": 1, "1_2": 1, "3_2": 1, "1_3": 1, "3_3": 1, "1_4": 1, "3_4": 1, "0_0": 2, "0_1": 3, "0_2": 3, "0_3": 3, "0_4": 3, "2_0": 4, "2_1": 5, "2_2": 5, "2_3": 5, "2_4": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: right,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: right,),
+    (fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: right,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (auto, auto, auto, auto, auto),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 5, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 5, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 4, start: 0, end: 5, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 5, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 5, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Group], [Median], [Lower 95%], [Upper 95%], [Above zero (%)],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[control], [0.46], [0.24], [0.69], [],
+[embodied], [0.50], [0.27], [0.72], [],
+[embodied - control], [0.04], [-0.09], [0.16], [73],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+], caption: figure.caption(
+position: top, 
+[
+Predicted probability of a correct response (posterior median and 95% interval), and the difference between groups. The last column shows the percentage of the posterior above zero, which only applies to the difference.
+]), 
+kind: "quarto-float-tbl", 
+supplement: "Table", 
+)
+<tbl-posterior-preds>
+
+
 == Evaluation and judgment
 <evaluation-and-judgment>
 Following the approach outlined in #ref(<sec-prereg-example>, supplement: [Section]), we consider the sign, size and precision of the estimated effect. For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.28, 0.72). The estimated difference was approximately 4 percentage points in favour of the embodied group, but the 95% credible interval ranged from 9 percentage points in favour of control to 16 in favour of embodied. Approximately 73% of the posterior distribution was above zero, so a benefit of embodied learning is more likely than not, but the evidence is weak. Overall, the estimate is too imprecise to support a clear conclusion. The data are compatible with a moderate benefit, no difference, or a small cost of embodied learning. Remember that these are synthetic data, so this only illustrates the workflow and is not evidence about embodied learning itself.
@@ -1769,79 +2615,534 @@ This appendix documents all datasets in the #NormalTok("data/"); folder. These f
 <sec-dict-sim-dat>
 The primary simulated dataset used in #ref(<sec-planning>, supplement: [Chapter]) and #ref(<sec-data-processing>, supplement: [Chapter]). It is synthetic, generated to match the structure of previously collected data in the lab. It is not real data.
 
-#table(
-  columns: (25%, 25%, 25%, 25%),
-  align: (auto,auto,auto,auto,),
-  table.header([Variable], [Type], [Values], [Description],),
-  table.hline(),
-  [#NormalTok("pid");], [character], [P001--P216], [Participant identifier],
-  [#NormalTok("item_id");], [integer], [1--32], [Item identifier],
-  [#NormalTok("group");], [factor], [control, embodied], [Experimental condition (between-person)],
-  [#NormalTok("test_time");], [factor], [pre, post, delay], [Testing occasion],
-  [#NormalTok("correct");], [integer], [0, 1], [Binary accuracy on each trial],
-  [#NormalTok("pre_score_z");], [double], [continuous], [Standardised pre-test score],
-)
+#show figure: set block(breakable: false)
+#figure( // start preamble figure
+  
+  kind: table, // end preamble figure
+
+block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "0_1": 1, "0_2": 1, "0_3": 1, "0_0": 2, "2_1": 3, "4_1": 3, "6_1": 3, "2_2": 3, "4_2": 3, "6_2": 3, "2_3": 3, "4_3": 3, "6_3": 3, "1_0": 4, "3_0": 4, "5_0": 4, "2_0": 5, "4_0": 5, "6_0": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (18.00%, 15.00%, 27.00%, 40.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 7, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 7, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Variable], [Type], [Values], [Description],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[pid], [character], [P001–P165 (108 participants)], [Participant identifier],
+[item\_id], [integer], [1–28 (8 items)], [Item identifier],
+[group], [factor], [control, embodied], [Experimental condition (between\-person)],
+[test\_time], [factor], [post, delay], [Testing occasion],
+[correct], [integer], [0, 1], [Binary accuracy on each trial],
+[pre\_score\_z], [double], [continuous], [Standardised pre\-test score],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+) // end figure
 #heading(level: 2, numbering: none)[sim\_dat\_wide.csv]
 <sec-dict-sim-dat-wide>
 A wide-format version of #NormalTok("sim_dat.csv");, used in #ref(<sec-data-processing>, supplement: [Chapter]) as a toy example for demonstrating #NormalTok("pivot_longer()");. Each row is one participant × test time combination, with one column per item.
 
-#table(
-  columns: (25%, 25%, 25%, 25%),
-  align: (auto,auto,auto,auto,),
-  table.header([Variable], [Type], [Values], [Description],),
-  table.hline(),
-  [#NormalTok("pid");], [character], [P001--P216], [Participant identifier],
-  [#NormalTok("group");], [factor], [control, embodied], [Experimental condition (between-person)],
-  [#NormalTok("test_time");], [factor], [pre, post, delay], [Testing occasion],
-  [#NormalTok("pre_score_z");], [double], [continuous], [Standardised pre-test score],
-  [#NormalTok("item_1"); … #NormalTok("item_32");], [integer], [0, 1], [Binary accuracy, one column per item],
-)
+#show figure: set block(breakable: false)
+#figure( // start preamble figure
+  
+  kind: table, // end preamble figure
+
+block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "0_1": 1, "0_2": 1, "0_3": 1, "0_0": 2, "2_1": 3, "4_1": 3, "2_2": 3, "4_2": 3, "2_3": 3, "4_3": 3, "1_0": 4, "3_0": 4, "5_0": 4, "2_0": 5, "4_0": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (18.00%, 15.00%, 27.00%, 40.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Variable], [Type], [Values], [Description],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[pid], [character], [P001–P165 (108 participants)], [Participant identifier],
+[group], [factor], [control, embodied], [Experimental condition (between\-person)],
+[test\_time], [factor], [post, delay], [Testing occasion],
+[pre\_score\_z], [double], [continuous], [Standardised pre\-test score],
+[item\_1 … item\_28], [integer], [0, 1], [Binary accuracy, one column per item],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+) // end figure
 #heading(level: 2, numbering: none)[dat.csv]
 <sec-dict-dat>
-A simplified version of #NormalTok("sim_dat.csv"); used in #ref(<sec-modelling>, supplement: [Chapter]) and #ref(<sec-inference>, supplement: [Chapter]). It retains only the post-test observations and drops variables not needed for the modelling chapters, giving a cleaner starting point for readers focused on model fitting rather than data processing.
+A simplified version of #NormalTok("sim_dat.csv"); used in #ref(<sec-modelling>, supplement: [Chapter]) and #ref(<sec-inference>, supplement: [Chapter]). It retains only the delayed-test observations and drops variables not needed for the modelling chapters, giving a cleaner starting point for readers focused on model fitting rather than data processing.
 
-#table(
-  columns: (25%, 25%, 25%, 25%),
-  align: (auto,auto,auto,auto,),
-  table.header([Variable], [Type], [Values], [Description],),
-  table.hline(),
-  [#NormalTok("pid");], [character], [P001--P216], [Participant identifier],
-  [#NormalTok("item_id");], [integer], [1--32], [Item identifier],
-  [#NormalTok("group");], [factor], [control, embodied], [Experimental condition (between-person)],
-  [#NormalTok("correct");], [integer], [0, 1], [Binary accuracy on each trial],
-  [#NormalTok("pre_score_z");], [double], [continuous], [Standardised pre-test score],
-)
+#show figure: set block(breakable: false)
+#figure( // start preamble figure
+  
+  kind: table, // end preamble figure
+
+block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "0_1": 1, "0_2": 1, "0_3": 1, "0_0": 2, "2_1": 3, "4_1": 3, "2_2": 3, "4_2": 3, "2_3": 3, "4_3": 3, "1_0": 4, "3_0": 4, "5_0": 4, "2_0": 5, "4_0": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (18.00%, 15.00%, 27.00%, 40.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 6, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Variable], [Type], [Values], [Description],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[pid], [character], [P001–P165 (108 participants)], [Participant identifier],
+[item\_id], [integer], [1–28 (8 items)], [Item identifier],
+[group], [factor], [control, embodied], [Experimental condition (between\-person)],
+[correct], [integer], [0, 1], [Binary accuracy on each trial],
+[pre\_score\_z], [double], [continuous], [Standardised pre\-test score],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+) // end figure
 #heading(level: 2, numbering: none)[p\_100\_sims.csv]
 <sec-dict-p-100-sims>
-The output of the simulation study in #ref(<sec-planning>, supplement: [Chapter]) (section 6.6). Each row is one parameter estimate from one fitted model across the simulation grid. This file is read in by the plotting and precision chunks, which render without needing to rerun the simulations.
+The output of the simulation study in #ref(<sec-sims>, supplement: [Section]). Each row is one parameter estimate from one fitted model across the simulation grid. This file is read in by the plotting and precision chunks, which render without needing to rerun the simulations.
 
-#table(
-  columns: (25%, 25%, 25%, 25%),
-  align: (auto,auto,auto,auto,),
-  table.header([Variable], [Type], [Values], [Description],),
-  table.hline(),
-  [#NormalTok("rep");], [integer], [1--100], [Simulation replicate index],
-  [#NormalTok("subj_n");], [integer], [100, 150, 200], [Number of subjects in that simulation],
-  [#NormalTok("b1");], [double], [0.15, 0.40, 0.87, 1.39], [True group effect (log-odds) used in data-generating process],
-  [#NormalTok("parameter");], [character], [Intercept, groupembodied, pre\_score\_z], [Model parameter name],
-  [#NormalTok("Estimate");], [double], [continuous], [Posterior median for that parameter],
-  [#NormalTok("Est.Error");], [double], [continuous], [Posterior SD],
-  [#NormalTok("Q2.5");], [double], [continuous], [2.5th percentile of posterior (lower 95% CI)],
-  [#NormalTok("Q97.5");], [double], [continuous], [97.5th percentile of posterior (upper 95% CI)],
-)
+#show figure: set block(breakable: false)
+#figure( // start preamble figure
+  
+  kind: table, // end preamble figure
+
+block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "5_1": 0, "7_1": 0, "1_2": 0, "3_2": 0, "5_2": 0, "7_2": 0, "1_3": 0, "3_3": 0, "5_3": 0, "7_3": 0, "0_1": 1, "0_2": 1, "0_3": 1, "0_0": 2, "2_1": 3, "4_1": 3, "6_1": 3, "8_1": 3, "2_2": 3, "4_2": 3, "6_2": 3, "8_2": 3, "2_3": 3, "4_3": 3, "6_3": 3, "8_3": 3, "1_0": 4, "3_0": 4, "5_0": 4, "7_0": 4, "2_0": 5, "4_0": 5, "6_0": 5, "8_0": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (18.00%, 15.00%, 27.00%, 40.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 5, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 6, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 7, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 8, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 9, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 9, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 4, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 4, start: 0, end: 9, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[Variable], [Type], [Values], [Description],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[rep], [integer], [1–100], [Simulation replicate index],
+[subj\_n], [integer], [100, 150, 200], [Number of subjects in that simulation],
+[b1], [double], [0.15, 0.40, 0.87, 1.39], [True group effect (log\-odds) used in data\-generating process],
+[parameter], [character], [Intercept, groupembodied, pre\_score\_z], [Model parameter name],
+[Estimate], [double], [continuous], [Posterior mean for that parameter],
+[Est.Error], [double], [continuous], [Posterior SD],
+[Q2.5], [double], [continuous], [2.5th percentile of posterior (lower 95% CI)],
+[Q97.5], [double], [continuous], [97.5th percentile of posterior (upper 95% CI)],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+) // end figure
 #heading(level: 2, numbering: none)[Models]
 <models>
 Pre-fitted model objects are stored in #NormalTok("models/"); as #NormalTok(".rds"); files. All were fit with brms using CmdStan on the backend.
 
-#table(
-  columns: (33.33%, 33.33%, 33.33%),
-  align: (auto,auto,auto,),
-  table.header([File], [Description], [Chapter],),
-  table.hline(),
-  [#NormalTok("fit_b1.rds");], [Bernoulli multilevel model fit to #NormalTok("sim_dat.csv"); (post-test only)], [#ref(<sec-planning>, supplement: [Chapter])],
-  [#NormalTok("sim_b1.rds");], [Same formula as #NormalTok("fit_b1");, fit to a single simulated dataset (#NormalTok("d1");) to validate the data-generating process], [#ref(<sec-planning>, supplement: [Chapter])],
-  [#NormalTok("fit_b2.rds");], [Bernoulli multilevel model fit to #NormalTok("dat.csv");, the wrangled dataset used in the modelling and effects chapters], [#ref(<sec-modelling>, supplement: [Chapter])],
-)
+#show figure: set block(breakable: false)
+#figure( // start preamble figure
+  
+  kind: table, // end preamble figure
+
+block[ // start block
+
+  #let style-dict = (
+    // tinytable style-dict after
+    "1_1": 0, "3_1": 0, "1_2": 0, "3_2": 0, "0_1": 1, "0_2": 1, "0_0": 2, "2_1": 3, "2_2": 3, "1_0": 4, "3_0": 4, "2_0": 5
+  )
+
+  #let style-array = ( 
+    // tinytable cell style after
+    (background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (bold: true, fontsize: 0.9em, align: left,),
+    (bold: true, mono: true, fontsize: 0.9em, align: left,),
+    (fontsize: 0.9em, align: left,),
+    (mono: true, background: rgb("#f2f2f2"), fontsize: 0.9em, align: left,),
+    (mono: true, fontsize: 0.9em, align: left,),
+  )
+
+  // Helper function to get cell style
+  #let get-style(x, y) = {
+    let key = str(y) + "_" + str(x)
+    if key in style-dict { style-array.at(style-dict.at(key)) } else { none }
+  }
+
+  #show table.cell: it => {
+    if style-array.len() == 0 { return it }
+    
+    let style = get-style(it.x, it.y)
+    if style == none { return it }
+    
+    let tmp = it
+    if ("fontsize" in style) { tmp = text(size: style.fontsize, tmp) }
+    if ("color" in style) { tmp = text(fill: style.color, tmp) }
+    if ("indent" in style) { tmp = pad(left: style.indent, tmp) }
+    if ("underline" in style) { tmp = underline(tmp) }
+    if ("italic" in style) { tmp = emph(tmp) }
+    if ("bold" in style) { tmp = strong(tmp) }
+    if ("mono" in style) { tmp = text(font: "DejaVu Sans Mono", size: 0.95em, tmp) }
+    if ("strikeout" in style) { tmp = strike(tmp) }
+    if ("smallcaps" in style) { tmp = smallcaps(tmp) }
+    tmp
+  }
+
+  // tinytable align-figure before
+
+  #table( // tinytable table start
+    columns: (20.00%, 60.00%, 20.00%),
+    stroke: none,
+    rows: auto,
+    align: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "align" in style { style.align } else { left }
+    },
+    fill: (x, y) => {
+      let style = get-style(x, y)
+      if style != none and "background" in style { style.background }
+    },
+ table.hline(y: 2, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 3, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+ table.hline(y: 4, start: 0, end: 3, stroke: 0.04em + rgb("#dddddd")),
+
+ table.hline(y: 1, start: 0, end: 3, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 4, start: 0, end: 3, stroke: 0.06em + rgb("#999999")),
+ table.hline(y: 0, start: 0, end: 3, stroke: 0.06em + rgb("#999999")),
+ table.vline(x: 0, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 1, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 2, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+ table.vline(x: 3, start: 0, end: 4, stroke: 0.04em + rgb("#dddddd")),
+    // tinytable lines before
+
+    // tinytable header start
+    table.header(
+      repeat: true,
+[File], [Description], [Chapter],
+    ),
+    // tinytable header end
+
+    // tinytable cell content after
+[fit\_b1.rds], [Bernoulli multilevel model fit to sim\_dat.csv (delayed test only)], [Planning],
+[sim\_b1.rds], [Same formula as fit\_b1, fit to a single simulated dataset (d1) to validate the data\-generating process], [Planning],
+[fit\_b2.rds], [Bernoulli multilevel model fit to dat.csv, the wrangled dataset used in the modelling and effects chapters], [Modelling],
+
+    // tinytable footer after
+
+  ) // end table
+
+  // tinytable align-figure after
+
+] // end block
+) // end figure
 
 
 

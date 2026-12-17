@@ -22,15 +22,8 @@ library(tidyr)
 library(ggplot2)
 library(ggdist)
 
-## set theme for all plots
-theme_set(
-  theme_bw() +
-    theme(
-      text = element_text(size = 18, face = "bold"),
-      title = element_text(size = 18, face = "bold"),
-      legend.position = "bottom"
-    )
-)
+## Set theme for all plots and tables
+source("_theme-book.R")
 ```
 
 ## Read in the data 
@@ -38,14 +31,15 @@ theme_set(
 ```{r}
 #| label: read-wide-data
 #| code-fold: false
+#| echo: true
 dat_wide <- read_csv(
   "data/sim_dat_wide.csv",
   show_col_types = FALSE
 )
 
 head(dat_wide)
-glimpse(dat_wide)
-summary(dat_wide)
+#glimpse(dat_wide)
+#summary(dat_wide)
 ```
 
 ## Reshape from wide to long
@@ -53,6 +47,7 @@ summary(dat_wide)
 ```{r}
 #| label: create-long-data
 #| code-fold: false
+#| echo: true
 dat_long <- dat_wide |>
   pivot_longer(
     cols = starts_with("item_"),
@@ -73,6 +68,7 @@ head(dat_long)
 ```{r}
 #| label: create-factors
 #| code-fold: false
+#| echo: true
 dat <- dat_long |>
   filter(test_time == "delay") |>
   select(-test_time) |>
@@ -110,6 +106,7 @@ And now summarise and plot the data.
 ```{r}
 #| label: summarise-data
 #| code-fold: false
+#| echo: true
 dat_summary <- dat |>
   filter(!is.na(correct)) |>
   summarise(
@@ -124,7 +121,8 @@ head(dat_summary)
 
 ```{r}
 #| label: create-plots
-#| code-fold: false
+#| code-fold: true
+#| echo: true
 group_colours <- c(control = "#4477AA", embodied = "#228833")
 
 p1 <- dat_summary |>
@@ -185,5 +183,6 @@ print(p1)
 ```{r}
 #| label: save-data
 #| code-fold: false
+#| echo: true
 write_csv(dat, "data/dat.csv")
 ```

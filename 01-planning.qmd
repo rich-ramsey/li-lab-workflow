@@ -48,15 +48,8 @@ detectCores()
 ## use multisession instead of multicore for Stan compatibility on Mac
 plan(multisession, workers = 7) ##
 
-# Set theme for all plots
-theme_set(
-  theme_bw() +
-    theme(
-      text = element_text(size = 18, face = "bold"),
-      title = element_text(size = 18, face = "bold"),
-      legend.position = "bottom"
-    )
-)
+## Set theme for all plots and tables
+source("_theme-book.R")
 ```
 
 ```{r}
@@ -85,21 +78,8 @@ lakens_table <- tibble(
   )
 )
 
-if (is_html_output()) {
-  lakens_table |>
-    kable(align = "ll") |>
-    kable_styling(
-      bootstrap_options = c("striped", "hover"),
-      full_width = TRUE
-    ) |>
-    column_spec(1, bold = TRUE, width = "25%") |>
-    column_spec(2, width = "75%")
-} else {
-  lakens_table |>
-    tt(width = c(0.25, 0.75)) |>
-    style_tt(j = 1, bold = TRUE) |>
-    theme_striped()
-}
+tt(lakens_table, width = c(1, 3)) |>
+  style_tt(j = 1, bold = TRUE)
 ```
 
 Based on my conversations with various people in the learning and instruction lab, as well as many folks in other psychology and human neuroscience labs, there is a discrepancy between how people say they plan studies (or how they would like to plan studies) and how they plan studies in practice. 
@@ -141,21 +121,8 @@ lakens_table_eval <- tibble::tibble(
   )
 )
 
-if (is_html_output()) {
-  lakens_table_eval |>
-    kable(align = "ll") |>
-    kable_styling(
-      bootstrap_options = c("striped", "hover"),
-      full_width = TRUE
-    ) |>
-    column_spec(1, bold = TRUE, width = "25%") |>
-    column_spec(2, width = "75%")
-} else {
-  lakens_table_eval |>
-    tt(width = c(0.25, 0.75)) |>
-    style_tt(j = 1, bold = TRUE) |>
-    theme_striped()
-}
+tt(lakens_table_eval, width = c(1, 3)) |>
+  style_tt(j = 1, bold = TRUE)
 ```
 
 But, if you want to plan a study that does try to capture the nested or multi-level nature of the data, such as by allowing for variation across participants or measurement items [@barrRandomEffectsStructure2013], then things get complicated fast.
@@ -186,6 +153,7 @@ Here we read the data in and simplify the research design for the ease of this w
 ```{r}
 #| label: read-data
 #| code-fold: false
+#| echo: true
 sim_dat <- read_csv(
   "data/sim_dat.csv",
   show_col_types = FALSE
@@ -208,6 +176,7 @@ Read models (if already computed, as they have been in this example project).
 ```{r}
 #| label: read-models
 #| code-fold: false
+#| echo: true
 #| eval: true # always runs — fast
 fit_b1 <- readRDS("models/fit_b1.rds")
 ```
@@ -219,6 +188,7 @@ Summarise the data.
 ```{r}
 #| label: summarise-sim-data
 #| code-fold: false
+#| echo: true
 sim_summary <- sim_dat |>
   filter(!is.na(correct)) |>
   summarise(
@@ -335,6 +305,7 @@ But in the below, we will only fit one model using formula 3.
 #| label: fit-model-b1
 #| eval: false 
 #| code-fold: false
+#| echo: true
 ## formula
 formula <- bf(
   correct ~
@@ -373,7 +344,9 @@ fit_b1 <- brm(
 ```{r}
 #| label: summary-model-b1
 #| code-fold: false
-#| eval: true 
+#| echo: true
+#| eval: true
+#| message: false
 # Summary
 summary(fit_b1)
 # Diagnostics
@@ -402,6 +375,7 @@ Exponentiating the log-odds coefficient converts it to an **odds ratio** (OR):
 ```{r}
 #| label: odds-ratio
 #| code-fold: false
+#| echo: true
 exp(0.15) # point estimate → 1.16
 exp(-0.37) # lower 95% CI  → 0.69
 exp(0.68) # upper 95% CI  → 1.97
@@ -420,6 +394,7 @@ The conversion uses the inverse-logit function `plogis()`:
 ```{r}
 #| label: prob-scale
 #| code-fold: false
+#| echo: true
 plogis(-0.17) # control group baseline: ~0.46
 plogis(-0.17 + 0.15) # embodied group:         ~0.50
 ```
@@ -437,6 +412,7 @@ For collaborators accustomed to thinking in terms of Cohen's *d*, **Cohen's h** 
 ```{r}
 #| label: cohens-h
 #| code-fold: false
+#| echo: true
 # h = 2 * arcsin(sqrt(p1)) - 2 * arcsin(sqrt(p2))
 2 * asin(sqrt(0.50)) - 2 * asin(sqrt(0.46)) # → ~0.08
 ```
@@ -472,9 +448,8 @@ effect_sizes <- tibble(
 ) |>
   select(label, log_odds, OR, p_control, p_embodied, delta_p, cohens_h)
 
-kable(
-  effect_sizes,
-  col.names = c(
+effect_sizes |>
+  setNames(c(
     "Label",
     "Log-odds (β)",
     "Odds ratio",
@@ -482,9 +457,10 @@ kable(
     "p (embodied)",
     "Δp",
     "Cohen's h"
-  ),
-  align = "lrrrrrr"
-)
+  )) |>
+  tt(width = c(2.2, 1, 1, 1, 1.2, 0.7, 1)) |>
+  format_tt(j = 2:7, digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  style_tt(j = 2:7, align = "r")
 ```
 
 The simulation grid varies `β` across these four levels, crossed with a range of sample sizes. 
@@ -501,6 +477,7 @@ Setting `re_formula = NA` leaves out the varying effects, so the predictions are
 #| label: epred-workflow
 #| eval: false
 #| code-fold: false
+#| echo: true
 # newdata grid: one row per group, pre_score_z held at 0
 nd <- tibble(
   group = c("control", "embodied"),
@@ -660,6 +637,7 @@ b0 is the intercept (control group) and b1 is the effect of group (embodied grou
 ```{r}
 #| label: create-d0
 #| code-fold: false
+#| echo: true
 ## set some values
 subj_n <- 108 # number of subjects in total
 group_n <- 2 # number of pid groups
@@ -736,6 +714,7 @@ Set some values based on the model.
 ```{r}
 #| label: set-values-d1
 #| code-fold: false
+#| echo: true
 ## set some values
 
 subj_n <- 108 # number of subjects in total
@@ -762,6 +741,7 @@ Create the data using the `faux` package.
 ```{r}
 #| label: create-d1
 #| code-fold: false
+#| echo: true
 ## make it reproducible
 set.seed(1)
 ## create the data
@@ -832,11 +812,11 @@ Add a table with some notes on the parameters.
 #| tbl-colwidths: [22, 20, 20, 38]
 dgp_terms <- tibble(
   Term = c(
-    "`b0`",
-    "`u0s`",
-    "`u0i`",
-    "`(b1 + u1i) * group_contrast`",
-    "`b2 * pre_score_z`"
+    "b0",
+    "u0s",
+    "u0i",
+    "(b1 + u1i) * group_contrast",
+    "b2 * pre_score_z"
   ),
   Type = c(
     "Fixed effect",
@@ -861,11 +841,9 @@ dgp_terms <- tibble(
   )
 )
 
-kable(
-  dgp_terms,
-  col.names = c("Term", "Type", "Value", "Interpretation"),
-  align = "llll"
-)
+tt(dgp_terms, width = c(1.1, 1, 1, 1.9)) |>
+  format_tt(escape = TRUE) |>
+  style_tt(j = "Term", monospace = TRUE)
 ```
 
 ### Fit a model to the simulated data d1 
@@ -971,6 +949,7 @@ pp_check(update_sim_b1, ndraws = 100, type = "bars_grouped", group = "group")
 ```{r}
 #| label: sim-function
 #| code-fold: false
+#| echo: true
 # these can be changed when calling the function
 sim <- function(
   subj_n = 100,
@@ -1018,6 +997,7 @@ Here’s a quick example of how our function works.
 ```{r}
 #| label: test-sim-function
 #| code-fold: false
+#| echo: true
 sim(subj_n = 100)
 # if you uncomment glimpse above, it will let you glimpse the data that's generated.
 # this is useful for checking / testing code purposes.
@@ -1042,6 +1022,7 @@ Some of the code below is more complicated than it needs to be because I tried t
 #| label: run-sims
 #| eval: false
 #| code-fold: false
+#| echo: true
 ## now try 100 iterations
 x_100 <- crossing(
   rep = 1:100,
@@ -1325,49 +1306,45 @@ p_hist
 ```
 
 Instead of focusing on rejecting a null hypothesis, we might instead determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. 
-This has been termed the accuracy in parameter estimation [@maxwellSampleSizePlanning2008].
+This has been termed the accuracy in parameter estimation approach [@maxwellSampleSizePlanning2008].
 See also the approach by @kruschkeDoingBayesianData2015 for sample size planning.
 
 Thinking in terms of precision, let’s say we wanted widths of 1.2, 1.0, 0.8 or smaller. 
 These are just arbitrary values based on the output of the simulations we have run so far. 
-For instance, there is no inherent meaning to these widths beyond the research context and typical precision that is expected.
+They have no inherent meaning beyond the research context and typical precision that is expected.
 Note that these widths are on the log-odds scale, because the simulations saved the model coefficients rather than Δ*p*.
-Here’s what the widths looked like in our simulations.
+@tbl-precision shows what the widths looked like in our simulations.
 
 ```{r}
-#| label: calc-precision
-#| code-fold: false
-precision <- lower_q |>
-  mutate(
-    below_12 = if_else(width < 1.2, 1, 0),
-    below_10 = if_else(width < 1.0, 1, 0),
-    below_08 = if_else(width < 0.8, 1, 0)
-  ) |>
+#| label: tbl-precision
+#| tbl-cap: "Precision by effect size and sample size. The last three columns show the percentage of simulations with a 95% interval narrower than 1.2, 1.0 and 0.8 (log-odds)."
+#| code-fold: true
+#| echo: true
+lower_q |>
   summarise(
-    power_12 = mean(below_12),
-    power_10 = mean(below_10),
-    power_08 = mean(below_08),
+    avg_width = mean(width),
+    below_12 = mean(width < 1.2) * 100,
+    below_10 = mean(width < 1.0) * 100,
+    below_08 = mean(width < 0.8) * 100,
     .by = c(b1, subj_n)
-  )
-precision
-#write_csv(precision, "data/precision.csv")
+  ) |>
+  setNames(c(
+    "True effect (b1)",
+    "N",
+    "Average width",
+    "< 1.2 (%)",
+    "< 1.0 (%)",
+    "< 0.8 (%)"
+  )) |>
+  tt() |>
+  format_tt(j = 3, digits = 2, num_fmt = "decimal", num_zero = TRUE) |>
+  format_tt(j = 4:6, digits = 0, num_fmt = "decimal") |>
+  style_tt(align = "r")
 ```
 
 With N=150 in total (75 per group) or more, there is a high probability of achieving 95% CI widths below 1.2.
 Widths below 1.0 are achieved approximately 90% of the time with N=200, but only 45–67% of the time with N=150.
 Widths below 0.8 are rarely achieved, even with N=200 (34% at most).
-
-We can also calculate the average width, as follows.
-
-```{r}
-#| label: plot-avg-width
-#| code-fold: false
-avg_width <- lower_q |>
-  summarise(avg_width = mean(width), .by = c(b1, subj_n))
-avg_width
-
-#write_csv(avg_width, "data/avg_width.csv")
-```
 
 The average width for N=150 in total (75 per group) is around 1, so each interval extends about 0.5 either side of the estimate.
 That does not mean that a true effect of 0.5 would be consistently distinguished from zero.

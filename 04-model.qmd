@@ -41,15 +41,8 @@ detectCores()
 ## use multisession instead of multicore for Stan compatibility on Mac
 plan(multisession, workers = 7)
 
-## set theme for all plots
-theme_set(
-  theme_bw() +
-    theme(
-      text = element_text(size = 18, face = "bold"),
-      title = element_text(size = 18, face = "bold"),
-      legend.position = "bottom"
-    )
-)
+## Set theme for all plots and tables
+source("_theme-book.R")
 ```
 
 ```{r}
@@ -223,6 +216,7 @@ ggplot(panels, aes(x = 0.5)) +
 ```{r}
 #| label: read-data
 #| code-fold: false
+#| echo: true
 dat <- read_csv(
   "data/dat.csv",
   show_col_types = FALSE
@@ -352,6 +346,7 @@ But in the below, we will only fit one model using formula 3.
 #| label: fit-model-b2
 #| eval: false 
 #| code-fold: false
+#| echo: true
 ## formula
 formula <- bf(
   correct ~
@@ -391,7 +386,9 @@ fit_b2 <- brm(
 ```{r}
 #| label: summary-model-b2
 #| code-fold: false
-#| eval: true 
+#| echo: true
+#| eval: true
+#| message: false 
 # read in the model
 fit_b2 <- readRDS("models/fit_b2.rds")
 # Summary
