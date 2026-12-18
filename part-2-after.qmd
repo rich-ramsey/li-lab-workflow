@@ -1,0 +1,16 @@
+# After data collection {#sec-after-data-collection}
+
+::: {.content-visible when-format="html"}
+
+Part 2 considers what you might do after you have collected the data.
+
+## Chapters
+
+In this part of the book, there are three chapters, which cover the following topics.
+
+- Data processing (@sec-data-processing).
+- Modelling (@sec-modelling).
+- Inference (@sec-inference).
+
+:::
+

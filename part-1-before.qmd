@@ -1,0 +1,15 @@
+# Before data collection {#sec-before-data-collection}
+
+::: {.content-visible when-format="html"}
+
+Part 1 outlines what you might do before collecting any data.
+
+## Chapters
+
+In this part of the book, there are two chapters, which cover the following topics.
+
+- Planning a study using data simulation techniques (@sec-planning).
+- Preregistering a study (@sec-prereg).
+
+:::
+

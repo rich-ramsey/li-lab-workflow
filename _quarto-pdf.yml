@@ -6,12 +6,12 @@ book:
   chapters:
     - index.qmd
     
-    - part: "Before data collection"
+    - part: part-1-before.qmd
       chapters: 
         - 01-planning.qmd
         - 02-prereg.qmd
         
-    - part: "After data collection"
+    - part: part-2-after.qmd
       chapters: 
         - 03-wrangle.qmd
         - 04-model.qmd
