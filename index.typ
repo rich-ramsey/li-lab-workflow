@@ -459,7 +459,7 @@
 #show: book.with(
   title: [A Workflow for Experiment Planning and Data Analysis in Education Research],
   author: "Richard Ramsey",
-  date: "2026-12-17",
+  date: "2026-12-18",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
@@ -664,11 +664,11 @@ supplement: "Table",
 <tbl-lakens-justification>
 
 
-Based on my conversations with various people in the learning and instruction lab, as well as many folks in other psychology and human neuroscience labs, there is a discrepancy between how people say they plan studies (or how they would like to plan studies) and how they plan studies in practice. Most people try to concoct an #emph[a-prior] power analysis, since that seems to be deemed more acceptable in mainstream journals and general discourse. But scratch beneath the surface and the most common approach #emph[in practice] is the "resource constraints" approach. This is not a criticism, it is simply an observation.
+Based on my conversations with various people in the learning and instruction lab, as well as many folks in other psychology and human neuroscience labs, there is a discrepancy between how people say they plan studies (or how they would like to plan studies) and how they plan studies in practice. Most people try to concoct an #emph[a-priori] power analysis, since that seems to be deemed more acceptable in mainstream journals and general discourse. But scratch beneath the surface and the most common approach #emph[in practice] is the "resource constraints" approach. This is not a criticism, it is simply an observation.
 
 The resource constraints approach targets the maximum reasonable sample size possible based on the resources available. This resource-based approach lends itself to planning via determining the minimal statistically detectable effect, or a sensitivity power analysis (rather than an #emph[a-priori] power analysis; see #ref(<tbl-lakens-evaluation>, supplement: [Table])). Using resource constraints to determine effect size sensitivity would be a lot simpler than the simulation-based approaches outlined below, as it determines the size of an effect that one could detect with a specified research design and level of statistical power. So, before you get lost digging into the weeds below, I would strongly suggest that you have a conversation with your research group about implications of a resource constraints approach within the context of your project. A resource constraints approach will save you a lot of time, and in the majority of cases it will more straightforwardly embody how your sample size is being set in practice.
 
-And for reasonably simple designs and analyses that avoid more complex, multi-level modelling approaches, then a tool like #link("https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower")[G\*Power] can be very useful. And even if you plan on fitting a multi-level model, G\*Power can be useful to give you a quick-and-dirty ballpark estimate based on a simplified aspect of your research design. So, I would recommend becoming familiar with G\*Power.
+For reasonably simple designs and analyses that avoid more complex, multi-level modelling approaches, a tool like #link("https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower")[G\*Power] can be very useful. And even if you plan on fitting a multi-level model, G\*Power can be useful to give you a quick-and-dirty ballpark estimate based on a simplified aspect of your research design. So, I would recommend becoming familiar with G\*Power.
 
 #figure([
 #show figure: set block(breakable: false)
@@ -776,9 +776,9 @@ supplement: "Table",
 <tbl-lakens-evaluation>
 
 
-But, if you want to plan a study that does try to capture the nested or multi-level nature of the data, such as by allowing for variation across participants or measurement items @barrRandomEffectsStructure2013, then things get complicated fast. And we need to harness the power of data simulation. So, if you're a sucker for punishment, and if you want a more involved and simulated-based approach, then continue reading.
+But, if you want to plan a study that does try to capture the nested or multi-level nature of the data, such as by allowing for variation across participants or measurement items @barrRandomEffectsStructure2013, then things get complicated fast. And we need to harness the power of data simulation. So, if you're a sucker for punishment, and if you want a more involved and simulation-based approach, then continue reading.
 
-The approach is primarily based on two resources: a series of #link("https://solomonkurz.netlify.app/tags/power/")[blog posts] by Solomon Kurz, and an R package called #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] by Lisa DeBruine (see this #link("https://www.youtube.com/watch?v=O8YRgcgsk2s")[talk]). There are also many other simulation-based approaches to plan studies with multi-level models - see the bottom of this #link("https://www.scienceverse.org/faux/")[link] for details. And more generally, I would strongly recommend using data simulation more generally for a variety of reasons throughout the scientific workflow that extend beyond planning @gelman2024before@debruineUnderstandingMixedEffectsModels2021. See these #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[slides] by Lisa DeBruine for a nice summary.
+The approach is primarily based on two resources: a series of #link("https://solomonkurz.netlify.app/tags/power/")[blog posts] by Solomon Kurz, and an R package called #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] by Lisa DeBruine (see this #link("https://www.youtube.com/watch?v=O8YRgcgsk2s")[talk]). There are also many other simulation-based approaches to plan studies with multi-level models - see the bottom of this #link("https://www.scienceverse.org/faux/")[link] for details. More generally, I would strongly recommend using data simulation for a variety of reasons throughout the scientific workflow that extend beyond planning @gelman2024before@debruineUnderstandingMixedEffectsModels2021. See these #link("https://debruine.github.io/talks/EMPSEB-fake-it-2023/#/title-slide")[slides] by Lisa DeBruine for a nice summary.
 
 The basic approach that I follow here is as follows:
 
@@ -854,9 +854,20 @@ Summarise the data.
 ]
 #Skylighting(([#CommentTok("# glimpse(sim_summary)");],));
 ]
-And now plot the data.
+And now plot the data (#ref(<fig-planning-data>, supplement: [Figure])).
 
-#box(image("01-planning_files/figure-typst/plot-sim-data-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-planning-data-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Score (number of correct responses out of 8) by group in the simulated data. Dots show individual participants and histograms show the distribution of scores. Black points and vertical lines show the mean ± 1 standard error, and the line between them connects the group means.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-planning-data>
+
 
 == Fit a model
 <fit-a-model>
@@ -885,7 +896,7 @@ To help develop understanding, I will build up to the maximal model here by show
   [#NormalTok("    (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],
   [#NormalTok(")");],));
 
-But in the below, we will only fit one model using formula 3.
+Below, we will only fit one model using formula 3.
 
 #block[
 #Skylighting(([#DocumentationTok("## formula");],
@@ -922,6 +933,8 @@ But in the below, we will only fit one model using formula 3.
 [#NormalTok("  ");#AttributeTok("file =");#NormalTok(" ");#StringTok("\"models/fit_b1\"");],
 [#NormalTok(")");],));
 ]
+Here is the model summary, along with a posterior predictive check (#ref(<fig-ppcheck-b1>, supplement: [Figure])).
+
 #Skylighting(([#CommentTok("# Summary");],
 [#FunctionTok("summary");#NormalTok("(fit_b1)");],));
 #block[
@@ -965,11 +978,22 @@ But in the below, we will only fit one model using formula 3.
 ]
 #Skylighting(([#CommentTok("# Diagnostics");],
 [#FunctionTok("pp_check");#NormalTok("(fit_b1, ");#AttributeTok("ndraws =");#NormalTok(" ");#DecValTok("100");#NormalTok(", ");#AttributeTok("type =");#NormalTok(" ");#StringTok("\"bars_grouped\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(")");],));
-#box(image("01-planning_files/figure-typst/summary-model-b1-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-ppcheck-b1-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Posterior predictive check for model fit\_b1 by group. Bars show the observed number of incorrect (0) and correct (1) responses. Points and lines show the median and 90% interval of 100 datasets simulated from the model. Good agreement suggests that the model captures overall accuracy in each group.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-ppcheck-b1>
+
 
 == Understanding effect sizes under the logit link
 <sec-effect-sizes>
-Only read this section if you want to read more on understanding effect sizes in logisitic regression.
+Only read this section if you want to read more on understanding effect sizes in logistic regression.
 
 Before running simulations, it is worth establishing a clear mapping between the model's native parameterisation and effect sizes that are interpretable to a general audience. This section documents that mapping as a reference point for collaborators and for later guidance on simulation-based design choices.
 
@@ -1028,11 +1052,11 @@ For collaborators accustomed to thinking in terms of Cohen's #emph[d], #strong[C
 #Skylighting(([#NormalTok("[1] 0.08008558");],));
 ]
 ]
-Conventional benchmarks for #emph[h]: 0.2 = small, 0.5 = medium, 0.8 = large. The current point estimate (#emph[h] ≈ 0.08) is well below the conventional small-effect threshold, consistent with the wide posterior credible interval.
+Conventional benchmarks for #emph[h]: 0.2 = small, 0.5 = medium, 0.8 = large. The current point estimate (#emph[h] ≈ 0.08) is well below the conventional small-effect threshold, although the wide credible interval means that larger effects cannot be ruled out.
 
 === Summary table
 <summary-table>
-The table below shows how different log-odds values translate across all three scales, anchored at the model's estimated baseline (intercept = −0.17, #emph[p]#sub[control] ≈ 0.46). These values define the simulation grid used in #ref(<sec-sims>, supplement: [Section]).
+#ref(<tbl-effect-sizes>, supplement: [Table]) shows how different log-odds values translate across all three scales, anchored at the model's estimated baseline (intercept = −0.17, #emph[p]#sub[control] ≈ 0.46). These values define the simulation grid used in #ref(<sec-sims>, supplement: [Section]).
 
 #figure([
 #show figure: set block(breakable: false)
@@ -1127,8 +1151,8 @@ The table below shows how different log-odds values translate across all three s
     // tinytable cell content after
 [Observed (model estimate)], [0.15], [1.16], [0.46], [0.50], [0.04], [0.08],
 [Small], [0.40], [1.49], [0.46], [0.56], [0.10], [0.20],
-[Medium], [0.87], [2.39], [0.46], [0.67], [0.21], [0.43],
-[Large], [1.39], [4.01], [0.46], [0.77], [0.31], [0.65],
+[Small to medium], [0.87], [2.39], [0.46], [0.67], [0.21], [0.43],
+[Medium to large], [1.39], [4.01], [0.46], [0.77], [0.31], [0.65],
 
     // tinytable footer after
 
@@ -1162,6 +1186,7 @@ Once a simulated dataset has been generated and a model fitted, we can use #Norm
 [#NormalTok(")");],
 [],
 [#CommentTok("# posterior over Δp for a single fitted model");],
+[#CommentTok("# sim_b1 is fitted later in this chapter");],
 [#NormalTok("delta_p_post ");#OtherTok("<-");#NormalTok(" sim_b1 ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#FunctionTok("add_epred_draws");#NormalTok("(");#AttributeTok("newdata =");#NormalTok(" nd, ");#AttributeTok("re_formula =");#NormalTok(" ");#ConstantTok("NA");#NormalTok(") ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#FunctionTok("compare_levels");#NormalTok("(.epred, ");#AttributeTok("by =");#NormalTok(" group) ");#SpecialCharTok("|>");],
@@ -1186,7 +1211,7 @@ In a Bayesian simulation study, the most natural design target is #strong[poster
 - #strong[95% CI exclusion]: proportion of iterations where the 95% credible interval on Δ#emph[p] excludes zero (the NHST-adjacent criterion) or some other more relevant and justifiable value.
 - #strong[Interval width]: mean width of the 95% CI on Δ#emph[p] across iterations --- how precisely can we estimate the accuracy difference at a given #emph[N]?
 
-The last metric is arguably the most useful for design decisions: rather than asking "can we detect the effect?", we ask "how precisely can we characterise it?". For example, a width of ±5 percentage points on Δ#emph[p] means we can estimate the accuracy difference to within that margin, which is directly meaningful to a collaborator unfamiliar with null hypothesis testing.
+The last metric is arguably the most useful for design decisions. Rather than asking "can we detect the effect?", we ask "how precisely can we characterise it?". For example, an interval of ±5 percentage points (a width of 10) on Δ#emph[p] means we can estimate the accuracy difference to within that margin. For simplicity, the simulations below summarise the group effect on the log-odds scale, but the same approach works for Δ#emph[p].
 
 == Before we simulate: key questions and considerations
 <before-we-simulate-key-questions-and-considerations>
@@ -1196,16 +1221,16 @@ The three questions below are not independent. They have a natural dependency st
 
 === Is the effect plausibly large enough to be worth pursuing?
 <is-the-effect-plausibly-large-enough-to-be-worth-pursuing>
-This is the first and most important question, and it is one that pilot data with wide uncertainty can still inform to some degree. With this said, we should always keep in mind that if pilot data is based on a tiny fraction of a "typical" dataset, then it will suffer from sampling variability to a larger degree and thus provide over- or under-estimates of the true population value of interest.
+This is the first and most important question, and it is one that pilot data with wide uncertainty can still inform to some degree. With this said, we should always keep in mind that if pilot data is based on a tiny fraction of a "typical" dataset, then it will suffer from sampling variability to a larger degree and may over- or underestimate the true population value of interest.
 
-The posterior estimate for the group effect in #NormalTok("fit_b1"); is β = 0.15 on the log-odds scale (95% CI: −0.37, 0.68), corresponding to Δ#emph[p] ≈ 4 percentage points at the estimated baseline. As the effect size table in #ref(<sec-effect-sizes>, supplement: [Section]) shows, even the upper bound of the credible interval (\~16pp, #emph[h] ≈ 0.32) would constitute only a small-to-moderate effect by conventional benchmarks. The lower bound is consistent with no effect or even a small negative effect.
+The posterior estimate for the group effect in #NormalTok("fit_b1"); is β = 0.15 on the log-odds scale (95% CI: −0.37, 0.68), corresponding to Δ#emph[p] ≈ 4 percentage points at the estimated baseline. Using the same conversions as in #ref(<sec-effect-sizes>, supplement: [Section]), even the upper bound of the credible interval (\~17 percentage points, #emph[h] ≈ 0.34) would constitute only a small-to-moderate effect by conventional benchmarks. The lower bound corresponds to a small negative effect (\~9 percentage points in favour of control).
 
 This is not a reason to abandon the research question. But it does frame the simulation work that follows: we are not in a situation where the effect is clearly present, and the only question is how much data we need to estimate it precisely. We are in a situation where we need to ask:
 
 - What is the #strong[minimum effect size that would be theoretically meaningful] or practically relevant in this context? If a 4 percentage point improvement in accuracy is too small to justify adoption, then we need a design sensitive enough to rule it #emph[out] as well as detect it when present.
 - What does the #strong[wider literature] on embodied learning suggest about plausible effect magnitudes? If comparable manipulations typically produce effects in the 10--20 percentage point range, and the pilot estimate is consistent with that kind of range, then the question shifts to precision. If the literature suggests larger effects, the pilot may be flagging a design problem rather than a small true effect.
 
-The simulation grid in #ref(<sec-sims>, supplement: [Section]) varies β across the range established in #ref(<sec-effect-sizes>, supplement: [Section]) precisely to avoid committing to a single assumed effect size. Power and precision are reported as a function of β or sample size, so the reader can evaluate their own substantive threshold on the resulting curves.
+The simulation grid in #ref(<sec-sims>, supplement: [Section]) varies β across the range established in #ref(<sec-effect-sizes>, supplement: [Section]) precisely to avoid committing to a single assumed effect size. Power and precision are reported as a function of β and sample size, so the reader can evaluate their own substantive threshold on the resulting curves.
 
 === What does more data buy us, and how much more is feasible?
 <what-does-more-data-buy-us-and-how-much-more-is-feasible>
@@ -1217,17 +1242,17 @@ First, the #strong[between-person variance is large]: the varying intercept SD f
 
 Second, the #strong[item-level variance is also non-trivial] (SD(item intercept) = 1.24), and there is a varying slope for group across items (SD = 0.19). This means the effect of the intervention varies somewhat across items, which adds a further source of uncertainty that does not disappear with more participants.
 
-We can already form a rough expectation before simulating. Increasing N within the current between-person design will reduce uncertainty in the group effect, but the rate of return will be modest because a large share of the residual variance is structural (between persons, between items) rather than reducible by adding participants alone. The simulations in #ref(<sec-sims>, supplement: [Section]) quantify this explicitly, but the pilot data already suggest we should think carefully about whether there is a more efficient design available (see #ref(<sec-design-change>, supplement: [Section]) below).
+We can already form a rough expectation before simulating. Increasing N within the current between-person design will reduce uncertainty in the group effect, but the rate of return will be modest because precision improves slowly as N increases. Also, some uncertainty comes from variation across items, which is not reduced by adding participants. The simulations in #ref(<sec-sims>, supplement: [Section]) quantify this explicitly, but the pilot data already suggest we should think carefully about whether there is a more efficient design available (see #ref(<sec-design-change>, supplement: [Section]) below).
 
-A practical consideration also applies here. What sample sizes are actually feasible? The current dataset has 108 participants. Doubling to \~200+ may be straightforward, but scaling to 500+ may not be. The simulation section reports precision as a function of N across a range that spans plausible sample size, so collaborators can make an informed judgement about whether the precision gain at a given N justifies the recruitment cost.
+A practical consideration also applies here. What sample sizes are actually feasible? The current dataset has 108 participants. Doubling to \~200 may be straightforward, but scaling to 500+ may not be. The simulation section reports precision as a function of N across a range that spans plausible sample sizes, so collaborators can make an informed judgement about whether the precision gain at a given N justifies the recruitment cost.
 
 === Does the design itself need to change?
 <sec-design-change>
 This is often the highest-leverage question, and one that is easy to overlook when the default assumption is that a larger version of the current design is the natural next step.
 
-The current design is #strong[between-person]. Each participant is assigned to either the control or embodied condition, contributing data to one group only. The large between-person variance identified above (SD ≈ 1.03) is a direct cost of this design choice. Random assignment prevents individual differences from systematically favouring one group, but chance differences between the groups remain, and these add uncertainty to the estimated group effect.
+The current design is #strong[between-person]. Each participant is assigned to either the control or embodied condition, contributing data to one group only. The large between-person variance identified above (SD ≈ 1.03) makes this design less precise. Random assignment prevents individual differences from systematically favouring one group, but chance differences between the groups remain, and these add uncertainty to the estimated group effect.
 
-A #strong[within-person (crossover) design], in which each participant experiences both conditions (on different items or at different time points), would partition out this between-person variance entirely. The "group" comparison would then be estimated from within-person differences, removing the largest single source of noise in the current model. In practical terms, this is often equivalent to running a study with substantially more participants for the same data collection effort, although it introduces its own considerations (order effects, fatigue, item overlap). And for many research designs in psychology and education research, it is simply not possible to use a within-person design.
+A #strong[within-person (crossover) design], in which each participant experiences both conditions (on different items or at different time points), would largely remove these overall differences between people from the comparison. The "group" comparison would then be estimated from within-person differences, removing a major source of noise in the group comparison. In practical terms, this is often equivalent to running a study with substantially more participants for the same data collection effort, although it introduces its own considerations (order effects, fatigue, item overlap). And for many research designs in psychology and education research, it is simply not possible to use a within-person design.
 
 === Summary: a decision sequence
 <summary-a-decision-sequence>
@@ -1253,13 +1278,13 @@ supplement: "Figure",
 <fig-pre-sim-flowchart>
 
 
-This framing means the simulations in #ref(<sec-sims>, supplement: [Section]) are not a mechanical power calculation. They are a tool for navigating these decisions with the pilot data as a starting point, and the effect size table in #ref(<sec-effect-sizes>, supplement: [Section]) as the reference for what "large enough" means in interpretable units.
+This framing means the simulations in #ref(<sec-sims>, supplement: [Section]) are not a mechanical power calculation. They are a tool for navigating these decisions with the pilot data as a starting point, and the effect size table in #ref(<tbl-effect-sizes>, supplement: [Table]) as the reference for what "large enough" means in interpretable units.
 
 == Run some simulations
 <sec-sims>
 === Background sources
 <background-sources>
-The basic structure and code follows the examples outlined by Solomon Kurz in his 'power' blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa DeBruine's R package #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] @debruineUnderstandingMixedEffectsModels2021. The #NormalTok("faux"); package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are particularly useful and worthwhile working through.
+The basic structure and code follow the examples outlined by Solomon Kurz in his 'power' blog #link("https://solomonkurz.netlify.app/tags/power/")[posts], and Lisa DeBruine's R package #link("https://www.scienceverse.org/faux/")[#NormalTok("faux");] @debruineUnderstandingMixedEffectsModels2021. The #NormalTok("faux"); package #link("https://www.scienceverse.org/faux/articles/")[vignettes] are particularly useful and worth working through.
 
 You could also look at some examples that I wrote, which show how you might simulate multi-level data for a range of factorial designs: #link("https://github.com/rich-ramsey/sim_demo").
 
@@ -1276,7 +1301,7 @@ The basic workflow is as follows:
 <simulate-one-dataset>
 ==== A simplified example to show the process
 <a-simplified-example-to-show-the-process>
-Let's just pretend that this is a single level model (no varying effects) with two groups and one testing time. Maybe not a sensible design, but useful for thinking about simulating data. There are just two fixed effects. b0 is the intercept (control group) and b1 is the effect of group (embodied group estimate).
+Let's just pretend that this is a single-level model (no varying effects) with two groups and one testing time. Maybe not a sensible design, but useful for thinking about simulating data. There are just two fixed effects. b0 is the intercept (control group) and b1 is the effect of group (the difference between embodied and control).
 
 #Skylighting(([#DocumentationTok("## set some values");],
 [#NormalTok("subj_n ");#OtherTok("<-");#NormalTok(" ");#DecValTok("108");#NormalTok(" ");#CommentTok("# number of subjects in total");],
@@ -1300,7 +1325,7 @@ Let's just pretend that this is a single level model (no varying effects) with t
 [#NormalTok("  ) ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
 [#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("y =");#NormalTok(" b0 ");#SpecialCharTok("+");#NormalTok(" b1 ");#SpecialCharTok("*");#NormalTok(" group_contrast) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("  ");#DocumentationTok("## convert log odds to probability");],
 [#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("prob =");#NormalTok(" ");#FunctionTok("plogis");#NormalTok("(y)) ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#DocumentationTok("## calculate outcome");],
 [#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("correct =");#NormalTok(" ");#FunctionTok("rbinom");#NormalTok("(");#FunctionTok("n");#NormalTok("(), ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok("prob =");#NormalTok(" prob))");],
@@ -1329,20 +1354,67 @@ Let's just pretend that this is a single level model (no varying effects) with t
 [#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" group, ");#AttributeTok("y =");#NormalTok(" prob, ");#AttributeTok("colour =");#NormalTok(" group, ");#AttributeTok("fill =");#NormalTok(" group)) ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("geom_jitter");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.3");#NormalTok(") ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("scale_y_continuous");#NormalTok("(");#AttributeTok("limits =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok(")) ");#SpecialCharTok("+");],
-[#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],));
-#box(image("01-planning_files/figure-typst/create-d0-1.svg"))
-
-#Skylighting(([#DocumentationTok("## and zoom in to make the tiny effect of group easier to see");],
+[#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],
+[],
+[#DocumentationTok("## and zoom in to make the tiny effect of group easier to see");],
 [#NormalTok("d0 ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#FunctionTok("ggplot");#NormalTok("(");#FunctionTok("aes");#NormalTok("(");#AttributeTok("x =");#NormalTok(" group, ");#AttributeTok("y =");#NormalTok(" prob, ");#AttributeTok("colour =");#NormalTok(" group, ");#AttributeTok("fill =");#NormalTok(" group)) ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("geom_jitter");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.3");#NormalTok(") ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("scale_y_continuous");#NormalTok("(");#AttributeTok("limits =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#FloatTok("0.45");#NormalTok(", ");#FloatTok("0.5");#NormalTok(")) ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],));
+#quarto_super(
+kind: 
+"quarto-float-fig"
+, 
+caption: 
+[
+Probability of a correct response in data simulated with fixed effects only. Each panel is an item and each dot is a participant. Everyone in the same group has the same probability, for every item.
+]
+, 
+label: 
+<fig-sim-fixed>
+, 
+position: 
+bottom
+, 
+supplement: 
+"Figure"
+, 
+subcapnumbering: 
+"(a)"
+, 
+[
+#figure([
+#box(image("01-planning_files/figure-typst/fig-sim-fixed-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Full probability scale.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-sim-fixed-1>
+
+
 #block[
-#box(image("01-planning_files/figure-typst/create-d0-2.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-sim-fixed-2.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Zoomed in to show the small difference between groups.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-sim-fixed-2>
+
 
 ]
-The point here is just to see that a "fixed effect only" model has the same probability estimate for all participants (dots in the plot) and all items (facets in the plot). That is nothing new, it merely shows what a fixed-effects only model is doing. And it makes clear the relatively unrealistic assumptions that that kind of model entails. It is not that these models cannot be useful, just that when you study human beings, as well as a variety of different stimuli/items, they are likely to be more variable than is captured by this kind of model. And for this kind of fixed-effects only model, if you are OK with using frequentist stats, then a programme like G\*Power would be fine to give you a ballpark estimate of power. But in most cases, a more complex model would seem better suited to studying human behaviour @barrRandomEffectsStructure2013@mcelreathStatisticalRethinkingBayesian2020.
+]
+)
+The point here is just to see that a "fixed-effects only" model has the same probability estimate for all participants in a group (dots in #ref(<fig-sim-fixed>, supplement: [Figure])) and all items (panels in #ref(<fig-sim-fixed>, supplement: [Figure])). That is nothing new, it merely shows what a fixed-effects only model is doing. And it makes clear the relatively unrealistic assumptions that that kind of model entails. It is not that these models cannot be useful, just that when you study human beings, as well as a variety of different stimuli/items, they are likely to be more variable than is captured by this kind of model. And for this kind of fixed-effects only model, if you are OK with using frequentist stats, then a programme like G\*Power would be fine to give you a ballpark estimate of power. But in most cases, a more complex model would seem better suited to studying human behaviour @barrRandomEffectsStructure2013@mcelreathStatisticalRethinkingBayesian2020.
 
 ==== A more realistic model
 <a-more-realistic-model>
@@ -1414,7 +1486,7 @@ Set some values based on the model.
 [#DocumentationTok("## subject id");],
 [#NormalTok("u0s_sd ");#OtherTok("<-");#NormalTok(" ");#FloatTok("1.03");#NormalTok(" ");#CommentTok("# varying intercept SD for subjects");],));
 ]
-Create the data using the #NormalTok("faux"); package.
+Create the data using the #NormalTok("faux"); package and plot them (#ref(<fig-sim-varying>, supplement: [Figure])).
 
 #Skylighting(([#DocumentationTok("## make it reproducible");],
 [#FunctionTok("set.seed");#NormalTok("(");#DecValTok("1");#NormalTok(")");],
@@ -1431,7 +1503,7 @@ Create the data using the #NormalTok("faux"); package.
 [#NormalTok("  ");#FunctionTok("add_ranef");#NormalTok("(");#StringTok("\"item\"");#NormalTok(", ");#AttributeTok("u0i =");#NormalTok(" u0i_sd, ");#AttributeTok("u1i =");#NormalTok(" u1i_sd, ");#AttributeTok(".cors =");#NormalTok(" r01i) ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
 [#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("y =");#NormalTok(" b0 ");#SpecialCharTok("+");#NormalTok(" u0s ");#SpecialCharTok("+");#NormalTok(" u0i ");#SpecialCharTok("+");#NormalTok(" (b1 ");#SpecialCharTok("+");#NormalTok(" u1i) ");#SpecialCharTok("*");#NormalTok(" group_contrast ");#SpecialCharTok("+");#NormalTok(" b2 ");#SpecialCharTok("*");#NormalTok(" pre_score_z) ");#SpecialCharTok("|>");],
-[#NormalTok("  ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("  ");#DocumentationTok("## convert log odds to probability");],
 [#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("prob =");#NormalTok(" ");#FunctionTok("plogis");#NormalTok("(y)) ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#DocumentationTok("## calculate outcome");],
 [#NormalTok("  ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("correct =");#NormalTok(" ");#FunctionTok("rbinom");#NormalTok("(");#FunctionTok("n");#NormalTok("(), ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok("prob =");#NormalTok(" prob))");],
@@ -1483,7 +1555,18 @@ Create the data using the #NormalTok("faux"); package.
 [#NormalTok("  ");#FunctionTok("geom_jitter");#NormalTok("(");#AttributeTok("alpha =");#NormalTok(" ");#FloatTok("0.5");#NormalTok(", ");#AttributeTok("height =");#NormalTok(" ");#DecValTok("0");#NormalTok(", ");#AttributeTok("width =");#NormalTok(" ");#FloatTok("0.3");#NormalTok(") ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("scale_y_continuous");#NormalTok("(");#AttributeTok("limits =");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#DecValTok("0");#NormalTok(", ");#DecValTok("1");#NormalTok(")) ");#SpecialCharTok("+");],
 [#NormalTok("  ");#FunctionTok("facet_wrap");#NormalTok("(");#SpecialCharTok("~");#NormalTok("item, ");#AttributeTok("nrow =");#NormalTok(" ");#DecValTok("2");#NormalTok(")");],));
-#box(image("01-planning_files/figure-typst/create-d1-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-sim-varying-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Probability of a correct response in data simulated with varying effects. Each panel is an item and each dot is a participant. Unlike the fixed effects only simulation, probabilities now vary across participants and items.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-sim-varying>
+
 
 Add a table with some notes on the parameters.
 
@@ -1603,7 +1686,7 @@ Here we fit a model and look at the output.
 
 And now we can update the fit to save time.
 
-First, simulate new data and have a look.
+First, simulate new data and have a look (#ref(<fig-sim-varying-2>, supplement: [Figure])).
 
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 11");],
@@ -1617,7 +1700,18 @@ First, simulate new data and have a look.
 [#NormalTok("6 subj001 item6 cont…              0 0.924       0.421 -0.895 -0.411  ");],
 [#NormalTok("# ℹ 3 more variables: y <dbl>, prob <dbl>, correct <int>");],));
 ]
-#box(image("01-planning_files/figure-typst/create-d2-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-sim-varying-2-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+A second dataset, simulated with the same parameter values but a different random seed. Each panel is an item and each dot is a participant. Differences from the first dataset are due to sampling variability.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-sim-varying-2>
+
 
 And now update the fit. Using the update function is probably unnecessary here, as the model fits are fast anyway. But it would be useful for model fits that take a longer period of time.
 
@@ -1656,7 +1750,7 @@ And now update the fit. Using the update function is probably unnecessary here, 
 [#NormalTok("    ");#FunctionTok("mutate");#NormalTok("(");],
 [#NormalTok("      ");#AttributeTok("y =");#NormalTok(" b0 ");#SpecialCharTok("+");#NormalTok(" u0s ");#SpecialCharTok("+");#NormalTok(" u0i ");#SpecialCharTok("+");#NormalTok(" (b1 ");#SpecialCharTok("+");#NormalTok(" u1i) ");#SpecialCharTok("*");#NormalTok(" embodied ");#SpecialCharTok("+");#NormalTok(" b2 ");#SpecialCharTok("*");#NormalTok(" pre_score_z");],
 [#NormalTok("    ) ");#SpecialCharTok("|>");],
-[#NormalTok("    ");#DocumentationTok("## calculate DV in log odds");],
+[#NormalTok("    ");#DocumentationTok("## convert log odds to probability");],
 [#NormalTok("    ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("prob =");#NormalTok(" ");#FunctionTok("plogis");#NormalTok("(y)) ");#SpecialCharTok("|>");],
 [#NormalTok("    ");#DocumentationTok("## calculate outcome");],
 [#NormalTok("    ");#FunctionTok("mutate");#NormalTok("(");#AttributeTok("correct =");#NormalTok(" ");#FunctionTok("rbinom");#NormalTok("(");#FunctionTok("n");#NormalTok("(), ");#AttributeTok("size =");#NormalTok(" ");#DecValTok("1");#NormalTok(", ");#AttributeTok("prob =");#NormalTok(" prob)) ");#SpecialCharTok("|>");],
@@ -1679,7 +1773,7 @@ Let's scale it up to multiple repeated iterations and only save the parameters o
 
 Note 1: the advantage of not saving the brms model and data is that it saves memory, which can easily be exhausted with 1000s of simulations. The disadvantage is that your data and model objects cannot be explored/summarised afterwards because they are not kept. This just means you want to pilot and test which variables you want to keep before running 1000s of simulations.
 
-Note 2: model size/complexity of course determines how long this process will take. For example, if a model takes 10s, 1 minute or 5 hours to build, then there are legitimate constraints placed on simulations and maybe using a higher performance computing cluster might be useful, or even necessary in some situations.
+Note 2: model size/complexity of course determines how long this process will take. For example, if a model takes 10s, 1 minute or 5 hours to build, then there are legitimate constraints placed on simulations and maybe using a high-performance computing cluster might be useful, or even necessary in some situations.
 
 Here is an example of how you might run 100 iterations (rep) and vary 3 sample sizes (subj\_n) and 4 effect sizes (b1). Some of the code below is more complicated than it needs to be because I tried to show how you might use parallel processing via the #NormalTok("furrr"); package to speed things up.
 
@@ -1725,24 +1819,81 @@ Here is an example of how you might run 100 iterations (rep) and vary 3 sample s
 <lets-look-at-the-output>
 === Quick plots and summaries
 <quick-plots-and-summaries>
-The intercept and pre\_score\_z parameters should be fairly constant as it does not vary by the effect size b1. And of course, b1 should vary and be in touching distance to the target values.
+The intercept and pre\_score\_z parameters should be fairly constant, as they do not vary by the effect size b1. And of course, b1 should vary and be within touching distance of the target values.
 
-#box(image("01-planning_files/figure-typst/plot-params-1.svg"))
+#quarto_super(
+kind: 
+"quarto-float-fig"
+, 
+caption: 
+[
+Parameter recovery across 100 simulations for each combination of sample size (x-axis) and true group effect (b1, panels). Distributions show the estimates from the simulations, with the median (point) and the 66% and 95% intervals (lines). Dashed red lines show the true values.
+]
+, 
+label: 
+<fig-param-recovery>
+, 
+position: 
+bottom
+, 
+supplement: 
+"Figure"
+, 
+subcapnumbering: 
+"(a)"
+, 
+[
+#figure([
+#box(image("01-planning_files/figure-typst/fig-param-recovery-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Intercept.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-param-recovery-1>
+
 
 #block[
-#box(image("01-planning_files/figure-typst/plot-params-2.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-param-recovery-2.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Pre-test score (pre\_score\_z).
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-param-recovery-2>
+
 
 ]
 #block[
-#box(image("01-planning_files/figure-typst/plot-params-3.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-param-recovery-3.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Group effect (groupembodied).
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-param-recovery-3>
+
 
 ]
-OK, at this point the parameter recovery looks sensible, such that the distributions nicely overlap their target values.
+]
+)
+OK, at this point the parameter recovery looks sensible (#ref(<fig-param-recovery>, supplement: [Figure])), such that the distributions nicely overlap their target values.
 
 But what about statistical "power" or precision?
 
-=== Calculate power i.e., % Q2.5 \> 0
-<calculate-power-i.e.-q2.5-0>
+=== Calculate power (% of Q2.5 intervals above zero)
+<calculate-power-of-q2.5-intervals-above-zero>
 #block[
 #block[
 #Skylighting(([#NormalTok("# A tibble: 12 × 3");],
@@ -1762,13 +1913,22 @@ But what about statistical "power" or precision?
 [#NormalTok("12 200    1.39  1     ");],));
 ]
 ]
-Plot power.
+#ref(<fig-power>, supplement: [Figure]) shows the power for each combination of effect size and sample size.
 
-#box(image("01-planning_files/figure-typst/plot-power-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-power-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Power by true group effect (b1, in log-odds) and total sample size (subj\_n). Values show the proportion of 100 simulations in which the 95% interval for the group effect was entirely above zero.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-power>
 
-Plot parameters and include power as a text label.
 
-Wrangle first.
+Next, we plot the estimates from every simulation, with power as a text label. First, we wrangle the data.
 
 #block[
 #block[
@@ -1784,22 +1944,25 @@ Wrangle first.
 [#NormalTok("# ℹ 2 more variables: below_zero <fct>, power <dbl>");],));
 ]
 ]
-Plot.
+#ref(<fig-sim-estimates>, supplement: [Figure]) shows the estimates.
 
 #figure([
-#box(image("01-planning_files/figure-typst/plot-params-per-sim-1.svg"))
+#box(image("01-planning_files/figure-typst/fig-sim-estimates-1.svg"))
 ], caption: figure.caption(
 position: bottom, 
 [
-The red line is always at zero, and the blue line is the target effect size for that row.
+Estimated group effect and 95% interval in each simulation, by true effect size (b1, rows) and total sample size (columns). Grey intervals are entirely above zero and black intervals are not. The red line marks zero and the blue line marks the true effect size for that row. Percentages show power.
 ]), 
 kind: "quarto-float-fig", 
 supplement: "Figure", 
 )
+<fig-sim-estimates>
 
 
 === Let's now consider widths and precision, rather than NHST and power
 <lets-now-consider-widths-and-precision-rather-than-nhst-and-power>
+Here we plot the same estimates again, but ordered by the lower limit of each interval (#ref(<fig-sim-ordered>, supplement: [Figure])).
+
 #block[
 #Skylighting(([#NormalTok("# A tibble: 6 × 9");],
 [#NormalTok("    rep subj_n b1    parameter  Estimate Est.Error   Q2.5  Q97.5  rank");],
@@ -1811,7 +1974,18 @@ supplement: "Figure",
 [#NormalTok("5    32 100    0.15  groupembo…   -0.302     0.293 -0.889 0.271      5");],
 [#NormalTok("6    99 100    0.15  groupembo…   -0.333     0.281 -0.888 0.218      6");],));
 ]
-#box(image("01-planning_files/figure-typst/plot-lower-q-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-sim-ordered-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Estimated group effect and 95% interval in each simulation, ordered by the lower limit of the interval. Rows show the true effect size (b1) and columns show the total sample size. The red line marks zero.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-sim-ordered>
+
 
 This arrangement highlights the differences in widths among the intervals. The wider the interval, the less precise the estimate. Some intervals were wider than others, but all tended to hover in a similar range. We might quantify those ranges by computing a width variable.
 
@@ -1829,9 +2003,20 @@ This arrangement highlights the differences in widths among the intervals. The w
 [#NormalTok("# ℹ 1 more variable: width <dbl>");],));
 ]
 ]
-Here's the width distribution.
+#ref(<fig-interval-widths>, supplement: [Figure]) shows the distribution of widths.
 
-#box(image("01-planning_files/figure-typst/plot-width-hist-1.svg"))
+#figure([
+#box(image("01-planning_files/figure-typst/fig-interval-widths-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Distribution of 95% interval widths (in log-odds) for the group effect, by total sample size (panels) and combined across effect sizes. Tick marks show individual simulations. Narrower intervals indicate more precise estimates.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-interval-widths>
+
 
 Instead of focusing on rejecting a null hypothesis, we might instead determine the sample size we need to have most of our 95% intervals come in at a certain level of precision. This has been termed the accuracy in parameter estimation approach @maxwellSampleSizePlanning2008. See also the approach by #cite(<kruschkeDoingBayesianData2015>, form: "prose") for sample size planning.
 
@@ -2008,22 +2193,38 @@ I recommend starting from an existing template rather than writing your own. The
 <sec-prereg-example>
 Here is a short example, based on the study used throughout this book. It is only an illustration, because a real preregistration would be written before the data were collected. It follows the minimalist approach, so it only covers the key decisions.
 
-#strong[Research question.] Does embodied learning improve performance on a delayed test, compared to a control condition?
+=== Research question
+<research-question>
+Does embodied learning improve performance on a delayed test, compared to a control condition?
 
-#strong[Hypothesis.] The probability of a correct response will be higher in the embodied group than in the control group.
+=== Hypothesis
+<hypothesis>
+The probability of a correct response will be higher in the embodied group than in the control group.
 
-#strong[Design.] A between-person design with one factor (group: control vs.~embodied). Participants will be randomly assigned to groups in equal numbers.
+=== Design
+<design>
+A between-person design with one factor (group: control vs.~embodied). Participants will be randomly assigned to groups in equal numbers.
 
-#strong[Measures.] The outcome is accuracy (correct or incorrect) on each of 8 items in the delayed test. The covariate is the standardised pre-test score.
+=== Measures
+<measures>
+The outcome is accuracy (correct or incorrect) on each of 8 items in the delayed test. The covariate is the standardised pre-test score.
 
-#strong[Sample size.] We will recruit 200 participants (100 per group) and then stop. In our simulations, this gave a 95% credible interval narrower than 1.0 on the log-odds scale approximately 90% of the time (see #ref(<sec-sims>, supplement: [Section])). Power was approximately 100% for a medium effect (0.87 in log-odds), but only 40% for a small effect (0.40).
+=== Sample size
+<sample-size>
+We will recruit 200 participants (100 per group) and then stop. In our simulations, this gave a 95% credible interval narrower than 1.0 on the log-odds scale approximately 90% of the time (see #ref(<sec-sims>, supplement: [Section])). Power was approximately 100% for a small-to-medium effect (0.87 in log-odds), but only 40% for a small effect (0.40).
 
-#strong[Exclusions and missing data.] Participants who do not complete both the pre-test and the delayed test will be excluded. Individual missing responses will be removed, and the participant's other responses will be kept.
+=== Exclusions and missing data
+<exclusions-and-missing-data>
+Participants who do not complete both the pre-test and the delayed test will be excluded. Individual missing responses will be removed, and the participant's other responses will be kept.
 
-#strong[Statistical model.] We will fit a Bayesian multi-level logistic regression model in #NormalTok("brms");, using the priors specified in #ref(<sec-modelling>, supplement: [Chapter]).
+=== Statistical model
+<statistical-model>
+We will fit a Bayesian multi-level logistic regression model in #NormalTok("brms");, using the priors specified in #ref(<sec-modelling>, supplement: [Chapter]).
 
 #Skylighting(([#NormalTok("correct ");#SpecialCharTok("~");#NormalTok(" group ");#SpecialCharTok("+");#NormalTok(" pre_score_z ");#SpecialCharTok("+");#NormalTok(" (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("|");#NormalTok(" pid) ");#SpecialCharTok("+");#NormalTok(" (");#DecValTok("1");#NormalTok(" ");#SpecialCharTok("+");#NormalTok(" group ");#SpecialCharTok("|");#NormalTok(" item_id)");],));
-#strong[Inference criteria.] We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold @cummingNewStatisticsWhy2014@frankExperimentology2025@mcelreathStatisticalRethinkingBayesian2020@kruschkeBayesianNewStatistics2018. The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item. We will evaluate three aspects of its posterior distribution together:
+=== Inference criteria
+<inference-criteria>
+We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold @cummingNewStatisticsWhy2014@frankExperimentology2025@mcelreathStatisticalRethinkingBayesian2020@kruschkeBayesianNewStatistics2018. The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item. We will evaluate three aspects of its posterior distribution together:
 
 - #strong[Sign:] is the effect in the predicted direction? We will report the proportion of the posterior above zero, and whether the 95% credible interval excludes zero.
 - #strong[Size:] how large is the effect? We will report the posterior median in percentage points.
@@ -2031,14 +2232,18 @@ Here is a short example, based on the study used throughout this book. It is onl
 
 We will interpret a positive effect with an interval that excludes zero as support for the hypothesis, and the support will be stronger when the estimate is also large and precise. If the interval is wide and includes zero, we will describe the result as inconclusive, rather than as evidence of no effect.
 
-#strong[Exploratory analyses.] Any other analyses will be reported as exploratory.
+=== Exploratory analyses
+<exploratory-analyses>
+Any other analyses will be reported as exploratory.
 
-In a full preregistration, you would add more detail, such as how the groups differ, how participants are recruited and how the items are scored. But even this short version fixes the decisions that matter most: who is included, which model is fitted and what would count as support for the hypothesis.
+=== What to add in a full preregistration
+<what-to-add-in-a-full-preregistration>
+In a full preregistration, you might want to add more detail, such as how the groups differ, how participants are recruited and how the items are scored. But even this short version fixes the decisions that matter most, such as the research question, hypothesis, modelling approach, sampling plan, exclusions, and what would count as support for the hypothesis.
 
 #part[After data collection]
 = Data processing
 <sec-data-processing>
-This chapter uses #link("https://tidyverse.org/")[#NormalTok("tidyverse");] tools to reshape, summarise and plot the data, and to get it ready for modelling. For more on this topic, see these two extremely helpful textbooks, which can be read online #link("https://r4ds.hadley.nz/")[here] and #link("https://wrangling.tidyver.se/")[here] @wickhamDataScience2023@hussey-data-book-26
+This chapter uses #link("https://tidyverse.org/")[#NormalTok("tidyverse");] tools to reshape, summarise and plot the data, and to get it ready for modelling. For more on this topic, see these two extremely helpful textbooks, which can be read online #link("https://wrangling.tidyver.se/")[here] and #link("https://r4ds.hadley.nz/")[here] @wickhamDataScience2023@hussey-data-book-26
 
 The basic structure here is as follows:
 
@@ -2170,6 +2375,8 @@ And now summarise and plot the data.
 [#NormalTok("6 P007  embodied     6       8");],));
 ]
 ]
+And now plot the scores (#ref(<fig-wrangle-data>, supplement: [Figure])).
+
 #Skylighting(([#NormalTok("group_colours ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("c");#NormalTok("(");#AttributeTok("control =");#NormalTok(" ");#StringTok("\"#4477AA\"");#NormalTok(", ");#AttributeTok("embodied =");#NormalTok(" ");#StringTok("\"#228833\"");#NormalTok(")");],
 [],
 [#NormalTok("p1 ");#OtherTok("<-");#NormalTok(" dat_summary ");#SpecialCharTok("|>");],
@@ -2223,7 +2430,18 @@ And now summarise and plot the data.
 [#NormalTok("  )");],
 [],
 [#FunctionTok("print");#NormalTok("(p1)");],));
-#box(image("03-wrangle_files/figure-typst/create-plots-1.svg"))
+#figure([
+#box(image("03-wrangle_files/figure-typst/fig-wrangle-data-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Score (number of correct responses out of 8) by group, after reshaping and filtering the data. Dots show individual participants and histograms show the distribution of scores. Black points and vertical lines show the mean ± 1 standard error, and the line between them connects the group means.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-wrangle-data>
+
 
 == Save out the data for modelling
 <save-out-the-data-for-modelling>
@@ -2234,14 +2452,14 @@ And now summarise and plot the data.
 <sec-modelling>
 This chapter fits a Bayesian multi-level regression model to the data using #link("https://paulbuerkner.com/brms/")[#NormalTok("brms");] @burknerBrmsPackageBayesian2017 and #link("https://mc-stan.org/docs/cmdstan-guide/")[#NormalTok("CmdStan");]. The general approach largely follows Richard McElreath's textbook @mcelreathStatisticalRethinkingBayesian2020 and adopts a maximal varying effects structure @barrRandomEffectsStructure2013. #NormalTok("brms"); is handy for many reasons, one of which is that it uses the same formula syntax as #NormalTok("lme4");, which many people in psychology are already familiar with.
 
-And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Figure 1 from #cite(<kruschkeBayesianNewStatistics2018>, form: "prose") is especially informative, as it compares estimation with hypothesis testing, for both frequentist and Bayesian approaches (#ref(<fig-kruschke>, supplement: [Figure])).
+And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Figure 1 from #cite(<kruschkeBayesianNewStatistics2018>, form: "prose") is especially informative, as it compares estimation with hypothesis testing, for both frequentist and Bayesian approaches #ref(<fig-kruschke>, supplement: [Figure]).
 
 #figure([
 #box(image("04-model_files/figure-typst/fig-kruschke-1.svg"))
 ], caption: figure.caption(
 position: bottom, 
 [
-Adapted from Figure 1 in #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22. The Bayes factor is expressed in favour of the null, so values below 1 are evidence against the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92. This figure is also used in #cite(<ramsey-doing-psych-brain-science-2026>, form: "prose")
+Adapted from Figure 1 in #cite(<kruschkeBayesianNewStatistics2018>, form: "prose"). Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22. The Bayes factor is expressed in favour of the null, so values below 1 are evidence against the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92. This figure is also used in #cite(<ramsey-doing-psych-brain-science-2026>, form: "prose").
 ]), 
 kind: "quarto-float-fig", 
 supplement: "Figure", 
@@ -2279,9 +2497,20 @@ supplement: "Figure",
 ]
 == Plot and check
 <plot-and-check>
-This just feels like good practice to look at the data again.
+It feels like good practice to look at the data again (#ref(<fig-model-data>, supplement: [Figure])).
 
-#box(image("04-model_files/figure-typst/summarise-and-plot-1.svg"))
+#figure([
+#box(image("04-model_files/figure-typst/fig-model-data-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Score (number of correct responses out of 8) by group in the data used for modelling. Dots show individual participants and histograms show the distribution of scores. Black points and vertical lines show the mean ± 1 standard error, and the line between them connects the group means.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-model-data>
+
 
 == Fit a model
 <fit-a-model-1>
@@ -2348,6 +2577,8 @@ But in the below, we will only fit one model using formula 3.
 [#NormalTok("  ");#AttributeTok("file =");#NormalTok(" ");#StringTok("\"models/fit_b2\"");],
 [#NormalTok(")");],));
 ]
+Here is the model summary, along with a posterior predictive check (#ref(<fig-ppcheck-b2>, supplement: [Figure])).
+
 #Skylighting(([#CommentTok("# read in the model");],
 [#NormalTok("fit_b2 ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("readRDS");#NormalTok("(");#StringTok("\"models/fit_b2.rds\"");#NormalTok(")");],
 [#CommentTok("# Summary");],
@@ -2393,7 +2624,18 @@ But in the below, we will only fit one model using formula 3.
 ]
 #Skylighting(([#CommentTok("# Diagnostics");],
 [#FunctionTok("pp_check");#NormalTok("(fit_b2, ");#AttributeTok("ndraws =");#NormalTok(" ");#DecValTok("100");#NormalTok(", ");#AttributeTok("type =");#NormalTok(" ");#StringTok("\"bars_grouped\"");#NormalTok(", ");#AttributeTok("group =");#NormalTok(" ");#StringTok("\"group\"");#NormalTok(")");],));
-#box(image("04-model_files/figure-typst/summary-model-b2-1.svg"))
+#figure([
+#box(image("04-model_files/figure-typst/fig-ppcheck-b2-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Posterior predictive check for model fit\_b2 by group. Bars show the observed number of incorrect (0) and correct (1) responses. Points and lines show the median and 90% interval of 100 datasets simulated from the model.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-ppcheck-b2>
+
 
 At this point, you would run various model checks such as plotting chain convergence and other model checking metrics. These are skipped for now, given that this is a simple test workflow. But the basic idea would be that you wouldn't go to the next step of inference if the model had not been built in a satisfactory manner.
 
@@ -2467,11 +2709,22 @@ First, calculate posterior predictions.
 [#NormalTok("epred_diff ");#OtherTok("<-");#NormalTok(" epred ");#SpecialCharTok("|>");],
 [#NormalTok("  ");#FunctionTok("compare_levels");#NormalTok("(.epred, ");#AttributeTok("by =");#NormalTok(" group)");],));
 ]
-Then plot them.
+Then plot them (#ref(<fig-posterior-preds>, supplement: [Figure])).
 
-#box(image("05-effects_files/figure-typst/plot-posterior-preds-1.svg"))
+#figure([
+#box(image("05-effects_files/figure-typst/fig-posterior-preds-1.svg"))
+], caption: figure.caption(
+position: bottom, 
+[
+Posterior predictions for an average participant on an average item. Left: predicted probability of a correct response in each group. Right: the difference between groups, where blue shows the part of the posterior that favours embodied and grey shows the part that favours control. Points show the median, and thick and thin lines show the 66% and 95% credible intervals. The dashed line marks no difference.
+]), 
+kind: "quarto-float-fig", 
+supplement: "Figure", 
+)
+<fig-posterior-preds>
 
-And summarise them.
+
+And summarise them (#ref(<tbl-posterior-preds>, supplement: [Table])).
 
 #Skylighting(([#CommentTok("# percentage of the posterior difference above zero");],
 [#NormalTok("above_zero ");#OtherTok("<-");#NormalTok(" ");#FunctionTok("round");#NormalTok("(");#FunctionTok("mean");#NormalTok("(epred_diff");#SpecialCharTok("$");#NormalTok(".epred ");#SpecialCharTok(">");#NormalTok(" ");#DecValTok("0");#NormalTok(") ");#SpecialCharTok("*");#NormalTok(" ");#DecValTok("100");#NormalTok(")");],
@@ -2603,7 +2856,7 @@ supplement: "Table",
 
 == Evaluation and judgment
 <evaluation-and-judgment>
-Following the approach outlined in #ref(<sec-prereg-example>, supplement: [Section]), we consider the sign, size and precision of the estimated effect. For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.28, 0.72). The estimated difference was approximately 4 percentage points in favour of the embodied group, but the 95% credible interval ranged from 9 percentage points in favour of control to 16 in favour of embodied. Approximately 73% of the posterior distribution was above zero, so a benefit of embodied learning is more likely than not, but the evidence is weak. Overall, the estimate is too imprecise to support a clear conclusion. The data are compatible with a moderate benefit, no difference, or a small cost of embodied learning. Remember that these are synthetic data, so this only illustrates the workflow and is not evidence about embodied learning itself.
+Following the approach outlined in #ref(<sec-prereg-example>, supplement: [Section]), we consider the sign, size and precision of the estimated effect. For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.27, 0.72). The estimated difference was approximately 4 percentage points in favour of the embodied group, but the 95% credible interval ranged from 9 percentage points in favour of control to 16 in favour of embodied. Approximately 73% of the posterior distribution was above zero, so a benefit of embodied learning is more likely than not, but the evidence is weak. Overall, the estimate is too imprecise to support a clear conclusion. The data are compatible with a moderate benefit, no difference, or a small cost of embodied learning. Remember that these are synthetic data, so this only illustrates the workflow and is not evidence about embodied learning itself.
 
 #show: appendices.with("Appendices", hide-parent: true)
 #heading(level: 1, numbering: none)[Appendices]

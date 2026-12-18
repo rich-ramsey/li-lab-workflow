@@ -45,37 +45,45 @@ Here is a short example, based on the study used throughout this book.
 It is only an illustration, because a real preregistration would be written before the data were collected.
 It follows the minimalist approach, so it only covers the key decisions.
 
-**Research question.**
+### Research question
+
 Does embodied learning improve performance on a delayed test, compared to a control condition?
 
-**Hypothesis.**
+### Hypothesis
+
 The probability of a correct response will be higher in the embodied group than in the control group.
 
-**Design.**
+### Design
+
 A between-person design with one factor (group: control vs. embodied).
 Participants will be randomly assigned to groups in equal numbers.
 
-**Measures.**
+### Measures
+
 The outcome is accuracy (correct or incorrect) on each of 8 items in the delayed test.
 The covariate is the standardised pre-test score.
 
-**Sample size.**
+### Sample size
+
 We will recruit 200 participants (100 per group) and then stop.
 In our simulations, this gave a 95% credible interval narrower than 1.0 on the log-odds scale approximately 90% of the time (see @sec-sims).
-Power was approximately 100% for a medium effect (0.87 in log-odds), but only 40% for a small effect (0.40).
+Power was approximately 100% for a small-to-medium effect (0.87 in log-odds), but only 40% for a small effect (0.40).
 
-**Exclusions and missing data.**
+### Exclusions and missing data
+
 Participants who do not complete both the pre-test and the delayed test will be excluded.
 Individual missing responses will be removed, and the participant's other responses will be kept.
 
-**Statistical model.**
+### Statistical model
+
 We will fit a Bayesian multi-level logistic regression model in `brms`, using the priors specified in @sec-modelling.
 
 ```r
 correct ~ group + pre_score_z + (1 | pid) + (1 + group | item_id)
 ```
 
-**Inference criteria.**
+### Inference criteria
+
 We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold [@cummingNewStatisticsWhy2014; @frankExperimentology2025; @mcelreathStatisticalRethinkingBayesian2020; @kruschkeBayesianNewStatistics2018].
 The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item.
 We will evaluate three aspects of its posterior distribution together:
@@ -87,9 +95,12 @@ We will evaluate three aspects of its posterior distribution together:
 We will interpret a positive effect with an interval that excludes zero as support for the hypothesis, and the support will be stronger when the estimate is also large and precise.
 If the interval is wide and includes zero, we will describe the result as inconclusive, rather than as evidence of no effect.
 
-**Exploratory analyses.**
+### Exploratory analyses
+
 Any other analyses will be reported as exploratory.
 
-In a full preregistration, you would add more detail, such as how the groups differ, how participants are recruited and how the items are scored.
-But even this short version fixes the decisions that matter most: who is included, which model is fitted and what would count as support for the hypothesis.
+### What to add in a full preregistration
+
+In a full preregistration, you might want to add more detail, such as how the groups differ, how participants are recruited and how the items are scored.
+But even this short version fixes the decisions that matter most, such as the research question, hypothesis, modelling approach, sampling plan, exclusions, and what would count as support for the hypothesis.
 

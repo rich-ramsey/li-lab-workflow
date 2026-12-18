@@ -94,10 +94,11 @@ epred_diff <- epred |>
   compare_levels(.epred, by = group)
 ```
 
-Then plot them.
+Then plot them (@fig-posterior-preds).
 
 ```{r}
-#| label: plot-posterior-preds
+#| label: fig-posterior-preds
+#| fig-cap: "Posterior predictions for an average participant on an average item. Left: predicted probability of a correct response in each group. Right: the difference between groups, where blue shows the part of the posterior that favours embodied and grey shows the part that favours control. Points show the median, and thick and thin lines show the 66% and 95% credible intervals. The dashed line marks no difference."
 #| code-fold: true
 #| fig-width: 10 
 #| fig-height: 7 
@@ -134,7 +135,7 @@ p1 <- plot_epred | plot_diff
 p1
 ```
 
-And summarise them.
+And summarise them (@tbl-posterior-preds).
 
 ```{r}
 #| label: tbl-posterior-preds
@@ -166,7 +167,7 @@ bind_rows(
 ## Evaluation and judgment
 
 Following the approach outlined in @sec-prereg-example, we consider the sign, size and precision of the estimated effect.
-For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.28, 0.72).
+For an average participant on an average item, the predicted probability of a correct response was 0.46 in the control group (95% CI: 0.24, 0.69) and 0.50 in the embodied group (95% CI: 0.27, 0.72).
 The estimated difference was approximately 4 percentage points in favour of the embodied group, but the 95% credible interval ranged from 9 percentage points in favour of control to 16 in favour of embodied.
 Approximately 73% of the posterior distribution was above zero, so a benefit of embodied learning is more likely than not, but the evidence is weak.
 Overall, the estimate is too imprecise to support a clear conclusion. 

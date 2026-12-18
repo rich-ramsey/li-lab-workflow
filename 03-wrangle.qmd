@@ -1,7 +1,7 @@
 # Data processing {#sec-data-processing}
 
 This chapter uses [`tidyverse`](https://tidyverse.org/) tools to reshape, summarise and plot the data, and to get it ready for modelling.
-For more on this topic, see these two extremely helpful textbooks, which can be read online [here](https://r4ds.hadley.nz/) and [here](https://wrangling.tidyver.se/) [@wickhamDataScience2023; @hussey-data-book-26]
+For more on this topic, see these two extremely helpful textbooks, which can be read online [here](https://wrangling.tidyver.se/) and [here](https://r4ds.hadley.nz/) [@wickhamDataScience2023; @hussey-data-book-26]
 
 The basic structure here is as follows:
 
@@ -119,8 +119,11 @@ dat_summary <- dat |>
 head(dat_summary)
 ```
 
+And now plot the scores (@fig-wrangle-data).
+
 ```{r}
-#| label: create-plots
+#| label: fig-wrangle-data
+#| fig-cap: "Score (number of correct responses out of 8) by group, after reshaping and filtering the data. Dots show individual participants and histograms show the distribution of scores. Black points and vertical lines show the mean ± 1 standard error, and the line between them connects the group means."
 #| code-fold: true
 #| echo: true
 group_colours <- c(control = "#4477AA", embodied = "#228833")

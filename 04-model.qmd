@@ -5,7 +5,7 @@ The general approach largely follows Richard McElreath's textbook [@mcelreathSta
 `brms` is handy for many reasons, one of which is that it uses the same formula syntax as `lme4`, which many people in psychology are already familiar with.
 
 And for a helpful introduction to estimation approaches to regression, which I generally follow, I recommend reading this paper by @kruschkeBayesianNewStatistics2018.
-Figure 1 from @kruschkeBayesianNewStatistics2018 is especially informative, as it compares estimation with hypothesis testing, for both frequentist and Bayesian approaches (@fig-kruschke).
+Figure 1 from @kruschkeBayesianNewStatistics2018 is especially informative, as it compares estimation with hypothesis testing, for both frequentist and Bayesian approaches @fig-kruschke.
 
 ```{r}
 #| label: setup
@@ -47,7 +47,7 @@ source("_theme-book.R")
 
 ```{r}
 #| label: fig-kruschke
-#| fig-cap: "Adapted from Figure 1 in @kruschkeBayesianNewStatistics2018. Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22. The Bayes factor is expressed in favour of the null, so values below 1 are evidence against the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92. This figure is also used in @ramsey-doing-psych-brain-science-2026"
+#| fig-cap: "Adapted from Figure 1 in @kruschkeBayesianNewStatistics2018. Frequentist and Bayesian approaches to hypothesis testing and estimation with uncertainty are illustrated. Top row, hypothesis testing. A p value of 0.031 versus a Bayes factor of 0.22. The Bayes factor is expressed in favour of the null, so values below 1 are evidence against the null. Bottom row, estimation with uncertainty. A maximum likelihood estimate of 0.778 with a 95% confidence interval from 0.53 to 0.92, versus a posterior distribution with mode 0.778 and a 95% highest density interval from 0.56 to 0.92. This figure is also used in @ramsey-doing-psych-brain-science-2026."
 #| fig-width: 8
 #| fig-height: 5
 #| message: false
@@ -234,10 +234,11 @@ head(dat)
 
 ## Plot and check
 
-This just feels like good practice to look at the data again.
+It feels like good practice to look at the data again (@fig-model-data).
 
 ```{r}
-#| label: summarise-and-plot
+#| label: fig-model-data
+#| fig-cap: "Score (number of correct responses out of 8) by group in the data used for modelling. Dots show individual participants and histograms show the distribution of scores. Black points and vertical lines show the mean ± 1 standard error, and the line between them connects the group means."
 dat_summary <- dat |>
   filter(!is.na(correct)) |>
   summarise(
@@ -383,8 +384,11 @@ fit_b2 <- brm(
 )
 ```
 
+Here is the model summary, along with a posterior predictive check (@fig-ppcheck-b2).
+
 ```{r}
-#| label: summary-model-b2
+#| label: fig-ppcheck-b2
+#| fig-cap: "Posterior predictive check for model fit_b2 by group. Bars show the observed number of incorrect (0) and correct (1) responses. Points and lines show the median and 90% interval of 100 datasets simulated from the model."
 #| code-fold: false
 #| echo: true
 #| eval: true
