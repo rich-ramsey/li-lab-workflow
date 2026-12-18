@@ -435,269 +435,481 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="sec-dict-sim-dat" class="level2">
 <h2 class="anchored" data-anchor-id="sec-dict-sim-dat">sim_dat.csv</h2>
 <p>The primary simulated dataset used in <a href="01-planning.html" class="quarto-xref"><span>Planning</span></a> and <a href="03-wrangle.html" class="quarto-xref"><span>Data processing</span></a>. It is synthetic, generated to match the structure of previously collected data in the lab. It is not real data.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variable</th>
-<th>Type</th>
-<th>Values</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>pid</code></td>
-<td>character</td>
-<td>P001–P216</td>
-<td>Participant identifier</td>
-</tr>
-<tr class="even">
-<td><code>item_id</code></td>
-<td>integer</td>
-<td>1–32</td>
-<td>Item identifier</td>
-</tr>
-<tr class="odd">
-<td><code>group</code></td>
-<td>factor</td>
-<td>control, embodied</td>
-<td>Experimental condition (between-person)</td>
-</tr>
-<tr class="even">
-<td><code>test_time</code></td>
-<td>factor</td>
-<td>pre, post, delay</td>
-<td>Testing occasion</td>
-</tr>
-<tr class="odd">
-<td><code>correct</code></td>
-<td>integer</td>
-<td>0, 1</td>
-<td>Binary accuracy on each trial</td>
-</tr>
-<tr class="even">
-<td><code>pre_score_z</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>Standardised pre-test score</td>
-</tr>
-</tbody>
-</table>
+<div class="cell">
+<div class="cell-output-display">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_rwilufki6nhke0559i33 = TinyTable.createTableFunctions("tinytable_rwilufki6nhke0559i33");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_0n6kxxirm0umivpysqeo',}, 
+          { positions: [ { i: '0', j: 4 } ], css_id: 'tinytable_css_jse31t3jddra49p82dew',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 } ], css_id: 'tinytable_css_1vdqcq0qrlh46ljj2xmj',}, 
+          { positions: [ { i: '0', j: 3 } ], css_id: 'tinytable_css_kvu1bhnjth6ngel7mjlh',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_gsrj0qqvwx3i6931fi7q',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_csgutnlgfztko859mzx3',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_d5xiwp5qsmuoob94f3g7',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_9j0al8tnrm4yikd9w30w',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_rwilufki6nhke0559i33.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_0n6kxxirm0umivpysqeo, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_0n6kxxirm0umivpysqeo { text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_jse31t3jddra49p82dew, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_jse31t3jddra49p82dew { font-weight: bold; text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_1vdqcq0qrlh46ljj2xmj, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_1vdqcq0qrlh46ljj2xmj { text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_kvu1bhnjth6ngel7mjlh, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_kvu1bhnjth6ngel7mjlh { font-weight: bold; text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_gsrj0qqvwx3i6931fi7q, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_gsrj0qqvwx3i6931fi7q { text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_csgutnlgfztko859mzx3, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_csgutnlgfztko859mzx3 { font-weight: bold; text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_d5xiwp5qsmuoob94f3g7, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_d5xiwp5qsmuoob94f3g7 { font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    #tinytable_rwilufki6nhke0559i33 td.tinytable_css_9j0al8tnrm4yikd9w30w, #tinytable_rwilufki6nhke0559i33 th.tinytable_css_9j0al8tnrm4yikd9w30w { font-weight: bold; font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_rwilufki6nhke0559i33" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Variable</th>
+                <th scope="col" data-row="0" data-col="2">Type</th>
+                <th scope="col" data-row="0" data-col="3">Values</th>
+                <th scope="col" data-row="0" data-col="4">Description</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">pid</td>
+                  <td data-row="1" data-col="2">character</td>
+                  <td data-row="1" data-col="3">P001–P165 (108 participants)</td>
+                  <td data-row="1" data-col="4">Participant identifier</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">item_id</td>
+                  <td data-row="2" data-col="2">integer</td>
+                  <td data-row="2" data-col="3">1–28 (8 items)</td>
+                  <td data-row="2" data-col="4">Item identifier</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">group</td>
+                  <td data-row="3" data-col="2">factor</td>
+                  <td data-row="3" data-col="3">control, embodied</td>
+                  <td data-row="3" data-col="4">Experimental condition (between-person)</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">test_time</td>
+                  <td data-row="4" data-col="2">factor</td>
+                  <td data-row="4" data-col="3">post, delay</td>
+                  <td data-row="4" data-col="4">Testing occasion</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">correct</td>
+                  <td data-row="5" data-col="2">integer</td>
+                  <td data-row="5" data-col="3">0, 1</td>
+                  <td data-row="5" data-col="4">Binary accuracy on each trial</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">pre_score_z</td>
+                  <td data-row="6" data-col="2">double</td>
+                  <td data-row="6" data-col="3">continuous</td>
+                  <td data-row="6" data-col="4">Standardised pre-test score</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
 </section>
 <section id="sec-dict-sim-dat-wide" class="level2">
 <h2 class="anchored" data-anchor-id="sec-dict-sim-dat-wide">sim_dat_wide.csv</h2>
 <p>A wide-format version of <code>sim_dat.csv</code>, used in <a href="03-wrangle.html" class="quarto-xref"><span>Data processing</span></a> as a toy example for demonstrating <code>pivot_longer()</code>. Each row is one participant × test time combination, with one column per item.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variable</th>
-<th>Type</th>
-<th>Values</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>pid</code></td>
-<td>character</td>
-<td>P001–P216</td>
-<td>Participant identifier</td>
-</tr>
-<tr class="even">
-<td><code>group</code></td>
-<td>factor</td>
-<td>control, embodied</td>
-<td>Experimental condition (between-person)</td>
-</tr>
-<tr class="odd">
-<td><code>test_time</code></td>
-<td>factor</td>
-<td>pre, post, delay</td>
-<td>Testing occasion</td>
-</tr>
-<tr class="even">
-<td><code>pre_score_z</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>Standardised pre-test score</td>
-</tr>
-<tr class="odd">
-<td><code>item_1</code> … <code>item_32</code></td>
-<td>integer</td>
-<td>0, 1</td>
-<td>Binary accuracy, one column per item</td>
-</tr>
-</tbody>
-</table>
+<div class="cell">
+<div class="cell-output-display">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_dzi52ar1znqov0tjd2eo = TinyTable.createTableFunctions("tinytable_dzi52ar1znqov0tjd2eo");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_utvgr9xnolbqyqrui7oh',}, 
+          { positions: [ { i: '0', j: 4 } ], css_id: 'tinytable_css_3k78qlw3bm074trfij1z',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 } ], css_id: 'tinytable_css_mz4fsnxjjeudajw910jr',}, 
+          { positions: [ { i: '0', j: 3 } ], css_id: 'tinytable_css_o44yi0guetjnuweryt7l',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 } ], css_id: 'tinytable_css_ljpf0knzskdfceop8wza',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_ho58oz6ablu4jprnc2es',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 } ], css_id: 'tinytable_css_h4vls8g909zd3i8bpxrd',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_1qhwc5xa9vtlkd7jlq46',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_dzi52ar1znqov0tjd2eo.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_utvgr9xnolbqyqrui7oh, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_utvgr9xnolbqyqrui7oh { text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_3k78qlw3bm074trfij1z, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_3k78qlw3bm074trfij1z { font-weight: bold; text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_mz4fsnxjjeudajw910jr, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_mz4fsnxjjeudajw910jr { text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_o44yi0guetjnuweryt7l, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_o44yi0guetjnuweryt7l { font-weight: bold; text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_ljpf0knzskdfceop8wza, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_ljpf0knzskdfceop8wza { text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_ho58oz6ablu4jprnc2es, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_ho58oz6ablu4jprnc2es { font-weight: bold; text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_h4vls8g909zd3i8bpxrd, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_h4vls8g909zd3i8bpxrd { font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    #tinytable_dzi52ar1znqov0tjd2eo td.tinytable_css_1qhwc5xa9vtlkd7jlq46, #tinytable_dzi52ar1znqov0tjd2eo th.tinytable_css_1qhwc5xa9vtlkd7jlq46 { font-weight: bold; font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_dzi52ar1znqov0tjd2eo" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Variable</th>
+                <th scope="col" data-row="0" data-col="2">Type</th>
+                <th scope="col" data-row="0" data-col="3">Values</th>
+                <th scope="col" data-row="0" data-col="4">Description</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">pid</td>
+                  <td data-row="1" data-col="2">character</td>
+                  <td data-row="1" data-col="3">P001–P165 (108 participants)</td>
+                  <td data-row="1" data-col="4">Participant identifier</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">group</td>
+                  <td data-row="2" data-col="2">factor</td>
+                  <td data-row="2" data-col="3">control, embodied</td>
+                  <td data-row="2" data-col="4">Experimental condition (between-person)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">test_time</td>
+                  <td data-row="3" data-col="2">factor</td>
+                  <td data-row="3" data-col="3">post, delay</td>
+                  <td data-row="3" data-col="4">Testing occasion</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">pre_score_z</td>
+                  <td data-row="4" data-col="2">double</td>
+                  <td data-row="4" data-col="3">continuous</td>
+                  <td data-row="4" data-col="4">Standardised pre-test score</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">item_1 … item_28</td>
+                  <td data-row="5" data-col="2">integer</td>
+                  <td data-row="5" data-col="3">0, 1</td>
+                  <td data-row="5" data-col="4">Binary accuracy, one column per item</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
 </section>
 <section id="sec-dict-dat" class="level2">
 <h2 class="anchored" data-anchor-id="sec-dict-dat">dat.csv</h2>
-<p>A simplified version of <code>sim_dat.csv</code> used in <a href="04-model.html" class="quarto-xref"><span>Modelling</span></a> and <a href="05-effects.html" class="quarto-xref"><span>Inference</span></a>. It retains only the post-test observations and drops variables not needed for the modelling chapters, giving a cleaner starting point for readers focused on model fitting rather than data processing.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variable</th>
-<th>Type</th>
-<th>Values</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>pid</code></td>
-<td>character</td>
-<td>P001–P216</td>
-<td>Participant identifier</td>
-</tr>
-<tr class="even">
-<td><code>item_id</code></td>
-<td>integer</td>
-<td>1–32</td>
-<td>Item identifier</td>
-</tr>
-<tr class="odd">
-<td><code>group</code></td>
-<td>factor</td>
-<td>control, embodied</td>
-<td>Experimental condition (between-person)</td>
-</tr>
-<tr class="even">
-<td><code>correct</code></td>
-<td>integer</td>
-<td>0, 1</td>
-<td>Binary accuracy on each trial</td>
-</tr>
-<tr class="odd">
-<td><code>pre_score_z</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>Standardised pre-test score</td>
-</tr>
-</tbody>
-</table>
+<p>A simplified version of <code>sim_dat.csv</code> used in <a href="04-model.html" class="quarto-xref"><span>Modelling</span></a> and <a href="05-effects.html" class="quarto-xref"><span>Inference</span></a>. It retains only the delayed-test observations and drops variables not needed for the modelling chapters, giving a cleaner starting point for readers focused on model fitting rather than data processing.</p>
+<div class="cell">
+<div class="cell-output-display">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_yai1po207yf5021qch7a = TinyTable.createTableFunctions("tinytable_yai1po207yf5021qch7a");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_mvlxocqayxp1p00qnsmh',}, 
+          { positions: [ { i: '0', j: 4 } ], css_id: 'tinytable_css_7cv2fmwou19ooguac71c',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 } ], css_id: 'tinytable_css_lessq0hzupfx4m0b8gc8',}, 
+          { positions: [ { i: '0', j: 3 } ], css_id: 'tinytable_css_2cwkn29gwtywcek36lgq',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 } ], css_id: 'tinytable_css_55kaarxs6a6sxevfuzt9',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_94k419jy8qpyg90vcn9c',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 } ], css_id: 'tinytable_css_2x662ozqnkp1tglxfufd',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_mow9krpgm7pc4rxrqbli',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_yai1po207yf5021qch7a.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_mvlxocqayxp1p00qnsmh, #tinytable_yai1po207yf5021qch7a th.tinytable_css_mvlxocqayxp1p00qnsmh { text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_7cv2fmwou19ooguac71c, #tinytable_yai1po207yf5021qch7a th.tinytable_css_7cv2fmwou19ooguac71c { font-weight: bold; text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_lessq0hzupfx4m0b8gc8, #tinytable_yai1po207yf5021qch7a th.tinytable_css_lessq0hzupfx4m0b8gc8 { text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_2cwkn29gwtywcek36lgq, #tinytable_yai1po207yf5021qch7a th.tinytable_css_2cwkn29gwtywcek36lgq { font-weight: bold; text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_55kaarxs6a6sxevfuzt9, #tinytable_yai1po207yf5021qch7a th.tinytable_css_55kaarxs6a6sxevfuzt9 { text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_94k419jy8qpyg90vcn9c, #tinytable_yai1po207yf5021qch7a th.tinytable_css_94k419jy8qpyg90vcn9c { font-weight: bold; text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_2x662ozqnkp1tglxfufd, #tinytable_yai1po207yf5021qch7a th.tinytable_css_2x662ozqnkp1tglxfufd { font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    #tinytable_yai1po207yf5021qch7a td.tinytable_css_mow9krpgm7pc4rxrqbli, #tinytable_yai1po207yf5021qch7a th.tinytable_css_mow9krpgm7pc4rxrqbli { font-weight: bold; font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_yai1po207yf5021qch7a" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Variable</th>
+                <th scope="col" data-row="0" data-col="2">Type</th>
+                <th scope="col" data-row="0" data-col="3">Values</th>
+                <th scope="col" data-row="0" data-col="4">Description</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">pid</td>
+                  <td data-row="1" data-col="2">character</td>
+                  <td data-row="1" data-col="3">P001–P165 (108 participants)</td>
+                  <td data-row="1" data-col="4">Participant identifier</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">item_id</td>
+                  <td data-row="2" data-col="2">integer</td>
+                  <td data-row="2" data-col="3">1–28 (8 items)</td>
+                  <td data-row="2" data-col="4">Item identifier</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">group</td>
+                  <td data-row="3" data-col="2">factor</td>
+                  <td data-row="3" data-col="3">control, embodied</td>
+                  <td data-row="3" data-col="4">Experimental condition (between-person)</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">correct</td>
+                  <td data-row="4" data-col="2">integer</td>
+                  <td data-row="4" data-col="3">0, 1</td>
+                  <td data-row="4" data-col="4">Binary accuracy on each trial</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">pre_score_z</td>
+                  <td data-row="5" data-col="2">double</td>
+                  <td data-row="5" data-col="3">continuous</td>
+                  <td data-row="5" data-col="4">Standardised pre-test score</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
 </section>
 <section id="sec-dict-p-100-sims" class="level2">
 <h2 class="anchored" data-anchor-id="sec-dict-p-100-sims">p_100_sims.csv</h2>
-<p>The output of the simulation study in <a href="01-planning.html" class="quarto-xref"><span>Planning</span></a> (section 6.6). Each row is one parameter estimate from one fitted model across the simulation grid. This file is read in by the plotting and precision chunks, which render without needing to rerun the simulations.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variable</th>
-<th>Type</th>
-<th>Values</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>rep</code></td>
-<td>integer</td>
-<td>1–100</td>
-<td>Simulation replicate index</td>
-</tr>
-<tr class="even">
-<td><code>subj_n</code></td>
-<td>integer</td>
-<td>100, 150, 200</td>
-<td>Number of subjects in that simulation</td>
-</tr>
-<tr class="odd">
-<td><code>b1</code></td>
-<td>double</td>
-<td>0.15, 0.40, 0.87, 1.39</td>
-<td>True group effect (log-odds) used in data-generating process</td>
-</tr>
-<tr class="even">
-<td><code>parameter</code></td>
-<td>character</td>
-<td>Intercept, groupembodied, pre_score_z</td>
-<td>Model parameter name</td>
-</tr>
-<tr class="odd">
-<td><code>Estimate</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>Posterior median for that parameter</td>
-</tr>
-<tr class="even">
-<td><code>Est.Error</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>Posterior SD</td>
-</tr>
-<tr class="odd">
-<td><code>Q2.5</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>2.5th percentile of posterior (lower 95% CI)</td>
-</tr>
-<tr class="even">
-<td><code>Q97.5</code></td>
-<td>double</td>
-<td>continuous</td>
-<td>97.5th percentile of posterior (upper 95% CI)</td>
-</tr>
-</tbody>
-</table>
+<p>The output of the simulation study in <a href="01-planning.html#sec-sims" class="quarto-xref"><span>Run some simulations</span></a>. Each row is one parameter estimate from one fitted model across the simulation grid. This file is read in by the plotting and precision chunks, which render without needing to rerun the simulations.</p>
+<div class="cell">
+<div class="cell-output-display">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_ggoylg1ea1e2byhgs2ck = TinyTable.createTableFunctions("tinytable_ggoylg1ea1e2byhgs2ck");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_mjxbjp97a6mchhpxj6h2',}, 
+          { positions: [ { i: '0', j: 4 } ], css_id: 'tinytable_css_yqwte87fnqurnwgcjsgr',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 } ], css_id: 'tinytable_css_d44bnnt0jhsa146gcmcq',}, 
+          { positions: [ { i: '0', j: 3 } ], css_id: 'tinytable_css_tsqas9e3ix8e9zgvx9eb',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_erb0bi26lq5veh6baf9u',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_3weczi7rm4ygokp565m9',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 } ], css_id: 'tinytable_css_l6e7q6mpl8m9d2cry2ad',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_n54z1p2kpmfyje11ey9s',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_ggoylg1ea1e2byhgs2ck.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_mjxbjp97a6mchhpxj6h2, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_mjxbjp97a6mchhpxj6h2 { text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_yqwte87fnqurnwgcjsgr, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_yqwte87fnqurnwgcjsgr { font-weight: bold; text-align: left; font-size: 0.9em; width: 40%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_d44bnnt0jhsa146gcmcq, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_d44bnnt0jhsa146gcmcq { text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_tsqas9e3ix8e9zgvx9eb, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_tsqas9e3ix8e9zgvx9eb { font-weight: bold; text-align: left; font-size: 0.9em; width: 27%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_erb0bi26lq5veh6baf9u, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_erb0bi26lq5veh6baf9u { text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_3weczi7rm4ygokp565m9, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_3weczi7rm4ygokp565m9 { font-weight: bold; text-align: left; font-size: 0.9em; width: 15%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_l6e7q6mpl8m9d2cry2ad, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_l6e7q6mpl8m9d2cry2ad { font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    #tinytable_ggoylg1ea1e2byhgs2ck td.tinytable_css_n54z1p2kpmfyje11ey9s, #tinytable_ggoylg1ea1e2byhgs2ck th.tinytable_css_n54z1p2kpmfyje11ey9s { font-weight: bold; font-family: monospace; text-align: left; font-size: 0.9em; width: 18%; }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_ggoylg1ea1e2byhgs2ck" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Variable</th>
+                <th scope="col" data-row="0" data-col="2">Type</th>
+                <th scope="col" data-row="0" data-col="3">Values</th>
+                <th scope="col" data-row="0" data-col="4">Description</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">rep</td>
+                  <td data-row="1" data-col="2">integer</td>
+                  <td data-row="1" data-col="3">1–100</td>
+                  <td data-row="1" data-col="4">Simulation replicate index</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">subj_n</td>
+                  <td data-row="2" data-col="2">integer</td>
+                  <td data-row="2" data-col="3">100, 150, 200</td>
+                  <td data-row="2" data-col="4">Number of subjects in that simulation</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">b1</td>
+                  <td data-row="3" data-col="2">double</td>
+                  <td data-row="3" data-col="3">0.15, 0.40, 0.87, 1.39</td>
+                  <td data-row="3" data-col="4">True group effect (log-odds) used in data-generating process</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">parameter</td>
+                  <td data-row="4" data-col="2">character</td>
+                  <td data-row="4" data-col="3">Intercept, groupembodied, pre_score_z</td>
+                  <td data-row="4" data-col="4">Model parameter name</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Estimate</td>
+                  <td data-row="5" data-col="2">double</td>
+                  <td data-row="5" data-col="3">continuous</td>
+                  <td data-row="5" data-col="4">Posterior mean for that parameter</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">Est.Error</td>
+                  <td data-row="6" data-col="2">double</td>
+                  <td data-row="6" data-col="3">continuous</td>
+                  <td data-row="6" data-col="4">Posterior SD</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Q2.5</td>
+                  <td data-row="7" data-col="2">double</td>
+                  <td data-row="7" data-col="3">continuous</td>
+                  <td data-row="7" data-col="4">2.5th percentile of posterior (lower 95% CI)</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1">Q97.5</td>
+                  <td data-row="8" data-col="2">double</td>
+                  <td data-row="8" data-col="3">continuous</td>
+                  <td data-row="8" data-col="4">97.5th percentile of posterior (upper 95% CI)</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
 </section>
 <section id="models" class="level2">
 <h2 class="anchored" data-anchor-id="models">Models</h2>
 <p>Pre-fitted model objects are stored in <code>models/</code> as <code>.rds</code> files. All were fit with brms using CmdStan on the backend.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>File</th>
-<th>Description</th>
-<th>Chapter</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>fit_b1.rds</code></td>
-<td>Bernoulli multilevel model fit to <code>sim_dat.csv</code> (post-test only)</td>
-<td><a href="01-planning.html" class="quarto-xref"><span>Planning</span></a></td>
-</tr>
-<tr class="even">
-<td><code>sim_b1.rds</code></td>
-<td>Same formula as <code>fit_b1</code>, fit to a single simulated dataset (<code>d1</code>) to validate the data-generating process</td>
-<td><a href="01-planning.html" class="quarto-xref"><span>Planning</span></a></td>
-</tr>
-<tr class="odd">
-<td><code>fit_b2.rds</code></td>
-<td>Bernoulli multilevel model fit to <code>dat.csv</code>, the wrangled dataset used in the modelling and effects chapters</td>
-<td><a href="04-model.html" class="quarto-xref"><span>Modelling</span></a></td>
-</tr>
-</tbody>
-</table>
+<div class="cell">
+<div class="cell-output-display">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_itlmbcnbdgqv7n4l8h4w = TinyTable.createTableFunctions("tinytable_itlmbcnbdgqv7n4l8h4w");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 } ], css_id: 'tinytable_css_z2v9vguhs7dhtbbnma87',}, 
+          { positions: [ { i: '0', j: 3 } ], css_id: 'tinytable_css_xbrgjktgdy9vo3c600f9',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_oogoq97bn8mjy7pco90d',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_y2ra7ih7aqr7185ql0tx',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_ozbnr6csl0nzmsbxsvgn',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_rx60y7zx6lyvd40r6482',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_itlmbcnbdgqv7n4l8h4w.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_itlmbcnbdgqv7n4l8h4w td.tinytable_css_z2v9vguhs7dhtbbnma87, #tinytable_itlmbcnbdgqv7n4l8h4w th.tinytable_css_z2v9vguhs7dhtbbnma87 { text-align: left; font-size: 0.9em; width: 20%; }
+    #tinytable_itlmbcnbdgqv7n4l8h4w td.tinytable_css_xbrgjktgdy9vo3c600f9, #tinytable_itlmbcnbdgqv7n4l8h4w th.tinytable_css_xbrgjktgdy9vo3c600f9 { font-weight: bold; text-align: left; font-size: 0.9em; width: 20%; }
+    #tinytable_itlmbcnbdgqv7n4l8h4w td.tinytable_css_oogoq97bn8mjy7pco90d, #tinytable_itlmbcnbdgqv7n4l8h4w th.tinytable_css_oogoq97bn8mjy7pco90d { text-align: left; font-size: 0.9em; width: 60%; }
+    #tinytable_itlmbcnbdgqv7n4l8h4w td.tinytable_css_y2ra7ih7aqr7185ql0tx, #tinytable_itlmbcnbdgqv7n4l8h4w th.tinytable_css_y2ra7ih7aqr7185ql0tx { font-weight: bold; text-align: left; font-size: 0.9em; width: 60%; }
+    #tinytable_itlmbcnbdgqv7n4l8h4w td.tinytable_css_ozbnr6csl0nzmsbxsvgn, #tinytable_itlmbcnbdgqv7n4l8h4w th.tinytable_css_ozbnr6csl0nzmsbxsvgn { font-family: monospace; text-align: left; font-size: 0.9em; width: 20%; }
+    #tinytable_itlmbcnbdgqv7n4l8h4w td.tinytable_css_rx60y7zx6lyvd40r6482, #tinytable_itlmbcnbdgqv7n4l8h4w th.tinytable_css_rx60y7zx6lyvd40r6482 { font-weight: bold; font-family: monospace; text-align: left; font-size: 0.9em; width: 20%; }
+    </style>
+    <div>
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_itlmbcnbdgqv7n4l8h4w" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">File</th>
+                <th scope="col" data-row="0" data-col="2">Description</th>
+                <th scope="col" data-row="0" data-col="3">Chapter</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">fit_b1.rds</td>
+                  <td data-row="1" data-col="2">Bernoulli multilevel model fit to sim_dat.csv (delayed test only)</td>
+                  <td data-row="1" data-col="3">Planning</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">sim_b1.rds</td>
+                  <td data-row="2" data-col="2">Same formula as fit_b1, fit to a single simulated dataset (d1) to validate the data-generating process</td>
+                  <td data-row="2" data-col="3">Planning</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">fit_b2.rds</td>
+                  <td data-row="3" data-col="2">Bernoulli multilevel model fit to dat.csv, the wrangled dataset used in the modelling and effects chapters</td>
+                  <td data-row="3" data-col="3">Modelling</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
 
 
 <!-- -->
@@ -1314,84 +1526,139 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Data dictionary {#sec-data-dictionary .unnumbered}</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>This appendix documents all datasets in the <span class="in">`data/`</span> folder.</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>These files are pre-compiled and used throughout the book to avoid requiring model refits or long-running simulations during rendering.</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## sim_dat.csv {#sec-dict-sim-dat}</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>The primary simulated dataset used in @sec-planning and @sec-data-processing.</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>It is synthetic, generated to match the structure of previously collected data in the lab.</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>It is not real data.</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Type <span class="pp">|</span> Values <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pid`</span> <span class="pp">|</span> character <span class="pp">|</span> P001–P216 <span class="pp">|</span> Participant identifier <span class="pp">|</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`item_id`</span> <span class="pp">|</span> integer <span class="pp">|</span> 1–32 <span class="pp">|</span> Item identifier <span class="pp">|</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`group`</span> <span class="pp">|</span> factor <span class="pp">|</span> control, embodied <span class="pp">|</span> Experimental condition (between-person) <span class="pp">|</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`test_time`</span> <span class="pp">|</span> factor <span class="pp">|</span> pre, post, delay <span class="pp">|</span> Testing occasion <span class="pp">|</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`correct`</span> <span class="pp">|</span> integer <span class="pp">|</span> 0, 1 <span class="pp">|</span> Binary accuracy on each trial <span class="pp">|</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pre_score_z`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> Standardised pre-test score <span class="pp">|</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## sim_dat_wide.csv {#sec-dict-sim-dat-wide}</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>A wide-format version of <span class="in">`sim_dat.csv`</span>, used in @sec-data-processing as a toy example for demonstrating <span class="in">`pivot_longer()`</span>.</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>Each row is one participant × test time combination, with one column per item.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Type <span class="pp">|</span> Values <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pid`</span> <span class="pp">|</span> character <span class="pp">|</span> P001–P216 <span class="pp">|</span> Participant identifier <span class="pp">|</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`group`</span> <span class="pp">|</span> factor <span class="pp">|</span> control, embodied <span class="pp">|</span> Experimental condition (between-person) <span class="pp">|</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`test_time`</span> <span class="pp">|</span> factor <span class="pp">|</span> pre, post, delay <span class="pp">|</span> Testing occasion <span class="pp">|</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pre_score_z`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> Standardised pre-test score <span class="pp">|</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`item_1`</span> … <span class="in">`item_32`</span> <span class="pp">|</span> integer <span class="pp">|</span> 0, 1 <span class="pp">|</span> Binary accuracy, one column per item <span class="pp">|</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">## dat.csv {#sec-dict-dat}</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>A simplified version of <span class="in">`sim_dat.csv`</span> used in @sec-modelling and @sec-inference.</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>It retains only the post-test observations and drops variables not needed for the modelling chapters, giving a cleaner starting point for readers focused on model fitting rather than data processing.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Type <span class="pp">|</span> Values <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pid`</span> <span class="pp">|</span> character <span class="pp">|</span> P001–P216 <span class="pp">|</span> Participant identifier <span class="pp">|</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`item_id`</span> <span class="pp">|</span> integer <span class="pp">|</span> 1–32 <span class="pp">|</span> Item identifier <span class="pp">|</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`group`</span> <span class="pp">|</span> factor <span class="pp">|</span> control, embodied <span class="pp">|</span> Experimental condition (between-person) <span class="pp">|</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`correct`</span> <span class="pp">|</span> integer <span class="pp">|</span> 0, 1 <span class="pp">|</span> Binary accuracy on each trial <span class="pp">|</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`pre_score_z`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> Standardised pre-test score <span class="pp">|</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="fu">## p_100_sims.csv {#sec-dict-p-100-sims}</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>The output of the simulation study in @sec-planning (section 6.6).</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>Each row is one parameter estimate from one fitted model across the simulation grid.</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>This file is read in by the plotting and precision chunks, which render without needing to rerun the simulations.</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Variable <span class="pp">|</span> Type <span class="pp">|</span> Values <span class="pp">|</span> Description <span class="pp">|</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`rep`</span> <span class="pp">|</span> integer <span class="pp">|</span> 1–100 <span class="pp">|</span> Simulation replicate index <span class="pp">|</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`subj_n`</span> <span class="pp">|</span> integer <span class="pp">|</span> 100, 150, 200 <span class="pp">|</span> Number of subjects in that simulation <span class="pp">|</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`b1`</span> <span class="pp">|</span> double <span class="pp">|</span> 0.15, 0.40, 0.87, 1.39 <span class="pp">|</span> True group effect (log-odds) used in data-generating process <span class="pp">|</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`parameter`</span> <span class="pp">|</span> character <span class="pp">|</span> Intercept, groupembodied, pre_score_z <span class="pp">|</span> Model parameter name <span class="pp">|</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Estimate`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> Posterior median for that parameter <span class="pp">|</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Est.Error`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> Posterior SD <span class="pp">|</span></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Q2.5`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> 2.5th percentile of posterior (lower 95% CI) <span class="pp">|</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Q97.5`</span> <span class="pp">|</span> double <span class="pp">|</span> continuous <span class="pp">|</span> 97.5th percentile of posterior (upper 95% CI) <span class="pp">|</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="fu">## Models</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>Pre-fitted model objects are stored in <span class="in">`models/`</span> as <span class="in">`.rds`</span> files.</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>All were fit with brms using CmdStan on the backend.</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> File <span class="pp">|</span> Description <span class="pp">|</span> Chapter <span class="pp">|</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fit_b1.rds`</span> <span class="pp">|</span> Bernoulli multilevel model fit to <span class="in">`sim_dat.csv`</span> (post-test only) <span class="pp">|</span> @sec-planning <span class="pp">|</span></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`sim_b1.rds`</span> <span class="pp">|</span> Same formula as <span class="in">`fit_b1`</span>, fit to a single simulated dataset (<span class="in">`d1`</span>) to validate the data-generating process <span class="pp">|</span> @sec-planning <span class="pp">|</span></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fit_b2.rds`</span> <span class="pp">|</span> Bernoulli multilevel model fit to <span class="in">`dat.csv`</span>, the wrangled dataset used in the modelling and effects chapters <span class="pp">|</span> @sec-modelling <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="do">## load packages</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="do">## Set theme for all plots and tables</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"_theme-book.R"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>This appendix documents all datasets in the <span class="in">`data/`</span> folder.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>These files are pre-compiled and used throughout the book to avoid requiring model refits or long-running simulations during rendering.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">## sim_dat.csv {#sec-dict-sim-dat}</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>The primary simulated dataset used in @sec-planning and @sec-data-processing.</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>It is synthetic, generated to match the structure of previously collected data in the lab.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>It is not real data.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dict-sim-dat</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Variable     , <span class="sc">~</span>Type       , <span class="sc">~</span>Values                        , <span class="sc">~</span>Description                              ,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pid"</span>         , <span class="st">"character"</span> , <span class="st">"P001–P165 (108 participants)"</span> , <span class="st">"Participant identifier"</span>                  ,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="st">"item_id"</span>     , <span class="st">"integer"</span>   , <span class="st">"1–28 (8 items)"</span>               , <span class="st">"Item identifier"</span>                         ,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="st">"group"</span>       , <span class="st">"factor"</span>    , <span class="st">"control, embodied"</span>            , <span class="st">"Experimental condition (between-person)"</span> ,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">"test_time"</span>   , <span class="st">"factor"</span>    , <span class="st">"post, delay"</span>                  , <span class="st">"Testing occasion"</span>                        ,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="st">"correct"</span>     , <span class="st">"integer"</span>   , <span class="st">"0, 1"</span>                         , <span class="st">"Binary accuracy on each trial"</span>           ,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre_score_z"</span> , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                   , <span class="st">"Standardised pre-test score"</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">width =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fl">1.5</span>, <span class="fl">2.2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format_tt</span>(<span class="at">escape =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="fu">## sim_dat_wide.csv {#sec-dict-sim-dat-wide}</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>A wide-format version of <span class="in">`sim_dat.csv`</span>, used in @sec-data-processing as a toy example for demonstrating <span class="in">`pivot_longer()`</span>.</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>Each row is one participant × test time combination, with one column per item.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dict-sim-dat-wide</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Variable          , <span class="sc">~</span>Type       , <span class="sc">~</span>Values                        , <span class="sc">~</span>Description                              ,</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pid"</span>              , <span class="st">"character"</span> , <span class="st">"P001–P165 (108 participants)"</span> , <span class="st">"Participant identifier"</span>                  ,</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="st">"group"</span>            , <span class="st">"factor"</span>    , <span class="st">"control, embodied"</span>            , <span class="st">"Experimental condition (between-person)"</span> ,</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="st">"test_time"</span>        , <span class="st">"factor"</span>    , <span class="st">"post, delay"</span>                  , <span class="st">"Testing occasion"</span>                        ,</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre_score_z"</span>      , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                   , <span class="st">"Standardised pre-test score"</span>             ,</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="st">"item_1 … item_28"</span> , <span class="st">"integer"</span>   , <span class="st">"0, 1"</span>                         , <span class="st">"Binary accuracy, one column per item"</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">width =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fl">1.5</span>, <span class="fl">2.2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format_tt</span>(<span class="at">escape =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## dat.csv {#sec-dict-dat}</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>A simplified version of <span class="in">`sim_dat.csv`</span> used in @sec-modelling and @sec-inference.</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>It retains only the delayed-test observations and drops variables not needed for the modelling chapters, giving a cleaner starting point for readers focused on model fitting rather than data processing.</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dict-dat</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Variable     , <span class="sc">~</span>Type       , <span class="sc">~</span>Values                        , <span class="sc">~</span>Description                              ,</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pid"</span>         , <span class="st">"character"</span> , <span class="st">"P001–P165 (108 participants)"</span> , <span class="st">"Participant identifier"</span>                  ,</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>  <span class="st">"item_id"</span>     , <span class="st">"integer"</span>   , <span class="st">"1–28 (8 items)"</span>               , <span class="st">"Item identifier"</span>                         ,</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>  <span class="st">"group"</span>       , <span class="st">"factor"</span>    , <span class="st">"control, embodied"</span>            , <span class="st">"Experimental condition (between-person)"</span> ,</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>  <span class="st">"correct"</span>     , <span class="st">"integer"</span>   , <span class="st">"0, 1"</span>                         , <span class="st">"Binary accuracy on each trial"</span>           ,</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pre_score_z"</span> , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                   , <span class="st">"Standardised pre-test score"</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">width =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fl">1.5</span>, <span class="fl">2.2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format_tt</span>(<span class="at">escape =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a><span class="fu">## p_100_sims.csv {#sec-dict-p-100-sims}</span></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>The output of the simulation study in @sec-sims.</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>Each row is one parameter estimate from one fitted model across the simulation grid.</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>This file is read in by the plotting and precision chunks, which render without needing to rerun the simulations.</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dict-p-100-sims</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Variable   , <span class="sc">~</span>Type       , <span class="sc">~</span>Values                                 , <span class="sc">~</span>Description                                                   ,</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  <span class="st">"rep"</span>       , <span class="st">"integer"</span>   , <span class="st">"1–100"</span>                                 , <span class="st">"Simulation replicate index"</span>                                   ,</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  <span class="st">"subj_n"</span>    , <span class="st">"integer"</span>   , <span class="st">"100, 150, 200"</span>                         , <span class="st">"Number of subjects in that simulation"</span>                        ,</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>  <span class="st">"b1"</span>        , <span class="st">"double"</span>    , <span class="st">"0.15, 0.40, 0.87, 1.39"</span>                , <span class="st">"True group effect (log-odds) used in data-generating process"</span> ,</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  <span class="st">"parameter"</span> , <span class="st">"character"</span> , <span class="st">"Intercept, groupembodied, pre_score_z"</span> , <span class="st">"Model parameter name"</span>                                         ,</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Estimate"</span>  , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                            , <span class="st">"Posterior mean for that parameter"</span>                            ,</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Est.Error"</span> , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                            , <span class="st">"Posterior SD"</span>                                                 ,</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Q2.5"</span>      , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                            , <span class="st">"2.5th percentile of posterior (lower 95% CI)"</span>                 ,</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Q97.5"</span>     , <span class="st">"double"</span>    , <span class="st">"continuous"</span>                            , <span class="st">"97.5th percentile of posterior (upper 95% CI)"</span></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">width =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">0.8</span>, <span class="fl">1.5</span>, <span class="fl">2.2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format_tt</span>(<span class="at">escape =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Models</span></span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>Pre-fitted model objects are stored in <span class="in">`models/`</span> as <span class="in">`.rds`</span> files.</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>All were fit with brms using CmdStan on the backend.</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: dict-models</span></span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>File        , <span class="sc">~</span>Description                                                                                                 , <span class="sc">~</span>Chapter    ,</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>  <span class="st">"fit_b1.rds"</span> , <span class="st">"Bernoulli multilevel model fit to sim_dat.csv (delayed test only)"</span>                                          , <span class="st">"Planning"</span>  ,</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>  <span class="st">"sim_b1.rds"</span> , <span class="st">"Same formula as fit_b1, fit to a single simulated dataset (d1) to validate the data-generating process"</span>     , <span class="st">"Planning"</span>  ,</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>  <span class="st">"fit_b2.rds"</span> , <span class="st">"Bernoulli multilevel model fit to dat.csv, the wrangled dataset used in the modelling and effects chapters"</span> , <span class="st">"Modelling"</span></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">width =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format_tt</span>(<span class="at">escape =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">j =</span> <span class="dv">1</span>, <span class="at">monospace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a> </span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© Rich Ramsey (2026). Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© Richard Ramsey (2026). Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
