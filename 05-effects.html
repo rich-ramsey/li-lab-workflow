@@ -314,7 +314,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-wrangle.html">After data collection</a></li><li class="breadcrumb-item"><a href="./05-effects.html"><span class="chapter-title">Inference</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-2-after.html">After data collection</a></li><li class="breadcrumb-item"><a href="./05-effects.html"><span class="chapter-title">Inference</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -352,8 +352,11 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Before data collection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="./part-1-before.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Before data collection</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Before data collection">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -370,8 +373,11 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">After data collection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="./part-2-after.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">After data collection</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: After data collection">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -431,7 +437,7 @@ div.csl-indent {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-wrangle.html">After data collection</a></li><li class="breadcrumb-item"><a href="./05-effects.html"><span class="chapter-title">Inference</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./part-2-after.html">After data collection</a></li><li class="breadcrumb-item"><a href="./05-effects.html"><span class="chapter-title">Inference</span></a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title"><span id="sec-inference" class="quarto-section-identifier"><span class="chapter-title">Inference</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
@@ -596,21 +602,21 @@ Table&nbsp;5.1: Predicted probability of a correct response (posterior median an
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_eut958lm2f5cinho726n = TinyTable.createTableFunctions("tinytable_eut958lm2f5cinho726n");
+      const tableFns_stp17oq7dzkz9fc31k4e = TinyTable.createTableFunctions("tinytable_stp17oq7dzkz9fc31k4e");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 } ], css_id: 'tinytable_css_d5xiwp5qsmuoob94f3g7',}, 
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_9j0al8tnrm4yikd9w30w',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_rwilufki6nhke0559i33',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_ga706ynr1f2ytpgu166h',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 } ], css_id: 'tinytable_css_jkh0oa6zsjlim5fnop3z',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_ydxqgnb7wx5jf5ao1yhq',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_klh8qgsws3qoyogtk7xg',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_7anfzw9wpw6e8rr5lpsb',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_eut958lm2f5cinho726n.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_stp17oq7dzkz9fc31k4e.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -619,13 +625,13 @@ Table&nbsp;5.1: Predicted probability of a correct response (posterior median an
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_eut958lm2f5cinho726n td.tinytable_css_d5xiwp5qsmuoob94f3g7, #tinytable_eut958lm2f5cinho726n th.tinytable_css_d5xiwp5qsmuoob94f3g7 { text-align: right; font-size: 0.9em }
-    #tinytable_eut958lm2f5cinho726n td.tinytable_css_9j0al8tnrm4yikd9w30w, #tinytable_eut958lm2f5cinho726n th.tinytable_css_9j0al8tnrm4yikd9w30w { font-weight: bold; text-align: right; font-size: 0.9em }
-    #tinytable_eut958lm2f5cinho726n td.tinytable_css_rwilufki6nhke0559i33, #tinytable_eut958lm2f5cinho726n th.tinytable_css_rwilufki6nhke0559i33 { text-align: left; font-size: 0.9em }
-    #tinytable_eut958lm2f5cinho726n td.tinytable_css_ga706ynr1f2ytpgu166h, #tinytable_eut958lm2f5cinho726n th.tinytable_css_ga706ynr1f2ytpgu166h { font-weight: bold; text-align: left; font-size: 0.9em }
+    #tinytable_stp17oq7dzkz9fc31k4e td.tinytable_css_jkh0oa6zsjlim5fnop3z, #tinytable_stp17oq7dzkz9fc31k4e th.tinytable_css_jkh0oa6zsjlim5fnop3z { text-align: right; font-size: 0.9em }
+    #tinytable_stp17oq7dzkz9fc31k4e td.tinytable_css_ydxqgnb7wx5jf5ao1yhq, #tinytable_stp17oq7dzkz9fc31k4e th.tinytable_css_ydxqgnb7wx5jf5ao1yhq { font-weight: bold; text-align: right; font-size: 0.9em }
+    #tinytable_stp17oq7dzkz9fc31k4e td.tinytable_css_klh8qgsws3qoyogtk7xg, #tinytable_stp17oq7dzkz9fc31k4e th.tinytable_css_klh8qgsws3qoyogtk7xg { text-align: left; font-size: 0.9em }
+    #tinytable_stp17oq7dzkz9fc31k4e td.tinytable_css_7anfzw9wpw6e8rr5lpsb, #tinytable_stp17oq7dzkz9fc31k4e th.tinytable_css_7anfzw9wpw6e8rr5lpsb { font-weight: bold; text-align: left; font-size: 0.9em }
     </style>
     <div>
-      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_eut958lm2f5cinho726n" style="width: 100%;" data-quarto-disable-processing="true">
+      <table class="tinytable table table-striped table-hover table-bordered" id="tinytable_stp17oq7dzkz9fc31k4e" style="width: 100%;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>

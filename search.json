@@ -100,6 +100,26 @@
     ]
   },
   {
+    "objectID": "part-1-before.html",
+    "href": "part-1-before.html",
+    "title": "Before data collection",
+    "section": "",
+    "text": "Chapters\nPart 1 outlines what you might do before collecting any data.\nIn this part of the book, there are two chapters, which cover the following topics.",
+    "crumbs": [
+      "Before data collection"
+    ]
+  },
+  {
+    "objectID": "part-1-before.html#chapters",
+    "href": "part-1-before.html#chapters",
+    "title": "Before data collection",
+    "section": "",
+    "text": "Planning a study using data simulation techniques (Planning).\nPreregistering a study (Preregistration).",
+    "crumbs": [
+      "Before data collection"
+    ]
+  },
+  {
     "objectID": "01-planning.html",
     "href": "01-planning.html",
     "title": "Planning",
@@ -207,6 +227,26 @@
     "crumbs": [
       "Before data collection",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preregistration</span>"
+    ]
+  },
+  {
+    "objectID": "part-2-after.html",
+    "href": "part-2-after.html",
+    "title": "After data collection",
+    "section": "",
+    "text": "Chapters\nPart 2 considers what you might do after you have collected the data.\nIn this part of the book, there are three chapters, which cover the following topics.",
+    "crumbs": [
+      "After data collection"
+    ]
+  },
+  {
+    "objectID": "part-2-after.html#chapters",
+    "href": "part-2-after.html#chapters",
+    "title": "After data collection",
+    "section": "",
+    "text": "Data processing (Data processing).\nModelling (Modelling).\nInference (Inference).",
+    "crumbs": [
+      "After data collection"
     ]
   },
   {
