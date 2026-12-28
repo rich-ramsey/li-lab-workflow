@@ -1,6 +1,6 @@
 # Modelling {#sec-modelling}
 
-This chapter fits a Bayesian multi-level regression model to the data using [`brms`](https://paulbuerkner.com/brms/) [@burknerBrmsPackageBayesian2017] and [`CmdStan`](https://mc-stan.org/docs/cmdstan-guide/).
+This chapter fits a Bayesian multi-level regression model to the data using [`brms`](https://paulbuerkner.com/brms/) [@burknerBrmsPackageBayesian2017] and [CmdStan](https://mc-stan.org/docs/cmdstan-guide/).
 The general approach largely follows Richard McElreath's textbook [@mcelreathStatisticalRethinkingBayesian2020] and adopts a maximal varying effects structure [@barrRandomEffectsStructure2013].
 `brms` is handy for many reasons, one of which is that it uses the same formula syntax as `lme4`, which many people in psychology are already familiar with.
 
@@ -314,7 +314,8 @@ See @barrRandomEffectsStructure2013 for a clear justification of the "maximal" a
 
 To help develop understanding, I will build up to the maximal model here by showing the formulas for two other models first.
 
-1. A single-level model, with no varying effects.
+1. A single-level model, with no varying effects. 
+The outcome (correct or not) is predicted by group (embodied vs control), and pre_score_z is standardised pre-test score regressor to adjust for differences across participants at baseline.
 
    ```r
    formula <- bf(

@@ -3,6 +3,8 @@ project:
   output-dir: _book
   
 book:
+  cover-image: "book-cover/img/cover-band-bottom.jpg"
+  cover-image-alt: "Book cover: a black cat in a tree, above the title A Workflow for Experiment Planning and Data Analysis in Education Research"
   sidebar:
     tools:
       - icon: file-pdf

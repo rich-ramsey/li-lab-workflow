@@ -1,6 +1,6 @@
 # Preregistration {#sec-prereg}
 
-There are many different ways to preregister a study, such as a [preregistration vs a registered report](https://help.osf.io/article/330-welcome-to-registrations).
+There are many different ways to preregister a study, such as a [preregistration vs. a registered report](https://help.osf.io/article/330-welcome-to-registrations).
 And there are different philosophies of how to approach preregistration, in terms of the amount of depth and detail required.
 See the following link for a justification and an example of a [minimalist approach to preregistration](https://datacolada.org/64).
 A minimalist approach is not always possible, but I do like the idea of stripping the experiment back to the key verifiable aspects, and leaving the justification for the introduction to the paper.
@@ -41,7 +41,7 @@ Once completed, submit it to your preferred preregistration site and keep a copy
 
 ## A worked example {#sec-prereg-example}
 
-Here is a short example, based on the study used throughout this book.
+Here is a short example, based on the study design used throughout this book.
 It is only an illustration, because a real preregistration would be written before the data were collected.
 It follows the minimalist approach, so it only covers the key decisions.
 
@@ -77,6 +77,7 @@ Individual missing responses will be removed, and the participant's other respon
 ### Statistical model
 
 We will fit a Bayesian multi-level logistic regression model in `brms`, using the priors specified in @sec-modelling.
+This is the regression formula:
 
 ```r
 correct ~ group + pre_score_z + (1 | pid) + (1 + group | item_id)

@@ -1,6 +1,7 @@
 project:
   type: book
   output-dir: _book-pdf
+  post-render: book-cover/add-pdf-cover.R
   
 book:
   chapters:

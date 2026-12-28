@@ -8,7 +8,7 @@ It might also be useful for researchers in education research more generally, as
 After conversations with several lab members — Martina R., Ipek, Charlotte, Martina V., and Christian — a set of common themes emerged across otherwise distinct projects.
 Each project used a broadly similar design, collected similar types of data, and faced similar questions about planning and analysis.
 Rather than repeat my comments and feedback, I decided to outline my thoughts here in the form of a general workflow.
-The hope would be that folks in the lab will find it a useful resource for planning experiments and analysing data. 
+The hope would be that lab members will find it a useful resource for planning experiments and analysing data. 
 
 ## What this book covers
 
@@ -26,7 +26,7 @@ Those decisions should come first, and nothing in this workflow substitutes for 
 
 ## A note on code 
 
-All code is written in R and uses a tidyverse + CmdStan/brms stack.
+All code is written in R and uses a `tidyverse` + CmdStan/`brms` stack.
 Slow-running chunks (model fitting, simulations) are pre-compiled. 
 The book renders from saved outputs by default.
 See the reproducibility note in the README for details on refitting from scratch.
@@ -36,7 +36,7 @@ The PDF version only shows the main code chunks, so please see the online versio
 
 ## A note on data
 
-The data are simulated based on the structure and parameter estimates of a dataset collected by a lab member as part of their PhD research.
+The data are simulated based on the structure and parameter estimates of a dataset collected by a member of the learning and instruction lab as part of their PhD research.
 The simulated data preserve the key features of the original, such as sample size, design structure, effect magnitudes, and variability, but contain no real participant data.
 
 Simulated data are used for two reasons.
@@ -79,7 +79,7 @@ Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Educa
   author = {Ramsey, Richard},
   year = {2026},
   month = {12},
-  version = {1.0.0},
+  version = {0.9.0},
   url = {https://rich-ramsey.github.io/li-lab-workflow/}
 }
 ```

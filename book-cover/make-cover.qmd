@@ -1,0 +1,94 @@
+---
+title: "Make the book cover"
+format: html
+execute:
+  echo: true
+---
+ 
+This builds two cover mockups from the photo of Boober, with the title in a colour band at the top or bottom.
+Change `band_col` to the book's brand colour and `font` to the font used on the site.
+ 
+```{r}
+#| label: setup
+library(magick)
+
+photo_file <- "book-cover/img/boober-tree.jpg"
+band_col <- "#1F3A4D"
+text_col <- "white"
+font <- "Inter"
+
+title <- "A Workflow for Experiment \nPlanning and Data Analysis \nin Education Research"
+author <- "Richard Ramsey"
+
+cover_w <- 1200
+photo_h <- 1400
+band_h <- 560
+margin <- 70
+```
+
+```{r}
+#| label: photo
+# Crop the original (768 x 1024) to a 6:7 frame around the head, then scale up
+photo <- image_read(photo_file) |>
+  image_crop("768x896+0+0") |>
+  image_resize(paste0(cover_w, "x", photo_h, "!"))
+```
+
+```{r}
+#| label: band-fn
+make_band <- function(h = band_h) {
+  image_blank(cover_w, h, color = band_col) |>
+    image_annotate(
+      title,
+      font = font,
+      weight = 800,
+      size = 84,
+      color = text_col,
+      gravity = "northwest",
+      location = paste0("+", margin, "+55")
+    ) |>
+    image_annotate(
+      author,
+      font = font,
+      weight = 600,
+      size = 54,
+      color = text_col,
+      style = "italic",
+      gravity = "southwest",
+      location = paste0("+", margin, "+55")
+    )
+}
+```
+
+```{r}
+#| label: covers
+cover_bottom <- image_append(c(photo, make_band()), stack = TRUE)
+cover_top <- image_append(c(make_band(), photo), stack = TRUE)
+
+image_write(
+  cover_bottom,
+  "book-cover/img/cover-band-bottom.jpg",
+  format = "jpeg",
+  quality = 82
+)
+image_write(
+  cover_top,
+  "book-cover/img/cover-band-top.jpg",
+  format = "jpeg",
+  quality = 82
+)
+```
+
+```{r}
+#| label: cover-a4
+# A4-proportioned version for the front of the PDF (1 : sqrt(2))
+band_h_a4 <- band_h
+photo_h_a4 <- round(cover_w * sqrt(2)) - band_h_a4
+
+photo_a4 <- image_read(photo_file) |>
+  image_crop("768x676+0+50") |>
+  image_resize(paste0(cover_w, "x", photo_h_a4, "!"))
+
+image_append(c(photo_a4, make_band(band_h_a4)), stack = TRUE) |>
+  image_write("book-cover/img/cover-a4.jpg", format = "jpeg", quality = 85)
+```
