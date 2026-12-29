@@ -1104,6 +1104,7 @@ And of course, b1 should vary and be within touching distance of the target valu
 #|   - "Intercept."
 #|   - "Pre-test score (pre_score_z)."
 #|   - "Group effect (groupembodied)."
+#| fig-height: !expr if (knitr::is_html_output()) 4 else 2.6
 ## read in if previously computed
 p_100 <- read_csv(
   "data/p_100_sims.csv",
@@ -1198,6 +1199,7 @@ power
 ```{r}
 #| label: fig-power
 #| fig-cap: "Power by true group effect (b1, in log-odds) and total sample size (subj_n). Values show the proportion of 100 simulations in which the 95% interval for the group effect was entirely above zero."
+#| fig-height: 5
 p_power <- ggplot(power, aes(x = b1, y = subj_n, fill = power)) +
   geom_tile() +
   geom_text(aes(label = sprintf("%.3f", power)), color = "white", size = 10) +
@@ -1230,6 +1232,7 @@ head(plot_params)
 ```{r}
 #| label: fig-sim-estimates
 #| fig-cap: "Estimated group effect and 95% interval in each simulation, by true effect size (b1, rows) and total sample size (columns). Grey intervals are entirely above zero and black intervals are not. The red line marks zero and the blue line marks the true effect size for that row. Percentages show power."
+#| fig-height: 5
 # one row per panel, for the power labels and b1 lines
 panel_info <- plot_params |>
   distinct(subj_n, b1, power) |>

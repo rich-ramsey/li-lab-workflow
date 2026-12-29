@@ -459,7 +459,7 @@
 #show: book.with(
   title: [A Workflow for Experiment Planning and Data Analysis in Education Research],
   author: "Richard Ramsey",
-  date: "2026-12-28",
+  date: "2026-12-29",
   main-color: brand-color.at("primary", default: blue),
   logo: {
     let logo-info = brand-logo.at("medium", default: none)
