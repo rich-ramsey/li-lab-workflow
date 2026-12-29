@@ -63,6 +63,8 @@ Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/lice
 
 Code licensed under the [MIT Licence](https://opensource.org/licenses/MIT).
 
+The cover photo is used with permission © Emily S. Cross. It is not covered by the book's CC BY licence.
+
 ## Citation
 
 Please cite as:

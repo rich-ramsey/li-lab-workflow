@@ -23,8 +23,23 @@ Model fitting requires CmdStan.
 
 🔗 [rich-ramsey.github.io/li-lab-workflow/](https://rich-ramsey.github.io/li-lab-workflow/) 
 
-Or clone the repo and run `quarto preview` locally.
+## Contributing
 
-## Software
+Errors, suggestions, and perspectives are welcome via the issue tracker: https://github.com/rich-ramsey/li-lab-workflow/issues
 
-R, Quarto, brms, cmdstanr, tidyverse, faux, tidybayes.
+## License
+
+© Rich Ramsey (2026). 
+
+Text and figures are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Code licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+The cover photo is used with permission © Emily S. Cross. It is not covered by the book's CC BY licence.
+
+## Citation
+
+Please cite as:
+
+Ramsey, R. (2026). [*A Workflow for Experiment Planning and Data Analysis in Education Research*](https://rich-ramsey.github.io/li-lab-workflow/) (Version 0.9.0). doi: TBC.
+
