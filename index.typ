@@ -547,11 +547,15 @@ Text and figures are licensed under #link("https://creativecommons.org/licenses/
 
 Code licensed under the #link("https://opensource.org/licenses/MIT")[MIT Licence].
 
+The cover photo is used with permission © Emily S. Cross. It is not covered by the book's CC BY licence.
+
 #heading(level: 2, numbering: none)[Citation]
 <citation>
 Please cite as:
 
-Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https:/\/rich-ramsey.github.io/li-lab-workflow/. doi: TBC
+Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https:/\/rich-ramsey.github.io/li-lab-workflow/. (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25751282")[10.5281/zenodo.25751282].
+
+#link("https://doi.org/10.5281/zenodo.25751282")[#box(image("index_files/mediabag/zenodo.25751282.svg", alt: "DOI"))]
 
 #part[Before data collection]
 = Planning

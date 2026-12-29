@@ -1,12 +1,13 @@
 cff-version: 1.2.0
-title: "Doing Psychological and Brain Science Research: A Field Report on Scientific Workflows"
+title: "A Workflow for Experiment Planning and Data Analysis in Education Research"
 message: "Read the book online at https://rich-ramsey.github.io/li-lab-workflow/. If you use it, please cite it using the details below."
 type: software
 authors:
   - family-names: Ramsey
     given-names: Richard
     orcid: "https://orcid.org/0000-0002-0329-2112"
-version: 0.9.0
+version: 1.0.0
+doi: 10.5281/zenodo.25751282
 date-released: 2026-12-29
 repository-code: "https://github.com/rich-ramsey/li-lab-workflow"
 license: CC-BY-4.0
