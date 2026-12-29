@@ -12,16 +12,16 @@ A research workflow template for the [Learning and Instruction Lab](https://li.e
 | 4. Modelling | Fit multilevel Bayesian regression models with CmdStan/brms |
 | 5. Effects | Generate and communicate inferences |
 
+## Reading the book
+
+🔗 [rich-ramsey.github.io/li-lab-workflow/](https://rich-ramsey.github.io/li-lab-workflow/) 
+
 ## Reproducibility
 
 All model fits and simulation outputs are pre-compiled and stored in `models/` and `data/`. The book renders from these saved outputs by default — no waiting for models to fit.
 
 To refit a model or rerun simulations from scratch, set `eval: true` on the relevant chunk (marked `# set eval: true to refit`). 
 Model fitting requires CmdStan.
-
-## Reading the book
-
-🔗 [rich-ramsey.github.io/li-lab-workflow/](https://rich-ramsey.github.io/li-lab-workflow/) 
 
 ## Contributing
 
