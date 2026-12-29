@@ -18,13 +18,13 @@
 *A Workflow for Experiment Planning and Data Analysis in Education Research* \
 Richard Ramsey
 
-Version 1.0.0 · PDF generated #datetime.today().display("[day] [month repr:long] [year]")
+Version 1.0.1 · PDF generated #datetime.today().display("[day] [month repr:long] [year]")
 
 *Online version (definitive):* #link("https://rich-ramsey.github.io/li-lab-workflow/") \
 This PDF is a snapshot of the online book. If in doubt, download the latest version.
 
 *Please cite as:* \
-Ramsey, R. (2026). _A Workflow for Experiment Planning and Data Analysis in Education Research_ (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25751282")
+Ramsey, R. (2026). _A Workflow for Experiment Planning and Data Analysis in Education Research_ (Version 1.0.1). doi: #link("https://doi.org/10.5281/zenodo.25751282")
 
 *Contact:* #link("mailto:git.ramsey@gmail.com")[Email] \
 *Website:* #link("https://rich-ramsey.com")[Lab website] \
