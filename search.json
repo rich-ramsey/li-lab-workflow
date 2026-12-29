@@ -94,7 +94,7 @@
     "href": "index.html#citation",
     "title": "A Workflow for Experiment Planning and Data Analysis in Education Research",
     "section": "Citation",
-    "text": "Citation\nPlease cite as:\nRamsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https://rich-ramsey.github.io/li-lab-workflow/. doi: TBC\n\n\nShow BibTeX entry\n@book{ramsey-education-research-workflow-2026,\n  title = {A Workflow for Experiment Planning and Data Analysis in Education Research},\n  author = {Ramsey, Richard},\n  year = {2026},\n  month = {12},\n  version = {0.9.0},\n  url = {https://rich-ramsey.github.io/li-lab-workflow/}\n}",
+    "text": "Citation\nPlease cite as:\nRamsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https://rich-ramsey.github.io/li-lab-workflow/. (Version 1.0.0). doi: 10.5281/zenodo.25751282.\n\n\n\nShow BibTeX entry\n@book{ramsey-education-research-workflow-2026,\n  title = {A Workflow for Experiment Planning and Data Analysis in Education Research},\n  author = {Ramsey, Richard},\n  year = {2026},\n  month = {12},\n  version   = {1.0.0},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.25751282},\n  url = {https://rich-ramsey.github.io/li-lab-workflow/}\n}",
     "crumbs": [
       "Preface"
     ]
