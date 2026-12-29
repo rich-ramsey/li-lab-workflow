@@ -553,7 +553,7 @@ The cover photo is used with permission © Emily S. Cross. It is not covered by 
 <citation>
 Please cite as:
 
-Ramsey, R. (2026). A Workflow for Experiment Planning and Data Analysis in Education Research. https:/\/rich-ramsey.github.io/li-lab-workflow/. (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25751282")[10.5281/zenodo.25751282].
+Ramsey, R. (2026). #link("https://rich-ramsey.github.io/li-lab-workflow/")[#emph[A Workflow for Experiment Planning and Data Analysis in Education Research]] (Version 1.0.0). doi: #link("https://doi.org/10.5281/zenodo.25751282")[10.5281/zenodo.25751282].
 
 #link("https://doi.org/10.5281/zenodo.25751282")[#box(image("index_files/mediabag/zenodo.25751282.svg", alt: "DOI"))]
 
