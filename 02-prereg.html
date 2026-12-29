@@ -467,7 +467,7 @@ div.csl-indent {
 </header>
 
 
-<p>There are many different ways to preregister a study, such as a <a href="https://help.osf.io/article/330-welcome-to-registrations">preregistration vs a registered report</a>. And there are different philosophies of how to approach preregistration, in terms of the amount of depth and detail required. See the following link for a justification and an example of a <a href="https://datacolada.org/64">minimalist approach to preregistration</a>. A minimalist approach is not always possible, but I do like the idea of stripping the experiment back to the key verifiable aspects, and leaving the justification for the introduction to the paper.</p>
+<p>There are many different ways to preregister a study, such as a <a href="https://help.osf.io/article/330-welcome-to-registrations">preregistration vs.&nbsp;a registered report</a>. And there are different philosophies of how to approach preregistration, in terms of the amount of depth and detail required. See the following link for a justification and an example of a <a href="https://datacolada.org/64">minimalist approach to preregistration</a>. A minimalist approach is not always possible, but I do like the idea of stripping the experiment back to the key verifiable aspects, and leaving the justification for the introduction to the paper.</p>
 <p>You should also ask yourself if you need to preregister the study based on the aims and objectives of the science. Preregistration has several benefits by design, as it prevents p-hacking, HARKing, publication bias and places constraints on underpowered studies <span class="citation" data-cites="scheelExcessPositiveResults2021 lakensBenefitsPreregistrationRegistered2024">(<a href="references.html#ref-lakensBenefitsPreregistrationRegistered2024" role="doc-biblioref">Lakens et al., 2024</a>; <a href="references.html#ref-scheelExcessPositiveResults2021" role="doc-biblioref">Scheel et al., 2021</a>)</span>. But it is not magic. You could still preregister a fundamentally flawed study, simply because you can preregister <em>anything</em>.</p>
 <p>I think the key point is that preregistration adds an objective and verifiable aspect of transparency, which formally links thinking before and after the data were collected. And in my experience over the last ~10 years or so working with PhD students and postdocs on preregistrations, the biggest win is that it forces everyone to address concrete questions about the links between research questions, hypotheses, analyses, and inference <strong>BEFORE</strong> you collect the data. It moves the timeline and the type of conversation between team members from a more diffuse and abstract sense of this is the general research question, design and type of analysis to what <strong>EXACTLY</strong> will we do and how will we analyse the data to evaluate our hypotheses. So, in my experience, it is an extremely valuable process to go through as a scientific team.</p>
 <p>But not all science needs to be preregistered. This should be an obvious point. If you are trying to generate hypotheses to test in the future then there may well be no need to preregister anything. Likewise, if you are working from a computational or mathematical model of a system, which is in the public domain, and which generates explicit hypotheses, then you could simply refer to that model as the foundation for your hypotheses. Alternatively, maybe the approach to science that you are using is an iterative, model building exercise, which emerges more organically and cannot be boiled down to a snapshot of questions and hypotheses. This is all fine.</p>
@@ -479,7 +479,7 @@ div.csl-indent {
 </section>
 <section id="sec-prereg-example" class="level2">
 <h2 class="anchored" data-anchor-id="sec-prereg-example">A worked example</h2>
-<p>Here is a short example, based on the study used throughout this book. It is only an illustration, because a real preregistration would be written before the data were collected. It follows the minimalist approach, so it only covers the key decisions.</p>
+<p>Here is a short example, based on the study design used throughout this book. It is only an illustration, because a real preregistration would be written before the data were collected. It follows the minimalist approach, so it only covers the key decisions.</p>
 <section id="research-question" class="level3">
 <h3 class="anchored" data-anchor-id="research-question">Research question</h3>
 <p>Does embodied learning improve performance on a delayed test, compared to a control condition?</p>
@@ -506,7 +506,7 @@ div.csl-indent {
 </section>
 <section id="statistical-model" class="level3">
 <h3 class="anchored" data-anchor-id="statistical-model">Statistical model</h3>
-<p>We will fit a Bayesian multi-level logistic regression model in <code>brms</code>, using the priors specified in <a href="04-model.html" class="quarto-xref"><span>Modelling</span></a>.</p>
+<p>We will fit a Bayesian multi-level logistic regression model in <code>brms</code>, using the priors specified in <a href="04-model.html" class="quarto-xref"><span>Modelling</span></a>. This is the regression formula:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>correct <span class="sc">~</span> group <span class="sc">+</span> pre_score_z <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> pid) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> group <span class="sc">|</span> item_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="inference-criteria" class="level3">
@@ -1167,7 +1167,7 @@ Scheel, A. M., Schijen, M. R. M. J., &amp; Lakens, D. (2021). An <span>Excess</s
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Preregistration {#sec-prereg}</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>There are many different ways to preregister a study, such as a <span class="co">[</span><span class="ot">preregistration vs a registered report</span><span class="co">](https://help.osf.io/article/330-welcome-to-registrations)</span>.</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>There are many different ways to preregister a study, such as a <span class="co">[</span><span class="ot">preregistration vs. a registered report</span><span class="co">](https://help.osf.io/article/330-welcome-to-registrations)</span>.</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>And there are different philosophies of how to approach preregistration, in terms of the amount of depth and detail required.</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>See the following link for a justification and an example of a <span class="co">[</span><span class="ot">minimalist approach to preregistration</span><span class="co">](https://datacolada.org/64)</span>.</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>A minimalist approach is not always possible, but I do like the idea of stripping the experiment back to the key verifiable aspects, and leaving the justification for the introduction to the paper.</span>
@@ -1208,7 +1208,7 @@ Scheel, A. M., Schijen, M. R. M. J., &amp; Lakens, D. (2021). An <span>Excess</s
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## A worked example {#sec-prereg-example}</span></span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>Here is a short example, based on the study used throughout this book.</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>Here is a short example, based on the study design used throughout this book.</span>
 <span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>It is only an illustration, because a real preregistration would be written before the data were collected.</span>
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>It follows the minimalist approach, so it only covers the key decisions.</span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
@@ -1244,32 +1244,33 @@ Scheel, A. M., Schijen, M. R. M. J., &amp; Lakens, D. (2021). An <span>Excess</s
 <span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="fu">### Statistical model</span></span>
 <span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>We will fit a Bayesian multi-level logistic regression model in <span class="in">`brms`</span>, using the priors specified in @sec-modelling.</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>correct <span class="sc">~</span> group <span class="sc">+</span> pre_score_z <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> pid) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> group <span class="sc">|</span> item_id)</span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a><span class="fu">### Inference criteria</span></span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold <span class="co">[</span><span class="ot">@cummingNewStatisticsWhy2014; @frankExperimentology2025; @mcelreathStatisticalRethinkingBayesian2020; @kruschkeBayesianNewStatistics2018</span><span class="co">]</span>.</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item.</span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>We will evaluate three aspects of its posterior distribution together:</span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sign:** is the effect in the predicted direction? We will report the proportion of the posterior above zero, and whether the 95% credible interval excludes zero.</span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Size:** how large is the effect? We will report the posterior median in percentage points.</span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Precision:** how certain is the estimate? We will report the width of the 95% credible interval.</span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>We will interpret a positive effect with an interval that excludes zero as support for the hypothesis, and the support will be stronger when the estimate is also large and precise.</span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>If the interval is wide and includes zero, we will describe the result as inconclusive, rather than as evidence of no effect.</span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="fu">### Exploratory analyses</span></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>Any other analyses will be reported as exploratory.</span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a><span class="fu">### What to add in a full preregistration</span></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>In a full preregistration, you might want to add more detail, such as how the groups differ, how participants are recruited and how the items are scored.</span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>But even this short version fixes the decisions that matter most, such as the research question, hypothesis, modelling approach, sampling plan, exclusions, and what would count as support for the hypothesis.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>This is the regression formula:</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>correct <span class="sc">~</span> group <span class="sc">+</span> pre_score_z <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> pid) <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> group <span class="sc">|</span> item_id)</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a><span class="fu">### Inference criteria</span></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>We will take an estimation approach, where inferences are guided by the sign, size and precision of the estimated effect, rather than by a single threshold <span class="co">[</span><span class="ot">@cummingNewStatisticsWhy2014; @frankExperimentology2025; @mcelreathStatisticalRethinkingBayesian2020; @kruschkeBayesianNewStatistics2018</span><span class="co">]</span>.</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>The effect of interest is the difference between groups in the probability of a correct response, for an average participant on an average item.</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>We will evaluate three aspects of its posterior distribution together:</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sign:** is the effect in the predicted direction? We will report the proportion of the posterior above zero, and whether the 95% credible interval excludes zero.</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Size:** how large is the effect? We will report the posterior median in percentage points.</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Precision:** how certain is the estimate? We will report the width of the 95% credible interval.</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>We will interpret a positive effect with an interval that excludes zero as support for the hypothesis, and the support will be stronger when the estimate is also large and precise.</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>If the interval is wide and includes zero, we will describe the result as inconclusive, rather than as evidence of no effect.</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="fu">### Exploratory analyses</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>Any other analyses will be reported as exploratory.</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="fu">### What to add in a full preregistration</span></span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>In a full preregistration, you might want to add more detail, such as how the groups differ, how participants are recruited and how the items are scored.</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>But even this short version fixes the decisions that matter most, such as the research question, hypothesis, modelling approach, sampling plan, exclusions, and what would count as support for the hypothesis.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
